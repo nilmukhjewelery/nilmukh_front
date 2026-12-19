@@ -1,0 +1,270 @@
+---
+description: eyoliz_web stack, folder structure, and coding conventions
+alwaysApply: true
+---
+
+# eyoliz_web Conventions
+
+Next.js App Router project. Always use: **react-hook-form**, **@hookform/resolvers/zod**, **@tanstack/react-query** (queries + mutations + `invalidateQueries`), **shadcn/ui**, **Tailwind CSS**, **Zod** validation.
+
+Use `@/` path alias for all internal imports.
+
+---
+
+## Feature development order
+
+Build every feature in this order — do not skip layers:
+
+1. **Types** → `src/types/{Entity}.ts`
+2. **API** → `src/services/api/{entity}API.ts`
+3. **Schema** → `src/schema/validation/{entity}.ts`
+4. **Hooks** → `src/hooks/use{Entity}.ts`
+5. **Components** → `src/components/{entity}/` (folder per feature)
+6. **Pages** → `src/pages/.../{Entity}Page.tsx`
+7. **Routes** → wire in `src/app/` (App Router `page.tsx` files)
+
+---
+
+## Folder structure
+
+```
+src/
+  types/                    # Entity types (PascalCase filenames)
+  services/
+    httpRequest.ts          # shared axios instance
+    api/                    # {entity}API.ts files
+  schema/validation/        # Zod schemas per entity
+  hooks/                    # use{Entity}.ts — react-query hooks
+  components/
+    ui/                     # shadcn primitives (do not edit manually unless needed)
+    shared/                 # cross-feature reusable components
+    {entity}/               # feature components (bill/, product/, etc.)
+  pages/                    # thin page wrappers
+  app/                      # Next.js routes (page.tsx, layout.tsx)
+  provider/                 # QueryProvider, etc.
+```
+
+---
+
+## Global colors (Tailwind)
+
+Define all design tokens in `src/app/globals.css` under `:root` and expose via `@theme inline` as `--color-*` variables. **Never hardcode hex/rgb in components** — use semantic Tailwind classes:
+
+- `bg-background`, `text-foreground`
+- `bg-primary`, `text-primary-foreground`
+- `bg-card`, `text-card-foreground`
+- `bg-muted`, `text-muted-foreground`
+- `border-border`, `ring-ring`
+- `bg-destructive`, `text-destructive`
+
+Add new brand colors to `:root` + `@theme inline` first, then reference as `bg-{name}` / `text-{name}`.
+
+---
+
+## 1) Types — `src/types/Bill.ts`
+
+- Filename: **PascalCase** (`Bill.ts`, `Product.ts`)
+- Export `type` (not `interface`) for entities
+- Use `snake_case` for API field names
+- Group joined/derived fields under a `// Joined fields` comment
+- Export related types: list params, payloads, responses
+
+```ts
+export type BillStatus = string | null;
+
+export type BillItem = {
+  id: string;
+  bill_id: string;
+  product_id: string;
+  quantity: number;
+  rate: number;
+  amount: number;
+  remarks?: string | null;
+  product_name?: string;
+};
+
+export type Bill = {
+  id: string;
+  bill_number: string;
+  status: BillStatus;
+  created_at: string;
+  updated_at: string;
+  // Joined fields
+  supplier_name?: string;
+  items?: BillItem[];
+};
+
+export type BillListParams = {
+  search?: string;
+  offset?: number;
+  limit?: number;
+};
+```
+
+---
+
+## 2) API — `src/services/api/billAPI.ts`
+
+- Filename: **camelCase** with `API` suffix (`billAPI.ts`)
+- Import axios from `../httpRequest`
+- Define `const API_BASE = "/bill"`
+- One exported function per endpoint, suffixed with `API`
+- Cast return as `Promise<T>` — no business logic here
+
+```ts
+import axios from "../httpRequest";
+import type { Bill, BillListParams } from "@/types/Bill";
+
+const API_BASE = "/bill";
+
+export const listBillsAPI = (params: BillListParams = {}) =>
+  axios({ method: "GET", url: API_BASE, params }) as Promise<Bill[]>;
+
+export const deleteBillAPI = (id: string) =>
+  axios({ method: "DELETE", url: `${API_BASE}/${id}` }) as Promise<void>;
+```
+
+---
+
+## 3) Schema — `src/schema/validation/bill.ts`
+
+- Filename: **camelCase** matching entity
+- Export `z.object()` schema + inferred type as `{Entity}FormData` or `{Action}FormData`
+
+```ts
+import { z } from "zod";
+
+export const brochureSchema = z.object({
+  thumbnail: z.string().min(1, "Thumbnail is required"),
+  file: z.string().min(1, "File is required"),
+});
+
+export type BrochureFormData = z.infer<typeof brochureSchema>;
+```
+
+---
+
+## 4) Hooks — `src/hooks/useBill.ts`
+
+- Filename: `use{Entity}.ts`
+- Export `{entity}Keys` factory for query key management
+- Queries: `useQuery` / `useInfiniteQuery`
+- Mutations: `useMutation` + `queryClient.invalidateQueries` on success
+- Show feedback via `react-hot-toast` (`toast.success` / `toast.error`)
+- Remove stale detail cache on delete: `queryClient.removeQueries`
+
+```ts
+export const billKeys = {
+  all: ["bills"] as const,
+  lists: () => [...billKeys.all, "list"] as const,
+  billFilter: (params?: BillListParams) => [...billKeys.lists(), params] as const,
+  details: () => [...billKeys.all, "detail"] as const,
+  detail: (id: string) => [...billKeys.details(), id] as const,
+};
+
+export function useDeleteBill() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: deleteBillAPI,
+    onSuccess: (_, deletedId) => {
+      queryClient.invalidateQueries({ queryKey: billKeys.lists() });
+      queryClient.removeQueries({ queryKey: billKeys.detail(deletedId) });
+      toast.success("Bill deleted");
+    },
+    onError: (err: any) => toast.error(err.message),
+  });
+}
+```
+
+Hook naming:
+- `use{Entity}List` — list / infinite list
+- `use{Entity}` — single item by id
+- `useCreate{Entity}` / `useUpdate{Entity}` / `useDelete{Entity}` — mutations
+
+---
+
+## 5) Components — `src/components/{entity}/`
+
+Create a **folder per feature** (e.g. `components/bill/`, `components/product/`).
+
+| Component | Purpose |
+|-----------|---------|
+| `{Entity}Section` | Main feature block: filters, state, hooks, composes table/detail |
+| `{Entity}Table` | Table/list display only |
+| `{Entity}Detail` | Detail view content |
+| `{Entity}Document` | Printable / document layout |
+| `AddOrUpdate{Entity}Dialog` | Create/edit form in a Dialog |
+| `Record{Action}Dialog` | Other action-specific dialogs |
+
+Rules:
+- Use **shadcn/ui** from `@/components/ui/*` (Button, Input, Dialog, Table, etc.)
+- Style with **Tailwind** semantic color tokens only
+- Forms: `useForm` + `zodResolver(schema)` + mutation hooks — never raw `fetch` in components
+- Client components that use hooks: add `'use client'` at top
+- Props type: `{ComponentName}Props`
+
+```tsx
+'use client';
+
+import { useForm, type Resolver } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import { brochureSchema, type BrochureFormData } from "@/schema/validation/brochure";
+import { useCreateBrochure } from "@/hooks/useBrochure";
+
+const form = useForm<BrochureFormData>({
+  resolver: zodResolver(brochureSchema) as Resolver<BrochureFormData>,
+  defaultValues: { thumbnail: "", file: "" },
+});
+```
+
+---
+
+## 6) Pages — `src/pages/admin/BillPage.tsx`
+
+- Filename: `{Entity}Page.tsx` (PascalCase)
+- **Thin wrappers** — delegate UI to `{Entity}Section` or layout components
+- No direct API calls in pages
+
+```tsx
+import { BillSection } from "@/components/bill/BillSection";
+
+export function BillPage() {
+  return <BillSection />;
+}
+```
+
+---
+
+## 7) Routes — `src/app/`
+
+Next.js App Router: each route is a `page.tsx` that imports the page component.
+
+```
+src/app/admin/bill/page.tsx        → BillPage
+src/app/admin/bill/[id]/page.tsx   → BillDetailPage
+```
+
+```tsx
+// src/app/admin/bill/page.tsx
+import { BillPage } from "@/pages/admin/BillPage";
+
+export default function Page() {
+  return <BillPage />;
+}
+```
+
+Register new routes by adding `page.tsx` (and `layout.tsx` when needed) under `src/app/`.
+
+---
+
+## Do / Don't
+
+| Do | Don't |
+|----|-------|
+| Data fetching in hooks via react-query | `useEffect` + `fetch` in components |
+| `invalidateQueries` after mutations | Manually patch cache unless necessary |
+| Zod schema for all form validation | Inline validation logic in components |
+| shadcn + Tailwind tokens | Custom CSS files per component |
+| Feature folder under `components/` | Flat unrelated component files |
+| Types in `src/types/` | Types inline in components/hooks |

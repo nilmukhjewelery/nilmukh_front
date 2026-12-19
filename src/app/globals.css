@@ -1,0 +1,702 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "sweetalert2/dist/sweetalert2.min.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body-sans);
+  --font-serif: var(--font-display-serif);
+  --font-mono: var(--font-title-sans);
+  --font-heading: var(--font-display-serif);
+  --font-header: var(--font-header-sans);
+  --color-eyoliz-champagne: var(--eyoliz-champagne);
+  --color-eyoliz-ivory: var(--eyoliz-ivory);
+  --color-eyoliz-beige: var(--eyoliz-beige);
+  --color-eyoliz-gold: var(--eyoliz-gold);
+  --color-eyoliz-gold-light: var(--eyoliz-gold-light);
+  --color-eyoliz-gold-dark: var(--eyoliz-gold-dark);
+  --color-eyoliz-black: var(--eyoliz-black);
+  --color-eyoliz-charcoal: var(--eyoliz-charcoal);
+  --color-eyoliz-white: var(--eyoliz-white);
+  --color-eyoliz-text-light: var(--eyoliz-text-light);
+  --color-eyoliz-text-muted: var(--eyoliz-text-muted);
+  --color-eyoliz-announcement: var(--eyoliz-announcement);
+  --color-eyoliz-pink: var(--eyoliz-pink);
+  --color-eyoliz-pink-deep: var(--eyoliz-pink-deep);
+  --color-eyoliz-cream: var(--eyoliz-cream);
+  --color-eyoliz-mauve: var(--eyoliz-mauve);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* nilmukh — Clean White & Black theme.
+     Token names are kept (eyoliz-*) so existing components keep working;
+     the old "gold" tokens now map to black / greys. */
+  --eyoliz-champagne: #F5F5F5;
+  /* light grey surface */
+  --eyoliz-ivory: #FFFFFF;
+  /* white surface */
+  --eyoliz-beige: #E5E5E5;
+  /* soft grey border/fill */
+  --eyoliz-gold: #111111;
+  /* primary accent = black */
+  --eyoliz-gold-light: #525252;
+  /* mid grey highlight */
+  --eyoliz-gold-dark: #000000;
+  /* pure black */
+  --eyoliz-black: #111111;
+  --eyoliz-charcoal: #262626;
+  --eyoliz-white: #ffffff;
+  --eyoliz-text-light: #FFFFFF;
+  --eyoliz-text-muted: #6B6B6B;
+  /* neutral grey text */
+  --eyoliz-pink: #F5F5F5;
+  --eyoliz-pink-deep: #111111;
+  --eyoliz-cream: #FAFAFA;
+  --eyoliz-mauve: #6B6B6B;
+  --eyoliz-glass: rgba(255, 255, 255, 0.94);
+  --eyoliz-glass-border: rgba(17, 17, 17, 0.12);
+  --eyoliz-glass-dark: rgba(17, 17, 17, 0.94);
+  --eyoliz-gold-glow: rgba(17, 17, 17, 0.18);
+  --eyoliz-header-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --eyoliz-announcement: #111111;
+  --eyoliz-grid-border: #E8E8E8;
+
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #F5F5F5;
+  --secondary-foreground: #111111;
+  --muted: #FAFAFA;
+  --muted-foreground: #6B6B6B;
+  --accent: #F0F0F0;
+  --accent-foreground: #111111;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #E5E5E5;
+  --input: #D9D9D9;
+  --ring: #111111;
+  --chart-1: #111111;
+  --chart-2: #404040;
+  --chart-3: #737373;
+  --chart-4: #A3A3A3;
+  --chart-5: #D4D4D4;
+  --radius: 0.375rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #111111;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #F5F5F5;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: #E5E5E5;
+  --sidebar-ring: #111111;
+}
+
+.dark {
+  --eyoliz-champagne: #1C1C1C;
+  --eyoliz-ivory: #0A0A0A;
+  --eyoliz-beige: #2E2E2E;
+  --eyoliz-gold: #FFFFFF;
+  --eyoliz-gold-light: #D4D4D4;
+  --eyoliz-gold-dark: #E5E5E5;
+  --eyoliz-text-muted: #A3A3A3;
+  --eyoliz-pink: #1C1C1C;
+  --eyoliz-glass: rgba(10, 10, 10, 0.92);
+  --eyoliz-glass-border: rgba(255, 255, 255, 0.15);
+  --eyoliz-gold-glow: rgba(255, 255, 255, 0.2);
+  --eyoliz-announcement: #0A0A0A;
+  --eyoliz-grid-border: #2E2E2E;
+
+  --background: #0A0A0A;
+  --foreground: #FAFAFA;
+  --card: #141414;
+  --card-foreground: #FAFAFA;
+  --popover: #141414;
+  --popover-foreground: #FAFAFA;
+  --primary: #FFFFFF;
+  --primary-foreground: #0A0A0A;
+  --secondary: #1F1F1F;
+  --secondary-foreground: #FAFAFA;
+  --muted: #171717;
+  --muted-foreground: #A3A3A3;
+  --accent: #1F1F1F;
+  --accent-foreground: #FAFAFA;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: #FFFFFF;
+  --chart-1: #FFFFFF;
+  --chart-2: #D4D4D4;
+  --chart-3: #A3A3A3;
+  --chart-4: #737373;
+  --chart-5: #404040;
+  --sidebar: #141414;
+  --sidebar-foreground: #FAFAFA;
+  --sidebar-primary: #FFFFFF;
+  --sidebar-primary-foreground: #0A0A0A;
+  --sidebar-accent: #1F1F1F;
+  --sidebar-accent-foreground: #FAFAFA;
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: #FFFFFF;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .eyoliz-nav-link {
+    @apply relative text-[15px] font-medium text-eyoliz-black/80 transition-colors duration-200;
+  }
+
+  .eyoliz-nav-link::after {
+    content: "";
+    @apply absolute -bottom-1.5 left-1/2 h-[1.5px] w-0 -translate-x-1/2 bg-eyoliz-black transition-all duration-300;
+  }
+
+  .eyoliz-nav-link:hover {
+    @apply text-eyoliz-black;
+  }
+
+  .eyoliz-nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .eyoliz-nav-link-active {
+    @apply font-semibold text-eyoliz-black;
+  }
+
+  .eyoliz-nav-link-active::after {
+    @apply w-full opacity-100;
+    background: var(--eyoliz-black);
+  }
+
+  .eyoliz-nav-link-mobile-active {
+    @apply border-l-2 border-eyoliz-black bg-eyoliz-champagne pl-4 text-eyoliz-black;
+  }
+
+  .eyoliz-mega-link-active {
+    @apply font-medium text-eyoliz-black;
+  }
+
+  .eyoliz-glass {
+    background: var(--eyoliz-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--eyoliz-glass-border);
+  }
+
+  .eyoliz-glass-dark {
+    background: var(--eyoliz-glass-dark);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .eyoliz-header-scrolled {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--eyoliz-header-shadow);
+  }
+
+  .eyoliz-gold-line {
+    background: linear-gradient(90deg,
+        transparent 0%,
+        #111111 20%,
+        #525252 50%,
+        #111111 80%,
+        transparent 100%);
+  }
+
+  .eyoliz-icon-btn {
+    @apply flex size-10 items-center justify-center rounded-full border border-transparent text-eyoliz-black/70 transition-all duration-300;
+  }
+
+  .eyoliz-icon-btn:hover {
+    @apply border-eyoliz-black/15 bg-eyoliz-champagne text-eyoliz-black;
+  }
+
+  .eyoliz-footer-link {
+    @apply relative inline-flex items-center gap-2 text-sm text-eyoliz-text-muted transition-all duration-300 hover:text-eyoliz-black;
+  }
+
+  .eyoliz-footer-link::before {
+    content: "";
+    @apply h-px w-0 bg-eyoliz-black transition-all duration-300;
+  }
+
+  .eyoliz-footer-link:hover::before {
+    @apply w-3;
+  }
+
+  .eyoliz-social-icon {
+    @apply flex size-10 items-center justify-center rounded-full border border-eyoliz-black/15 bg-white text-eyoliz-black transition-all duration-300 hover:border-eyoliz-black hover:bg-eyoliz-black hover:text-white hover:-translate-y-0.5;
+  }
+
+  .eyoliz-newsletter-card {
+    background: #111111;
+    border: 1px solid #262626;
+    color: #ffffff;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  }
+
+  .eyoliz-announcement-bar {
+    background: var(--eyoliz-announcement);
+    color: #ffffff;
+  }
+
+  /* Product grid — small gap between cards */
+  .eyoliz-product-grid {
+    display: grid;
+    gap: 0;
+  }
+
+  .eyoliz-product-grid>* {
+    border: 1px solid var(--eyoliz-grid-border);
+    min-width: 0;
+  }
+
+  .eyoliz-product-grid>*[aria-hidden="true"] {
+    border: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  @keyframes eyoliz-shimmer {
+    0% {
+      background-position: -200% center;
+    }
+
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  @keyframes celestia-loader {
+    0% {
+      transform: translateX(-120%);
+    }
+
+    100% {
+      transform: translateX(220%);
+    }
+  }
+
+  /* Primary button: solid black, white text */
+  .eyoliz-btn-gold {
+    background: #111111;
+    @apply relative overflow-hidden text-white transition-all duration-300 hover:bg-black hover:shadow-[0_6px_18px_var(--eyoliz-gold-glow)];
+  }
+
+  .eyoliz-btn-gold::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.18) 50%,
+        transparent 100%);
+    background-size: 200% 100%;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .eyoliz-btn-gold:hover::after {
+    opacity: 1;
+    animation: eyoliz-shimmer 1.2s ease infinite;
+  }
+
+  .dark .eyoliz-btn-gold {
+    background: #ffffff;
+    color: #0a0a0a;
+  }
+
+  /* Hero banner — slide aspect on mobile; fixed heights from md */
+  .eyoliz-hero-height {
+    height: auto;
+    aspect-ratio: var(--hero-mobile-aspect, 11 / 5);
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  @media (min-width: 768px) {
+    .eyoliz-hero-height {
+      aspect-ratio: auto;
+      height: min(calc(100vw * 5 / 11), 520px);
+      max-height: min(calc(100vw * 5 / 11), 520px);
+      min-height: 360px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .eyoliz-hero-height {
+      height: min(calc(100vw * 5 / 11), 82vh, 760px);
+      max-height: min(calc(100vw * 5 / 11), 82vh, 760px);
+      min-height: 480px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .eyoliz-hero-height {
+      height: min(calc(100vw * 5 / 11), 85vh, 820px);
+      max-height: min(calc(100vw * 5 / 11), 85vh, 820px);
+      min-height: 520px;
+    }
+  }
+
+  .aspect-ratio-auto {
+    aspect-ratio: auto;
+  }
+
+  @keyframes eyoliz-hero-zoom {
+    from {
+      transform: scale(1);
+    }
+
+    to {
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes eyoliz-particle-float {
+
+    0%,
+    100% {
+      transform: translateY(0) translateX(0);
+      opacity: 0.3;
+    }
+
+    50% {
+      transform: translateY(-20px) translateX(8px);
+      opacity: 0.7;
+    }
+  }
+
+  .eyoliz-hero-zoom {
+    animation: eyoliz-hero-zoom 5s ease-out forwards;
+    will-change: transform;
+  }
+
+  .eyoliz-hero-particle {
+    animation: eyoliz-particle-float 6s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  @keyframes eyoliz-preloader-logo-in {
+    0% {
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes eyoliz-preloader-float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  @keyframes eyoliz-preloader-fade-up {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .eyoliz-preloader-logo-in {
+    animation: eyoliz-preloader-logo-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .eyoliz-preloader-float {
+    animation: eyoliz-preloader-float 3s ease-in-out 0.85s infinite;
+    will-change: transform;
+  }
+
+  .eyoliz-preloader-fade-up {
+    animation: eyoliz-preloader-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .eyoliz-scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ProductCard add-to-cart feedback (CSS only — no Framer) */
+  @keyframes eyoliz-cart-btn-pulse {
+    0% {
+      transform: scale(1);
+    }
+
+    30% {
+      transform: scale(1.18);
+    }
+
+    55% {
+      transform: scale(0.94);
+    }
+
+    75% {
+      transform: scale(1.05);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes eyoliz-cart-ring {
+    0% {
+      transform: scale(0.7);
+      opacity: 0.75;
+    }
+
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes eyoliz-cart-qty-pop {
+    0% {
+      transform: translate(25%, -25%) scale(0.4);
+      opacity: 0;
+    }
+
+    55% {
+      transform: translate(25%, -25%) scale(1.2);
+      opacity: 1;
+    }
+
+    100% {
+      transform: translate(25%, -25%) scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes eyoliz-cart-toast {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -40%) scale(0.45);
+    }
+
+    12% {
+      opacity: 1;
+      transform: translate(-50%, -70%) scale(1.12);
+    }
+
+    70% {
+      opacity: 1;
+      transform: translate(-50%, -130%) scale(1);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -165%) scale(0.9);
+    }
+  }
+
+  .eyoliz-cart-btn-pulse {
+    animation: eyoliz-cart-btn-pulse 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .eyoliz-cart-ring {
+    animation: eyoliz-cart-ring 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .eyoliz-cart-ring-delayed {
+    animation: eyoliz-cart-ring 1.3s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .eyoliz-cart-qty-pop {
+    animation: eyoliz-cart-qty-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .eyoliz-cart-toast {
+    animation: eyoliz-cart-toast 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .eyoliz-cart-btn-pulse,
+    .eyoliz-cart-ring,
+    .eyoliz-cart-ring-delayed,
+    .eyoliz-cart-qty-pop,
+    .eyoliz-cart-toast {
+      animation: none;
+    }
+  }
+
+  .eyoliz-scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .eyoliz-rail-scroll {
+    overflow-y: visible;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(17, 17, 17, 0.3) transparent;
+  }
+
+  .eyoliz-rail-scroll::-webkit-scrollbar {
+    height: 5px;
+  }
+
+  .eyoliz-rail-scroll::-webkit-scrollbar-track {
+    margin-top: 6px;
+    background: transparent;
+  }
+
+  .eyoliz-rail-scroll::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: rgba(17, 17, 17, 0.3);
+  }
+
+  .eyoliz-rail-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(17, 17, 17, 0.55);
+  }
+}
+
+button {
+  cursor: pointer;
+}
+
+/* SweetAlert2 — white & black */
+.eyoliz-swal-popup {
+  border-radius: 0.75rem !important;
+  border: 1px solid var(--eyoliz-beige) !important;
+  padding: 1.75rem 1.5rem 1.5rem !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14) !important;
+}
+
+.eyoliz-swal-title {
+  font-family: var(--font-display-serif), serif !important;
+  font-size: 1.75rem !important;
+  font-weight: 600 !important;
+  color: var(--eyoliz-black) !important;
+}
+
+.eyoliz-swal-text {
+  font-size: 0.9375rem !important;
+  line-height: 1.6 !important;
+  color: #6B6B6B !important;
+}
+
+.eyoliz-swal-icon {
+  border-color: rgba(17, 17, 17, 0.3) !important;
+  color: #111111 !important;
+}
+
+.eyoliz-swal-timer {
+  background: rgba(17, 17, 17, 0.15) !important;
+}
+
+.eyoliz-swal-timer .swal2-progress-bar {
+  background: #111111 !important;
+}
+
+.eyoliz-swal-actions {
+  gap: 0.75rem !important;
+  margin-top: 1.5rem !important;
+}
+
+.eyoliz-swal-confirm,
+.eyoliz-swal-cancel {
+  border-radius: 9999px !important;
+  padding: 0.625rem 1.25rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  transition: all 0.2s ease !important;
+}
+
+.eyoliz-swal-confirm {
+  background: #111111 !important;
+  color: #ffffff !important;
+}
+
+.eyoliz-swal-confirm:hover {
+  background: #000000 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25) !important;
+}
+
+.eyoliz-swal-cancel {
+  background: #ffffff !important;
+  border: 1px solid var(--eyoliz-beige) !important;
+  color: #404040 !important;
+}
+
+.eyoliz-swal-cancel:hover {
+  background: var(--eyoliz-champagne) !important;
+  color: #111111 !important;
+}
