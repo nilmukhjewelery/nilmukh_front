@@ -42,19 +42,19 @@ export function ProductCollectionSection({
   };
 
   return (
-    <section className={cn("bg-white py-6 sm:py-8", className)}>
-      <div className="mx-auto px-3 sm:px-4 lg:px-6">
+    <section className={cn("site-section bg-white", className)}>
+      <div className="site-container">
         {/* Section Header */}
-        <div className="mb-2.5 flex flex-col items-center justify-between gap-2 text-center sm:mb-3.5 sm:flex-row sm:text-left">
+        <div className="mb-6 flex flex-col items-center justify-between gap-3 text-center sm:mb-8 sm:flex-row sm:text-left">
           <div>
-            <p className="text-[9.5px] font-semibold tracking-[0.2em] text-[#8C6830] uppercase">
+            <p className="site-eyebrow">
               {eyebrow}
             </p>
-            <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-light tracking-tight text-[#161616]">
+            <h2 className="site-heading mt-1.5">
               {title}
             </h2>
             {subtitle ? (
-              <p className="mt-0.5 text-[11px] text-[#78726A]">
+              <p className="site-subheading mt-1.5">
                 {subtitle}
               </p>
             ) : null}
@@ -62,22 +62,22 @@ export function ProductCollectionSection({
 
           <div className="flex items-center gap-3">
             {layoutMode === "carousel" && (
-              <div className="hidden sm:flex items-center gap-1.5">
+              <div className="hidden items-center gap-2 sm:flex">
                 <button
                   type="button"
                   onClick={() => scroll("left")}
                   aria-label="Scroll left"
-                  className="flex size-7.5 items-center justify-center rounded-full border border-[#EFE9DF] bg-white text-[#161616] hover:border-[#8C6830] transition-colors"
+                  className="flex size-9 items-center justify-center rounded-full border border-[#EFE9DF] bg-white text-[#161616] transition-colors hover:border-[#8C6830]"
                 >
-                  <ChevronLeft className="size-3.5" />
+                  <ChevronLeft className="size-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => scroll("right")}
                   aria-label="Scroll right"
-                  className="flex size-7.5 items-center justify-center rounded-full border border-[#EFE9DF] bg-white text-[#161616] hover:border-[#8C6830] transition-colors"
+                  className="flex size-9 items-center justify-center rounded-full border border-[#EFE9DF] bg-white text-[#161616] transition-colors hover:border-[#8C6830]"
                 >
-                  <ChevronRight className="size-3.5" />
+                  <ChevronRight className="size-4" />
                 </button>
               </div>
             )}
@@ -86,10 +86,10 @@ export function ProductCollectionSection({
               <Link
                 prefetch={false}
                 href={viewAllHref}
-                className="group inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.12em] text-[#161616] uppercase hover:text-[#8C6830] transition-colors"
+                className="group inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.12em] text-[#161616] uppercase transition-colors hover:text-[#8C6830]"
               >
                 <span>{viewAllLabel}</span>
-                <ArrowRight className="size-3 transition-transform duration-200 group-hover:translate-x-1" />
+                <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             ) : null}
           </div>
@@ -97,14 +97,14 @@ export function ProductCollectionSection({
 
         {/* Content */}
         {isLoading ? (
-          <div className="flex items-center justify-center py-8">
+          <div className="flex items-center justify-center py-12">
             <Loader2 className="size-6 animate-spin text-[#8C6830]" />
           </div>
         ) : products.length > 0 ? (
           layoutMode === "carousel" ? (
             <div
               ref={carouselRef}
-              className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 pt-0.5 eyoliz-scrollbar-hide [-webkit-overflow-scrolling:touch]"
+              className="flex gap-2.5 sm:gap-3 lg:gap-3.5 overflow-x-auto pb-2 pt-0.5 eyoliz-scrollbar-hide [-webkit-overflow-scrolling:touch]"
             >
               {products.map((product, index) => (
                 <div key={product.id} className="shrink-0 snap-start">
@@ -113,7 +113,7 @@ export function ProductCollectionSection({
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-2 sm:gap-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4 lg:gap-3.5">
               {products.slice(0, 8).map((product, index) => (
                 <ProductCard
                   key={product.id}
@@ -125,7 +125,7 @@ export function ProductCollectionSection({
             </div>
           )
         ) : (
-          <p className="py-6 text-center text-xs text-[#78726A]">
+          <p className="py-10 text-center text-sm text-[#78726A]">
             Discover fresh pieces arriving soon.
           </p>
         )}

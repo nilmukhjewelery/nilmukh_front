@@ -591,7 +591,7 @@ export function CheckoutModal() {
         {isPaymentBusy ? (
           <span className="flex w-full items-center justify-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase">
             <Loader2 className="size-4 animate-spin text-eyoliz-gold" />
-            Processing Payment…
+            Payment…
           </span>
         ) : variant === "desktop" ? (
           <>
@@ -644,10 +644,10 @@ export function CheckoutModal() {
               <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
                 <CelestiaLogo className="h-6 w-auto shrink-0 sm:h-7" />
                 <div className="hidden h-5 w-px bg-eyoliz-beige sm:block" />
-                <div className="flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/80 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-emerald-800 sm:text-[11px]">
+                {/* <div className="flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/80 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-emerald-800 sm:text-[11px]">
                   <ShieldCheck className="size-3.5 text-emerald-600" />
                   <span>100% Secured</span>
-                </div>
+                </div> */}
 
                 {/* Step Pills (Desktop) */}
                 <div className="hidden items-center gap-2 text-[11px] font-medium md:flex">

@@ -294,7 +294,7 @@ export function AccountNavLink({
                 "flex size-9 shrink-0 p-px",
                 PRODUCT_JEWEL_SHAPE_SM,
                 isAccountActive || open
-                  ? "bg-eyoliz-gold-dark drop-shadow-[0_3px_8px_rgba(15,118,110,0.35)]"
+                  ? "bg-eyoliz-gold-dark drop-shadow-[0_3px_8px_rgba(22,22,22,0.35)]"
                   : "bg-eyoliz-gold/55 hover:bg-eyoliz-gold-dark",
               ),
         )}

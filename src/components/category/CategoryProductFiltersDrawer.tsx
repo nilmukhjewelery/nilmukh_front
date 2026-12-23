@@ -214,7 +214,7 @@ export function CategoryProductFiltersDrawer({
           "group relative inline-flex shrink-0 p-px transition-all duration-300",
           PRODUCT_JEWEL_SHAPE_XS,
           activeCount > 0
-            ? "bg-eyoliz-gold-dark drop-shadow-[0_3px_8px_rgba(15,118,110,0.35)]"
+            ? "bg-eyoliz-gold-dark drop-shadow-[0_3px_8px_rgba(22,22,22,0.35)]"
             : "bg-eyoliz-gold/55 hover:bg-eyoliz-gold-dark",
         )}
       >
@@ -250,7 +250,7 @@ export function CategoryProductFiltersDrawer({
               "relative flex size-[46px] items-center justify-center overflow-hidden bg-eyoliz-white transition-all duration-300 sm:size-[52px] lg:size-[46px]",
               PRODUCT_JEWEL_SHAPE_SM,
               activeCount > 0
-                ? "ring-2 ring-eyoliz-gold shadow-[0_4px_16px_rgba(15,118,110,0.28)]"
+                ? "ring-2 ring-eyoliz-gold shadow-[0_4px_16px_rgba(22,22,22,0.28)]"
                 : "ring-1 ring-eyoliz-beige/90 group-hover:ring-eyoliz-gold/45",
             )}
           >
@@ -292,7 +292,7 @@ export function CategoryProductFiltersDrawer({
           "group relative inline-flex shrink-0 p-px transition-all duration-300",
           PRODUCT_JEWEL_SHAPE_XS,
           activeCount > 0
-            ? "bg-eyoliz-gold-dark drop-shadow-[0_3px_8px_rgba(15,118,110,0.35)]"
+            ? "bg-eyoliz-gold-dark drop-shadow-[0_3px_8px_rgba(22,22,22,0.35)]"
             : "bg-eyoliz-gold/55 hover:bg-eyoliz-gold-dark",
         )}
       >
@@ -324,7 +324,7 @@ export function CategoryProductFiltersDrawer({
           "group relative flex size-9 shrink-0 p-px transition-all duration-300 sm:size-10",
           PRODUCT_JEWEL_SHAPE_SM,
           activeCount > 0
-            ? "bg-eyoliz-gold-dark drop-shadow-[0_3px_8px_rgba(15,118,110,0.35)]"
+            ? "bg-eyoliz-gold-dark drop-shadow-[0_3px_8px_rgba(22,22,22,0.35)]"
             : "bg-eyoliz-gold/55 hover:bg-eyoliz-gold-dark",
         )}
       >

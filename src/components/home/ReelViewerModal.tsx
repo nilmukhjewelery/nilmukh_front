@@ -17,7 +17,7 @@ import {
 import { InstagramIcon } from "@/components/shared/SocialIcons";
 import { cn } from "@/lib/utils";
 
-const INSTAGRAM_URL = "https://www.instagram.com/celestia_.jewels";
+const INSTAGRAM_URL = "https://www.instagram.com/nilmukh.jewels";
 const REEL_DURATION_MS = 5500;
 
 export type ReelViewerItem = {
@@ -287,7 +287,7 @@ export function ReelViewerModal({
             </span>
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-white">
-                celestia_.jewels
+                nilmukh.jewels
               </p>
               <p className="text-[11px] text-white/65">{reel.views} views</p>
             </div>

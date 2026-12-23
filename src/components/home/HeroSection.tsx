@@ -96,12 +96,12 @@ export function HeroSection() {
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-[#FAF7F2]"
+      className="relative w-full overflow-hidden bg-[#161616]"
       aria-label="Editorial jewellery campaign"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="relative w-full">
+      <div className="relative h-[410px] w-full sm:h-[470px] md:h-[520px] lg:h-[600px] xl:h-[650px]">
         {SLIDES.map((slide, index) => {
           const isActive = index === current;
 
@@ -109,57 +109,61 @@ export function HeroSection() {
             <div
               key={slide.title}
               className={cn(
-                "w-full transition-opacity duration-700 ease-in-out",
+                "absolute inset-0 transition-opacity duration-700 ease-in-out",
                 isActive
-                  ? "relative z-10 opacity-100"
-                  : "pointer-events-none absolute inset-0 z-0 opacity-0",
+                  ? "z-10 opacity-100"
+                  : "pointer-events-none z-0 opacity-0",
               )}
               aria-hidden={!isActive}
             >
               <Image
                 src={slide.image}
                 alt={slide.title}
+                fill
                 priority={index === 0}
                 sizes="100vw"
-                className="h-auto w-full object-cover"
+                className={cn(
+                  "object-cover object-[70%_center] sm:object-center",
+                  isActive && "eyoliz-hero-zoom",
+                )}
               />
 
-              {/* Subtle Gradient Overlay for Text Readability */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
+              {/* Layered editorial gradient for crisp text contrast on mobile & desktop */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/15 sm:bg-gradient-to-r sm:from-black/75 sm:via-black/40 sm:to-transparent" />
 
               {/* Editorial Text Content */}
-              <div className="absolute inset-0 mx-auto flex max-w-[1440px] items-center px-5 sm:px-10 lg:px-16">
-                <div className="max-w-lg text-white">
-                  <div className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/25 px-3 py-0.5 backdrop-blur-md sm:px-3.5 sm:py-1">
+              <div className="site-container relative z-10 flex h-full items-end pb-12 sm:items-center sm:pb-0 md:px-14 lg:px-16">
+                <div className="max-w-xl text-white">
+                  {/* <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/30 px-3 py-1 backdrop-blur-md">
                     <span className="size-1.5 rounded-full bg-[#D4AF67]" />
-                    <span className="text-[9px] font-semibold tracking-[0.2em] uppercase text-[#D4AF67] sm:text-[11px]">
+                    <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#D4AF67] sm:text-[11px]">
                       {slide.eyebrow}
                     </span>
-                  </div>
+                  </div> */}
 
-                  <h1 className="mt-2 font-serif text-xl font-light leading-tight tracking-tight sm:mt-3 sm:text-4xl md:text-5xl">
+                  <h1 className="mt-3 font-serif text-[28px] leading-[1.12] font-light tracking-tight sm:mt-4 sm:text-4xl md:text-5xl lg:text-[54px]">
                     {slide.title}
                   </h1>
 
-                  <p className="mt-1.5 hidden max-w-md text-xs font-normal leading-relaxed text-white/85 sm:mt-2.5 sm:block sm:text-sm md:text-[15px]">
+                  {/* <p className="mt-2 line-clamp-2 max-w-md text-xs leading-relaxed text-white/85 sm:mt-3 sm:line-clamp-none sm:text-sm md:text-[15px]">
                     {slide.subtitle}
-                  </p>
+                  </p> */}
 
-                  <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-3.5">
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3.5">
                     <Link
                       href={slide.primaryCtaHref}
-                      className="group inline-flex h-8 items-center gap-1.5 rounded-full bg-[#FAF7F2] px-4 text-[10px] font-semibold tracking-[0.12em] text-[#161616] uppercase shadow-md transition-all duration-300 hover:bg-[#D4AF67] sm:h-10 sm:gap-2 sm:px-6 sm:text-[11px]"
+                      className="group inline-flex h-10 items-center gap-2 rounded-full bg-[#FAF7F2] px-5 text-[11px] font-semibold tracking-[0.12em] text-[#161616] uppercase shadow-md transition-all duration-300 hover:bg-[#D4AF67] sm:h-11 sm:px-7"
                     >
                       <span>{slide.primaryCtaText}</span>
-                      <ArrowRight className="size-3 transition-transform duration-300 group-hover:translate-x-0.5 sm:size-3.5" />
+                      <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                     </Link>
-
+{/* 
                     <Link
                       href={slide.secondaryCtaHref}
-                      className="inline-flex h-8 items-center justify-center rounded-full border border-white/45 bg-black/20 px-4 text-[10px] font-medium tracking-[0.12em] text-white uppercase backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white/15 sm:h-10 sm:px-6 sm:text-[11px]"
+                      className="inline-flex h-10 items-center justify-center rounded-full border border-white/50 bg-black/25 px-5 text-[11px] font-medium tracking-[0.12em] text-white uppercase backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white/15 sm:h-11 sm:px-7"
                     >
                       {slide.secondaryCtaText}
-                    </Link>
+                    </Link> */}
                   </div>
                 </div>
               </div>
@@ -168,12 +172,12 @@ export function HeroSection() {
         })}
 
         {/* Carousel Navigation Arrows (Desktop) */}
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-20 hidden -translate-y-1/2 justify-between px-6 md:flex">
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-20 hidden -translate-y-1/2 justify-between px-4 md:flex lg:px-6">
           <button
             type="button"
             onClick={prev}
             aria-label="Previous slide"
-            className="pointer-events-auto flex size-11 items-center justify-center rounded-full border border-white/20 bg-black/20 text-white backdrop-blur-sm transition-all hover:bg-white hover:text-[#161616]"
+            className="pointer-events-auto flex size-10 items-center justify-center rounded-full border border-white/25 bg-black/25 text-white backdrop-blur-sm transition-all hover:bg-white hover:text-[#161616] lg:size-11"
           >
             <ChevronLeft className="size-5" />
           </button>
@@ -181,14 +185,14 @@ export function HeroSection() {
             type="button"
             onClick={next}
             aria-label="Next slide"
-            className="pointer-events-auto flex size-11 items-center justify-center rounded-full border border-white/20 bg-black/20 text-white backdrop-blur-sm transition-all hover:bg-white hover:text-[#161616]"
+            className="pointer-events-auto flex size-10 items-center justify-center rounded-full border border-white/25 bg-black/25 text-white backdrop-blur-sm transition-all hover:bg-white hover:text-[#161616] lg:size-11"
           >
             <ChevronRight className="size-5" />
           </button>
         </div>
 
         {/* Minimal Progress Line Indicators */}
-        <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
+        <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 sm:bottom-6">
           {SLIDES.map((slide, index) => (
             <button
               key={slide.title}
@@ -199,10 +203,10 @@ export function HeroSection() {
             >
               <span
                 className={cn(
-                  "block h-[2px] rounded-full transition-all duration-500",
+                  "block h-[2.5px] rounded-full transition-all duration-500",
                   index === current
                     ? "w-8 bg-[#D4AF67]"
-                    : "w-2.5 bg-white/40 group-hover:bg-white/70",
+                    : "w-2.5 bg-white/45 group-hover:bg-white/75",
                 )}
               />
             </button>

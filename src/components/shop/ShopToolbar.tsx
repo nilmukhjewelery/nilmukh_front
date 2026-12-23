@@ -113,13 +113,13 @@ export function ShopToolbar({
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
           className={cn(
-            "inline-flex items-center gap-1 rounded-md border border-eyoliz-gold/20 bg-[#f8fffd] font-semibold tracking-[0.05em] text-eyoliz-black uppercase transition-colors hover:border-eyoliz-gold/40",
+            "inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D8] bg-[#FAF9F6] font-semibold tracking-[0.06em] text-[#161616] uppercase transition-colors hover:border-[#8C6830]",
             alwaysStacked
-              ? "h-7 w-full justify-between px-2 text-[10px]"
+              ? "h-9 w-full justify-between px-3 text-[11px]"
               : stackedLg
-                ? "h-8 max-w-[7.5rem] px-2.5 text-[10px] lg:h-7 lg:max-w-none lg:w-full lg:justify-between lg:px-2"
-                : "h-8 max-w-[7.5rem] px-2.5 text-[10px] sm:max-w-none sm:px-3 sm:text-[11px]",
-            sortBy && "border-eyoliz-gold-dark/35 bg-eyoliz-champagne/40 text-eyoliz-gold-dark",
+                ? "h-9 max-w-[8rem] px-3 text-[11px] lg:w-full lg:max-w-none lg:justify-between"
+                : "h-9 max-w-[8rem] px-3 text-[11px] sm:max-w-none sm:px-3.5",
+            sortBy && "border-[#161616] bg-[#FAF7F2] text-[#161616]",
           )}
         >
           <span className="truncate">{sortLabel(sortBy)}</span>
@@ -171,12 +171,12 @@ export function ShopToolbar({
 
       <div
         className={cn(
-          "flex min-w-0 items-center gap-1 rounded-md border border-eyoliz-gold/20 bg-[#f8fffd]",
+          "flex min-w-0 items-center gap-1 rounded-lg border border-[#E5E0D8] bg-[#FAF9F6]",
           alwaysStacked
-            ? "w-full px-1"
+            ? "w-full px-1.5"
             : stackedLg
-              ? "px-1.5 lg:w-full lg:px-1"
-              : "px-1.5 sm:gap-1.5 sm:px-2",
+              ? "px-2 lg:w-full lg:px-1.5"
+              : "px-2 sm:gap-1.5 sm:px-2.5",
         )}
       >
         <Input

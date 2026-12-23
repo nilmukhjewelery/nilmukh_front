@@ -2,139 +2,144 @@
 
 import Link from "next/link";
 import {
-  ArrowRight,
   CheckCircle2,
   ExternalLink,
+  Gem,
   MapPin,
   Navigation,
   Phone,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import { InstagramIcon } from "@/components/shared/SocialIcons";
 import { AboutFadeIn } from "@/components/about/AboutFadeIn";
+import { ABOUT_PILLARS, ABOUT_STATS, ABOUT_VALUES } from "@/components/about/aboutData";
 import { HeadingHighlight } from "@/components/shared/HeadingHighlight";
 import {
-  PRODUCT_JEWEL_SHAPE,
-  PRODUCT_JEWEL_SHAPE_SM,
-} from "@/components/products/productJewelShape";
-import {
-  STORE_PHONE_DISPLAY,
   STORE_PHONE_2_DISPLAY,
-  buildTelHref,
   buildTel2Href,
 } from "@/lib/storeContact";
-import { cn } from "@/lib/utils";
 
 const GST_NUMBER = "24AFZPG3924K1Z0";
-const PARENT_COMPANY = "Sadhana Sales";
-const OPERATING_FIRM = "Viral Imitation";
-const BRAND_NAME = "nilmukh";
-const INSTAGRAM_URL = "https://www.instagram.com/sadhana_jewels?bqrl=MTF6cjgxY2M1cWV3eA==";
-const INSTAGRAM_HANDLE = "@sadhana_jewels";
+const BRAND_NAME = "Nilmukh Fine Jewellery";
+const INSTAGRAM_URL = "https://www.instagram.com/nilmukh.jewels";
+const INSTAGRAM_HANDLE = "@nilmukh.jewels";
 const STORE_ADDRESS =
-  "Imitations Market, Panjrapol, Opposite Ganesh Hardware, Sant Kabir Road, Rajkot, Gujarat - 360003, India";
+  "Imitation Market, Sant Kabir Road, Rajkot, Gujarat - 360003, India";
 
-// Exact Google Maps place & directions for Sadhana Sales, Rajkot
 const MAPS_DIRECTIONS_URL =
-  "https://www.google.com/maps/dir/?api=1&destination=Sadhana+Sales,+Sant+Kabir+Main+Road,+Rajkot,+Gujarat";
+  "https://www.google.com/maps/dir/?api=1&destination=Sant+Kabir+Road,+Rajkot,+Gujarat+360003";
 const MAPS_PLACE_URL =
-  "https://www.google.com/maps/place/Sadhana+Sales/@22.3001946,70.813892,17z/data=!3m1!4b1!4m6!3m5!1s0x13ff465871f9af4f:0xfaf85fe6e8850a28!8m2!3d22.3001946!4d70.813892";
+  "https://www.google.com/maps/search/?api=1&query=Imitation+Market+Sant+Kabir+Road+Rajkot+Gujarat+360003";
 
 export function AboutOrganizationSection() {
   return (
-    <section className="mt-2 sm:mt-4 lg:mt-5">
+    <section className="space-y-8 sm:space-y-10">
       <AboutFadeIn>
-        <HeadingHighlight
-          eyebrow="Corporate Heritage & Structure"
-          title="nilmukh"
-          highlight="of Viral Imitation"
-          description="Proudly powered by SADHANA SALES — trusted manufacturers and wholesale purveyors of fine imitation jewellery based in Rajkot, Gujarat."
-          align="center"
-          as="h1"
-          animated={false}
-        />
+        <div className="text-center">
+          <p className="site-eyebrow">About Us</p>
+          <HeadingHighlight
+            title={BRAND_NAME}
+            align="center"
+            as="h1"
+            className="mt-1.5"
+          />
+          <p className="site-subheading mx-auto mt-2.5 max-w-2xl">
+            Crafted in Rajkot, Gujarat — Nilmukh Fine Jewellery brings together signature 18k gold-plated craftsmanship, anti-tarnish durability, and timeless Indian design for everyday wear, celebrations, and retail partners across India.
+          </p>
+        </div>
       </AboutFadeIn>
 
-
-      <AboutFadeIn className="mx-auto mt-4 max-w-7xl sm:mt-6" delay={0.1}>
-        <div
-          className={cn(
-            "overflow-hidden rounded-xl border border-eyoliz-gold/30 bg-eyoliz-white p-3 shadow-[0_12px_36px_rgba(20,184,166,0.1)] sm:p-5",
-            PRODUCT_JEWEL_SHAPE,
-          )}
-        >
-
-          <div className="mt-4 flex flex-col items-center justify-between gap-2.5 lg:flex-row lg:gap-3">
-
-            <div className="flex w-full flex-1 flex-col items-center justify-center rounded-2xl border border-eyoliz-gold/30 bg-eyoliz-ivory/60 px-4 py-3 text-center shadow-xs transition-all hover:border-eyoliz-gold/60 hover:bg-eyoliz-champagne/20 sm:py-3.5">
-              <h4 className="font-serif text-base font-bold text-eyoliz-black sm:text-lg">
-                nilmukh
-              </h4>
-              <p className="mt-0.5 text-[11px] font-medium text-eyoliz-gold-dark uppercase tracking-wider">
-                Brand
+      {/* Brand Highlights & Stats */}
+      <AboutFadeIn delay={0.05}>
+        <div className="overflow-hidden rounded-2xl border border-[#EFE9DF] bg-white shadow-xs">
+          <div className="grid lg:grid-cols-12">
+            <div className="border-b border-[#EFE9DF] p-6 sm:p-8 lg:col-span-7 lg:border-r lg:border-b-0">
+              <p className="site-eyebrow">The Nilmukh Standard</p>
+              <h2 className="mt-1.5 text-xl font-semibold text-[#161616] sm:text-2xl">
+                Designed for Everyday Luxury &amp; Timeless Occasions
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#6B655E]">
+                Every Nilmukh piece is carefully finished for lasting brilliance, skin-safe comfort, and dependable quality — from modern daily essentials to bridal and festive collections.
               </p>
+
+              <ul className="mt-6 space-y-4">
+                {ABOUT_PILLARS.map((pillar) => (
+                  <li key={pillar.title} className="flex items-start gap-3.5">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#EFE9DF] bg-[#FAF7F2] text-[#8C6830]">
+                      <pillar.icon className="size-4" strokeWidth={1.75} />
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold text-[#161616]">{pillar.title}</p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-[#6B655E] sm:text-sm">
+                        {pillar.text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="flex shrink-0 items-center justify-center">
-              <div className="flex size-7 items-center justify-center rounded-full border border-eyoliz-gold/40 bg-eyoliz-champagne/60 text-eyoliz-gold-dark shadow-xs lg:rotate-0 rotate-90 sm:size-8">
-                <ArrowRight className="size-3.5" strokeWidth={2} />
+            <div className="flex flex-col justify-center bg-[#FAF7F2] p-6 sm:p-8 lg:col-span-5">
+              <p className="site-eyebrow">Nilmukh By The Numbers</p>
+              <div className="mt-4 grid grid-cols-2 gap-3.5 sm:gap-4">
+                {ABOUT_STATS.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-xl border border-[#EFE9DF] bg-white px-4 py-5 text-center shadow-2xs"
+                  >
+                    <p className="text-2xl font-semibold text-[#161616] sm:text-3xl">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1 text-[11px] font-medium tracking-wider text-[#8C6830] uppercase">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
               </div>
-            </div>
-
-            <div className="flex w-full flex-1 flex-col items-center justify-center rounded-2xl border border-eyoliz-gold/30 bg-eyoliz-ivory/60 px-4 py-3 text-center shadow-xs transition-all hover:border-eyoliz-gold/60 hover:bg-eyoliz-champagne/20 sm:py-3.5">
-              <h4 className="font-serif text-base font-bold text-eyoliz-black sm:text-lg">
-                Viral Imitation
-              </h4>
-              <p className="mt-0.5 text-[11px] font-medium text-eyoliz-gold-dark uppercase tracking-wider">
-                Operating Firm
-              </p>
-            </div>
-
-            <div className="flex shrink-0 items-center justify-center">
-              <div className="flex size-7 items-center justify-center rounded-full border border-eyoliz-gold/40 bg-eyoliz-champagne/60 text-eyoliz-gold-dark shadow-xs lg:rotate-0 rotate-90 sm:size-8">
-                <ArrowRight className="size-3.5" strokeWidth={2} />
-              </div>
-            </div>
-
-            {/* Point 3: Sadhana Sales */}
-            <div className="flex w-full flex-1 flex-col items-center justify-center rounded-2xl border border-eyoliz-gold/50 bg-eyoliz-champagne/30 px-4 py-3 text-center shadow-xs transition-all hover:border-eyoliz-gold/80 hover:bg-eyoliz-champagne/45 sm:py-3.5">
-              <h4 className="font-serif text-base font-bold text-eyoliz-black sm:text-lg">
-                Sadhana Sales
-              </h4>
-              <p className="mt-0.5 text-[11px] font-bold text-eyoliz-gold-dark uppercase tracking-wider">
-                Parent Company
-              </p>
             </div>
           </div>
         </div>
       </AboutFadeIn>
 
-      {/* 1. FIRST: Top Cards Grid (GST, Corporate Hierarchy, Headquarters) */}
-      <AboutFadeIn className="mx-auto mt-6 max-w-7xl sm:mt-8" delay={0.08}>
-        <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {/* Card 1: GST Details (FIRST) */}
-          <div
-            className={cn(
-              "relative overflow-hidden rounded-2xl border border-eyoliz-gold/40 bg-eyoliz-white p-5 shadow-[0_8px_32px_rgba(20,184,166,0.12)] sm:p-6",
-              PRODUCT_JEWEL_SHAPE,
-            )}
-          >
-            <div className="flex items-center justify-between gap-3 border-b border-eyoliz-beige/70 pb-3">
+      {/* Core Values */}
+      <AboutFadeIn delay={0.08}>
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+          {ABOUT_VALUES.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-xl border border-[#EFE9DF] bg-white p-5 shadow-2xs transition-shadow hover:shadow-sm"
+            >
+              <span className="flex size-10 items-center justify-center rounded-lg bg-[#FAF7F2] text-[#8C6830]">
+                <item.icon className="size-4.5" strokeWidth={1.75} />
+              </span>
+              <h3 className="mt-3.5 text-sm font-semibold text-[#161616]">
+                {item.title}
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#6B655E]">
+                {item.text}
+              </p>
+            </div>
+          ))}
+        </div>
+      </AboutFadeIn>
+
+      {/* Business, Social & Store Info Cards */}
+      <AboutFadeIn delay={0.1}>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-2 lg:gap-5">
+          {/* Card 1: GST Verification */}
+          {/* <div className="rounded-2xl border border-[#EFE9DF] bg-white p-5 shadow-xs sm:p-6">
+            <div className="flex items-center justify-between gap-3 border-b border-[#EFE9DF] pb-3.5">
               <div className="flex items-center gap-2.5">
-                <span
-                  className={cn(
-                    "flex size-9 items-center justify-center border border-eyoliz-gold/30 bg-eyoliz-champagne/60 text-eyoliz-gold-dark",
-                    PRODUCT_JEWEL_SHAPE_SM,
-                  )}
-                >
+                <span className="flex size-9 items-center justify-center rounded-lg border border-[#EFE9DF] bg-[#FAF7F2] text-[#8C6830]">
                   <ShieldCheck className="size-4" strokeWidth={1.75} />
                 </span>
                 <div>
-                  <p className="text-[10px] font-semibold tracking-[0.16em] text-eyoliz-gold-dark uppercase">
+                  <p className="text-[10px] font-semibold tracking-[0.16em] text-[#8C6830] uppercase">
                     Tax Verification
                   </p>
-                  <h2 className="font-serif text-base text-eyoliz-black sm:text-lg">
-                    GST Number
+                  <h2 className="text-base font-semibold text-[#161616]">
+                    GST Details
                   </h2>
                 </div>
               </div>
@@ -147,185 +152,144 @@ export function AboutOrganizationSection() {
 
             <div className="mt-4 space-y-3 text-xs sm:text-sm">
               <div>
-                <p className="text-[11px] font-medium text-eyoliz-black/55 uppercase tracking-wider">
-                  Goods &amp; Services Tax Identification Number (GSTIN)
+                <p className="text-[11px] font-medium tracking-wider text-[#6B655E] uppercase">
+                  GSTIN
                 </p>
-                <div className="mt-1.5 flex items-center rounded-xl border border-eyoliz-gold/30 bg-eyoliz-ivory/80 px-3.5 py-2.5">
-                  <span className="font-mono text-base font-bold tracking-wider text-eyoliz-black sm:text-lg">
+                <div className="mt-1.5 rounded-lg border border-[#EFE9DF] bg-[#FAF9F6] px-3.5 py-2.5">
+                  <span className="text-base font-semibold tracking-wider text-[#161616]">
                     {GST_NUMBER}
                   </span>
                 </div>
               </div>
 
-              <div className="pt-1 text-eyoliz-black/75">
-                <p className="text-[11px] text-eyoliz-black/55">Registered Taxpayer</p>
-                <p className="font-medium text-eyoliz-black">
-                  Viral Imitation
+              <div className="pt-1">
+                <p className="text-[11px] text-[#6B655E]">Brand &amp; Store</p>
+                <p className="font-semibold text-[#161616]">
+                  {BRAND_NAME}
                 </p>
               </div>
             </div>
-          </div>
+          </div> */}
 
           {/* Card 2: Official Instagram */}
-          <div
-            className={cn(
-              "relative overflow-hidden rounded-2xl border border-eyoliz-gold/30 bg-eyoliz-white p-5 shadow-[0_8px_32px_rgba(20,184,166,0.12)] sm:p-6",
-              PRODUCT_JEWEL_SHAPE,
-            )}
-          >
-            <div className="flex items-center justify-between gap-3 border-b border-eyoliz-beige/70 pb-3">
+          <div className="rounded-2xl border border-[#EFE9DF] bg-white p-5 shadow-xs sm:p-6">
+            <div className="flex items-center justify-between gap-3 border-b border-[#EFE9DF] pb-3.5">
               <div className="flex items-center gap-2.5">
-                <span
-                  className={cn(
-                    "flex size-9 items-center justify-center border border-eyoliz-gold/30 bg-eyoliz-champagne/60 text-eyoliz-gold-dark",
-                    PRODUCT_JEWEL_SHAPE_SM,
-                  )}
-                >
+                <span className="flex size-9 items-center justify-center rounded-lg border border-[#EFE9DF] bg-[#FAF7F2] text-[#8C6830]">
                   <InstagramIcon className="size-4" />
                 </span>
                 <div>
-                  <p className="text-[10px] font-semibold tracking-[0.16em] text-eyoliz-gold-dark uppercase">
+                  <p className="text-[10px] font-semibold tracking-[0.16em] text-[#8C6830] uppercase">
                     Social Channel
                   </p>
-                  <h2 className="font-serif text-base text-eyoliz-black sm:text-lg">
+                  <h2 className="text-base font-semibold text-[#161616]">
                     Instagram
                   </h2>
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-1 rounded-full bg-pink-50 px-2.5 py-0.5 text-[11px] font-medium text-pink-700">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-medium text-[#8C6830]">
                 Official
               </span>
             </div>
 
             <div className="mt-4 space-y-3 text-xs sm:text-sm">
               <div>
-                <p className="text-[11px] font-medium text-eyoliz-black/55 uppercase tracking-wider">
+                <p className="text-[11px] font-medium tracking-wider text-[#6B655E] uppercase">
                   Instagram Handle
                 </p>
-                <div className="mt-1.5 flex items-center justify-between rounded-xl border border-eyoliz-gold/30 bg-eyoliz-ivory/80 px-3.5 py-2.5">
-                  <span className="font-mono text-base font-bold tracking-wider text-eyoliz-black sm:text-lg">
+                <div className="mt-1.5 rounded-lg border border-[#EFE9DF] bg-[#FAF9F6] px-3.5 py-2.5">
+                  <span className="text-base font-semibold tracking-wide text-[#161616]">
                     {INSTAGRAM_HANDLE}
                   </span>
                 </div>
               </div>
 
-              <div className="pt-1 text-eyoliz-black/75">
-                <p className="text-[11px] text-eyoliz-black/55">Follow Our Latest Creations</p>
-                <p className="font-medium text-eyoliz-black">
+              <div>
+                <p className="text-[11px] text-[#6B655E]">Latest Creations</p>
+                <p className="font-medium text-[#161616]">
                   Daily drops, styling reels &amp; new arrivals
                 </p>
               </div>
 
-              <div className="pt-1">
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    "inline-flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-eyoliz-gold/20 px-4 text-xs font-semibold tracking-wider text-eyoliz-gold-dark transition-all hover:bg-eyoliz-gold/30 uppercase",
-                  )}
-                >
-                  <InstagramIcon className="size-3.5" />
-                  Follow on Instagram
-                  <ExternalLink className="size-3" />
-                </a>
-              </div>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#EFE9DF] bg-[#FAF7F2] px-4 text-xs font-semibold tracking-wider text-[#161616] uppercase transition-colors hover:border-[#8C6830] hover:bg-[#161616] hover:text-white"
+              >
+                <InstagramIcon className="size-3.5" />
+                Follow on Instagram
+                <ExternalLink className="size-3" />
+              </a>
             </div>
           </div>
 
           {/* Card 3: Address & Quick Connect */}
-          <div
-            className={cn(
-              "relative overflow-hidden rounded-2xl border border-eyoliz-gold/30 bg-eyoliz-white p-5 shadow-[0_8px_32px_rgba(20,184,166,0.12)] sm:p-6 md:col-span-2 lg:col-span-1",
-              PRODUCT_JEWEL_SHAPE,
-            )}
-          >
-            <div className="flex items-center gap-2.5 border-b border-eyoliz-beige/70 pb-3">
-              <span
-                className={cn(
-                  "flex size-9 items-center justify-center border border-eyoliz-gold/30 bg-eyoliz-champagne/60 text-eyoliz-gold-dark",
-                  PRODUCT_JEWEL_SHAPE_SM,
-                )}
-              >
+          <div className="rounded-2xl border border-[#EFE9DF] bg-white p-5 shadow-xs sm:p-6 md:col-span-2 lg:col-span-1">
+            <div className="flex items-center gap-2.5 border-b border-[#EFE9DF] pb-3.5">
+              <span className="flex size-9 items-center justify-center rounded-lg border border-[#EFE9DF] bg-[#FAF7F2] text-[#8C6830]">
                 <MapPin className="size-4" strokeWidth={1.75} />
               </span>
               <div>
-                <p className="text-[10px] font-semibold tracking-[0.16em] text-eyoliz-gold-dark uppercase">
+                <p className="text-[10px] font-semibold tracking-[0.16em] text-[#8C6830] uppercase">
                   Headquarters &amp; Store
                 </p>
-                <h2 className="font-serif text-base text-eyoliz-black sm:text-lg">
+                <h2 className="text-base font-semibold text-[#161616]">
                   Rajkot, Gujarat
                 </h2>
               </div>
             </div>
 
             <div className="mt-4 space-y-3 text-xs sm:text-sm">
-              <p className="leading-relaxed text-eyoliz-black/75">{STORE_ADDRESS}</p>
+              <p className="leading-relaxed text-[#6B655E]">{STORE_ADDRESS}</p>
 
-              <div className="space-y-1.5 border-t border-eyoliz-beige/70 pt-2 text-xs">
+              <div className="space-y-1.5 border-t border-[#EFE9DF] pt-2.5 text-xs">
                 <div className="flex items-center gap-2">
-                  <Phone className="size-3.5 text-eyoliz-gold-dark shrink-0" />
+                  <Phone className="size-3.5 shrink-0 text-[#8C6830]" />
                   <Link
                     href={buildTel2Href()}
-                    className="font-medium text-eyoliz-black hover:text-eyoliz-gold-dark transition-colors"
+                    className="font-medium text-[#161616] transition-colors hover:text-[#8C6830]"
                   >
                     {STORE_PHONE_2_DISPLAY}
                   </Link>
                 </div>
                 <div className="flex items-center gap-2">
-                  <InstagramIcon className="size-3.5 text-eyoliz-gold-dark shrink-0" />
-                  <a
-                    href={INSTAGRAM_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-eyoliz-black hover:text-eyoliz-gold-dark transition-colors"
-                  >
-                    {INSTAGRAM_HANDLE}
-                  </a>
+                  <Gem className="size-3.5 shrink-0 text-[#8C6830]" />
+                  <span className="font-medium text-[#161616]">
+                    Retail &amp; Wholesale Enquiries
+                  </span>
                 </div>
               </div>
 
-              <div className="pt-1">
-                <a
-                  href={MAPS_DIRECTIONS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    "inline-flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-eyoliz-gold/20 px-4 text-xs font-semibold tracking-wider text-eyoliz-gold-dark transition-all hover:bg-eyoliz-gold/30 uppercase",
-                  )}
-                >
-                  <Navigation className="size-3.5" />
-                  Get Directions
-                </a>
-              </div>
+              <a
+                href={MAPS_DIRECTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#EFE9DF] bg-[#FAF7F2] px-4 text-xs font-semibold tracking-wider text-[#161616] uppercase transition-colors hover:border-[#8C6830] hover:bg-[#161616] hover:text-white"
+              >
+                <Navigation className="size-3.5" />
+                Get Directions
+              </a>
             </div>
           </div>
         </div>
       </AboutFadeIn>
 
-      {/* 2. PROPER POINT DESIGN: Company Names Connected with Arrows */}
-
-
-      {/* 3. THEN: Google Maps Embed Section */}
-      <AboutFadeIn className="mx-auto mt-6 max-w-7xl sm:mt-8" delay={0.14}>
-        <div
-          className={cn(
-            "overflow-hidden rounded-3xl border border-eyoliz-gold/30 bg-eyoliz-white p-2 shadow-[0_16px_48px_rgba(20,184,166,0.14)] sm:p-3",
-            PRODUCT_JEWEL_SHAPE,
-          )}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-eyoliz-beige/70 px-4 py-3 sm:px-5">
+      {/* Google Maps Section */}
+      <AboutFadeIn delay={0.14}>
+        <div className="overflow-hidden rounded-2xl border border-[#EFE9DF] bg-white p-2 shadow-xs sm:p-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFE9DF] px-4 py-3 sm:px-5">
             <div className="flex items-center gap-2.5">
-              <div className="flex size-7 items-center justify-center rounded-full bg-eyoliz-champagne/80 text-eyoliz-gold-dark">
-                <MapPin className="size-3.5" strokeWidth={2} />
+              <div className="flex size-8 items-center justify-center rounded-full bg-[#FAF7F2] text-[#8C6830]">
+                <Sparkles className="size-3.5" strokeWidth={2} />
               </div>
               <div>
-                <h3 className="font-serif text-sm font-medium text-eyoliz-black sm:text-base">
-                  Sadhana Sales Store &amp; Office Location
+                <h3 className="text-sm font-semibold text-[#161616] sm:text-base">
+                  Nilmukh Store &amp; Office Location
                 </h3>
-                <p className="text-[11px] text-eyoliz-black/55">
-                  Sant Kabir Road, Rajkot, Gujarat
+                <p className="text-[11px] text-[#6B655E]">
+                  Imitation Market, Sant Kabir Road, Rajkot, Gujarat
                 </p>
               </div>
             </div>
@@ -335,17 +299,17 @@ export function AboutOrganizationSection() {
                 href={MAPS_DIRECTIONS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-eyoliz-gold-dark transition-colors hover:text-eyoliz-black"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8C6830] transition-colors hover:text-[#161616]"
               >
                 <Navigation className="size-3" />
                 Directions
               </a>
-              <span className="text-eyoliz-black/20" aria-hidden="true">|</span>
+              <span className="text-neutral-300" aria-hidden="true">|</span>
               <a
                 href={MAPS_PLACE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-eyoliz-gold-dark transition-colors hover:text-eyoliz-black"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8C6830] transition-colors hover:text-[#161616]"
               >
                 View on Google Maps
                 <ExternalLink className="size-3" />
@@ -353,17 +317,17 @@ export function AboutOrganizationSection() {
             </div>
           </div>
 
-          <div className="relative mt-2 w-full overflow-hidden rounded-2xl bg-eyoliz-ivory">
+          <div className="relative mt-2 w-full overflow-hidden rounded-xl bg-[#FAF9F6]">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.413541388603!2d70.81389200958093!3d22.30019464281676!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13ff465871f9af4f%3A0xfaf85fe6e8850a28!2sSadhana%20Sales!5e0!3m2!1sen!2sin!4v1795177639249!5m2!1sen!2sin"
+              src="https://www.google.com/maps?q=Sant+Kabir+Road,Rajkot,Gujarat+360003&output=embed"
               width="100%"
-              height="450"
+              height="420"
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
-              title="Sadhana Sales Rajkot Location Map"
-              className="h-[360px] w-full border-0 sm:h-[450px]"
+              title="Nilmukh Fine Jewellery Rajkot Location Map"
+              className="h-[340px] w-full border-0 sm:h-[420px]"
             />
           </div>
         </div>

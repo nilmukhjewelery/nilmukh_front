@@ -336,7 +336,7 @@ export function ProductDetailPanel({
               }
               transition={{ duration: 0.85, ease: easeOut }}
               className={cn(
-                "relative z-10 inline-flex h-11 w-full items-center justify-center border-0 px-8 text-xs font-semibold tracking-[0.16em] uppercase shadow-[0_6px_18px_rgba(15,118,110,0.25)] transition-colors",
+                "relative z-10 inline-flex h-11 w-full items-center justify-center border-0 px-8 text-xs font-semibold tracking-[0.16em] uppercase shadow-[0_6px_18px_rgba(22,22,22,0.25)] transition-colors",
                 PRODUCT_JEWEL_SHAPE_MD,
                 canPurchase
                   ? "bg-eyoliz-black text-eyoliz-white hover:bg-eyoliz-gold-dark"

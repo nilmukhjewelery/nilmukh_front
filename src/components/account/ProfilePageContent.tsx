@@ -212,7 +212,7 @@ export function ProfilePageContent() {
         >
           <div className={cn("overflow-hidden bg-eyoliz-white", PRODUCT_JEWEL_SHAPE)}>
             <div className="relative border-b border-eyoliz-beige/70 bg-linear-to-br from-eyoliz-pink/45 via-eyoliz-cream to-white px-4 py-5 sm:px-6 sm:py-6">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_100%_0%,rgba(20,184,166,0.35)_0%,transparent_55%)]" />
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_100%_0%,rgba(140,104,48,0.35)_0%,transparent_55%)]" />
 
               <div className="relative flex items-center gap-3.5 sm:gap-4">
                 <div

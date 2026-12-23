@@ -18,40 +18,37 @@ export function PolicyPageLayout({
   children,
 }: PolicyPageLayoutProps) {
   return (
-    <div className="relative min-h-[70vh] overflow-hidden bg-eyoliz-ivory py-4 lg:py-6">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(20,184,166,0.12)_0%,transparent_55%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_90%_90%,rgba(20,184,166,0.08)_0%,transparent_45%)]" />
-
-      <div className="relative mx-auto w-full max-w-[1440px] px-4 lg:px-8">
+    <div className="relative min-h-[70vh] overflow-hidden bg-[#FAF9F6] py-6 pb-12 sm:py-8 lg:py-10">
+      <div className="site-container relative">
         <nav
           aria-label="Breadcrumb"
-          className="mb-2 flex flex-wrap items-center gap-2 text-sm"
+          className="mb-4 flex flex-wrap items-center gap-2 text-xs sm:text-sm"
         >
           <Link 
 prefetch={false} 
             href="/"
-            className="text-eyoliz-black/45 transition-colors hover:text-eyoliz-gold-dark"
+            className="text-neutral-500 transition-colors hover:text-[#8C6830]"
           >
             Home
           </Link>
-          <ChevronRight className="size-3.5 text-eyoliz-black/25" strokeWidth={1.5} />
-          <span className="text-eyoliz-black/70">{title}</span>
+          <ChevronRight className="size-3.5 text-neutral-400" strokeWidth={1.5} />
+          <span className="font-medium text-[#161616]">{title}</span>
         </nav>
 
-        <header className="mb-2 rounded-3xl border border-eyoliz-beige/80 bg-eyoliz-white px-6 py-6 shadow-[0_16px_48px_rgba(17,17,17,0.06)] sm:px-10 sm:py-4">
+        <header className="mb-6 rounded-2xl border border-[#EFE9DF] bg-white px-6 py-6 shadow-xs sm:px-8 sm:py-7">
           <div className="flex items-start gap-4">
-            <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-eyoliz-gold/30 bg-eyoliz-champagne/50">
-                <Icon className="size-7 text-eyoliz-gold-dark" strokeWidth={1.5} />
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-[#EFE9DF] bg-[#FAF7F2] sm:size-14">
+                <Icon className="size-6 text-[#8C6830] sm:size-7" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-[10px] font-medium tracking-[0.22em] text-eyoliz-gold-dark uppercase">
+              <p className="site-eyebrow">
                 {eyebrow}
               </p>
-              <h1 className="mt-1 font-serif text-3xl text-eyoliz-black sm:text-4xl">
+              <h1 className="mt-1 font-serif text-2xl font-light text-[#161616] sm:text-3xl lg:text-4xl">
                 {title}
               </h1>
               {lastUpdated ? (
-                <p className="mt-2 text-sm text-eyoliz-black/50">
+                <p className="mt-1.5 text-xs text-[#6B655E] sm:text-sm">
                   Last Updated: {lastUpdated}
                 </p>
               ) : null}

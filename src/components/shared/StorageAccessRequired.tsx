@@ -94,12 +94,12 @@ export function StorageAccessRequired() {
 
   return (
     <div className="fixed inset-0 z-[100000] flex min-h-[100dvh] items-center justify-center overflow-y-auto overscroll-contain bg-eyoliz-ivory p-3 sm:p-4 md:p-6 antialiased">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(20,184,166,0.2)_0%,transparent_60%)]" />
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(15,118,110,0.12)_0%,transparent_60%)]" />
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(140,104,48,0.2)_0%,transparent_60%)]" />
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(22,22,22,0.12)_0%,transparent_60%)]" />
 
       <div
         className={cn(
-          "relative my-auto w-full max-w-[480px] bg-eyoliz-gold/40 p-px drop-shadow-[0_12px_40px_rgba(15,118,110,0.16)]",
+          "relative my-auto w-full max-w-[480px] bg-eyoliz-gold/40 p-px drop-shadow-[0_12px_40px_rgba(22,22,22,0.16)]",
           PRODUCT_JEWEL_SHAPE,
         )}
       >

@@ -132,7 +132,7 @@ export function ProductDetailStickyBar({
             "relative z-10 inline-flex h-11 w-full max-w-full items-center justify-center gap-2 rounded-none border-0 px-4 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors duration-300",
             PRODUCT_JEWEL_SHAPE_MD,
             inStock
-              ? "bg-eyoliz-black text-eyoliz-white shadow-[0_8px_24px_rgba(15,118,110,0.28)] hover:bg-eyoliz-gold-dark"
+              ? "bg-eyoliz-black text-eyoliz-white shadow-[0_8px_24px_rgba(22,22,22,0.28)] hover:bg-eyoliz-gold-dark"
               : "cursor-not-allowed bg-eyoliz-black/25 text-eyoliz-white/70",
           )}
         >

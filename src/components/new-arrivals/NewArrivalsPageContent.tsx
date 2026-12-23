@@ -130,8 +130,8 @@ export function NewArrivalsPageContent() {
       /> */}
 
       <div className="relative min-h-[60vh] overflow-hidden bg-eyoliz-ivory py-4 sm:py-6 lg:py-6">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(20,184,166,0.14)_0%,transparent_55%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_90%_90%,rgba(20,184,166,0.08)_0%,transparent_45%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(140,104,48,0.14)_0%,transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_90%_90%,rgba(140,104,48,0.08)_0%,transparent_45%)]" />
 
         <div className="relative mx-auto max-w-[1440px] px-1 lg:px-2">
           {/* <nav

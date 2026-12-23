@@ -26,22 +26,22 @@ export function NewsletterSection() {
   };
 
   return (
-    <section className="bg-[#FAF7F2] py-5 sm:py-6 border-t border-[#EFE9DF]" aria-labelledby="newsletter-heading">
-      <div className="mx-auto max-w-[1140px] px-3 sm:px-4 lg:px-6">
+    <section className="site-section border-t border-[#EFE9DF] bg-[#FAF7F2]" aria-labelledby="newsletter-heading">
+      <div className="site-container">
         <div className="mx-auto max-w-xl text-center">
-          <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.24em] text-[#8C6830] uppercase">
+          <div className="site-eyebrow inline-flex items-center gap-1.5">
             <Sparkles className="size-3" />
             <span>Join The Circle</span>
           </div>
 
           <h2
             id="newsletter-heading"
-            className="mt-2.5 font-serif text-3xl font-light tracking-tight text-[#161616] sm:text-4xl"
+            className="site-heading mt-2"
           >
             Stay in the Glow
           </h2>
 
-          <p className="mt-2 text-xs text-[#78726A] sm:text-sm">
+          <p className="site-subheading mt-2">
             Discover new collections, exclusive offers, and jewellery inspiration.
           </p>
 
@@ -51,16 +51,16 @@ export function NewsletterSection() {
               <span>Thank you for subscribing. Check your inbox soon!</span>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="mt-6 flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
+            <form onSubmit={handleSubmit} className="mx-auto mt-6 flex max-w-md flex-col gap-2.5 sm:flex-row">
               <div className="relative flex-1">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[#78726A]" />
+                <Mail className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#78726A]" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
                   required
-                  className="h-11 w-full rounded-full border border-[#EFE9DF] bg-white pl-10 pr-4 text-xs text-[#161616] placeholder:text-[#A39B91] focus:border-[#8C6830] focus:outline-none"
+                  className="h-11 w-full rounded-full border border-[#E5E0D8] bg-white pl-10 pr-4 text-sm text-[#161616] placeholder:text-[#A39B91] focus:border-[#161616] focus:outline-none focus:ring-2 focus:ring-[#8C6830]/15"
                 />
               </div>
               <button
@@ -73,7 +73,7 @@ export function NewsletterSection() {
             </form>
           )}
 
-          <p className="mt-3 text-[10.5px] text-[#A39B91]">
+          <p className="mt-3 text-[11px] text-[#8E867D]">
             By subscribing you agree to receive email updates. Unsubscribe anytime.
           </p>
         </div>

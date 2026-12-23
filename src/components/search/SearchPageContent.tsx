@@ -257,7 +257,7 @@ prefetch={false}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Search for Products, Brands and More"
                 className={cn(
-                  "w-full rounded-xl border border-eyoliz-gold/35 bg-eyoliz-ivory/50 pr-10 pl-11 text-sm text-eyoliz-black outline-none transition-all placeholder:text-eyoliz-black/40 focus:border-eyoliz-gold focus:bg-eyoliz-white focus:shadow-[0_0_0_4px_rgba(20,184,166,0.14)] sm:pl-14 [&::-webkit-search-cancel-button]:hidden",
+                  "w-full rounded-xl border border-eyoliz-gold/35 bg-eyoliz-ivory/50 pr-10 pl-11 text-sm text-eyoliz-black outline-none transition-all placeholder:text-eyoliz-black/40 focus:border-eyoliz-gold focus:bg-eyoliz-white focus:shadow-[0_0_0_4px_rgba(140,104,48,0.14)] sm:pl-14 [&::-webkit-search-cancel-button]:hidden",
                   isStuck || queryFromUrl
                     ? "h-9 rounded-lg text-sm sm:h-10"
                     : "h-11 sm:h-12 sm:rounded-2xl sm:text-base",
@@ -290,7 +290,7 @@ prefetch={false}
       </div>
 
       <div className="relative mx-auto max-w-[1440px] px-1 pt-4 sm:px-2 sm:pt-5 lg:px-2">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(20,184,166,0.1)_0%,transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(140,104,48,0.1)_0%,transparent_55%)]" />
 
         <div className="relative">
           {showEmptyQuery ? (

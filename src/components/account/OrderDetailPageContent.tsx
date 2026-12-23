@@ -71,7 +71,7 @@ function JewelPanel({
   return (
     <div
       className={cn(
-        "bg-eyoliz-gold/40 p-px drop-shadow-[0_10px_36px_rgba(15,118,110,0.1)]",
+        "bg-eyoliz-gold/40 p-px drop-shadow-[0_10px_36px_rgba(22,22,22,0.1)]",
         shape,
       )}
     >

@@ -77,7 +77,7 @@ export function SimilarProductsSection({
           <p className="text-[10px] font-medium tracking-[0.16em] text-eyoliz-gold-dark uppercase sm:text-[11px]">
             You may also like
           </p>
-          <h2 className="mt-1 font-serif text-3xl text-eyoliz-black sm:text-5xl">
+          <h2 className="site-heading mt-1">
             Similar in {categoryLabel}
           </h2>
         </div>
@@ -111,7 +111,7 @@ export function SimilarProductsSection({
         >
           <div
             ref={trackRef}
-            className="flex w-max touch-manipulation gap-1 sm:gap-1 pb-0"
+            className="flex w-max touch-manipulation gap-2.5 sm:gap-3 lg:gap-3.5 pb-0"
           >
             {visibleProducts.map((product, index) => (
               <ProductCard

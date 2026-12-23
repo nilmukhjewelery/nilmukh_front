@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ["192.168.1.67"],
+  allowedDevOrigins: ["10.187.240.148"],
   images: {
     unoptimized: true,
     formats: ['image/webp'],
@@ -29,7 +29,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "http",
-        hostname: "192.168.1.67",
+        hostname: "10.187.240.148",
         port: "3037",
       },
     ],

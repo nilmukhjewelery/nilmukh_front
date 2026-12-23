@@ -7,9 +7,9 @@ import hero4 from "@/assets/Hero/Hero_4.webp";
 
 export function PromotionalBannerSection() {
   return (
-    <section className="bg-[#FAF7F2] py-4 sm:py-5" aria-label="Seasonal promotion">
-      <div className="mx-auto max-w-[1140px] px-3 sm:px-4 lg:px-6">
-        <div className="relative overflow-hidden rounded-md bg-[#161616] text-[#FAF7F2] shadow-xl">
+    <section className="site-section bg-[#FAF7F2]" aria-label="Seasonal promotion">
+      <div className="site-container">
+        <div className="relative overflow-hidden rounded-xl bg-[#161616] text-[#FAF7F2] shadow-lg">
           {/* Background image */}
           <div className="absolute inset-0">
             <Image

@@ -35,14 +35,19 @@ export function AuthCardLayout({
           wide ? "max-w-[720px]" : "max-w-[480px]",
         )}
       >
-        <div className="overflow-hidden rounded-3xl border border-eyoliz-beige/80 bg-eyoliz-white p-5 shadow-[0_16px_48px_rgba(17,17,17,0.08)] sm:p-8">
-          <div className="mb-2 text-center">
-            <p className="text-[10px] font-medium tracking-[0.22em] text-eyoliz-gold-dark uppercase">
+        <div className="overflow-hidden rounded-2xl border border-[#EFE9DF] bg-white p-6 shadow-sm sm:p-8">
+          <div className="mb-5 text-center">
+            <p className="site-eyebrow">
               nilmukh Account
             </p>
-            {/* <h1 className="mt-2 font-mono text-2xl text-eyoliz-black sm:text-3xl">
+            <h1 className="mt-1.5 font-serif text-2xl font-light text-[#161616] sm:text-3xl">
               {title}
-            </h1> */}
+            </h1>
+            {subtitle ? (
+              <p className="mt-1.5 text-xs text-[#6B655E] sm:text-sm">
+                {subtitle}
+              </p>
+            ) : null}
           </div>
 
           {children}

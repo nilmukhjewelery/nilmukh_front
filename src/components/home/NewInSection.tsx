@@ -38,7 +38,7 @@ export function NewInSection({
     <ProductCollectionSection
       eyebrow="New Arrivals"
       title="Just Arrived"
-      subtitle="Fresh designs, made to become your favourites."
+      // subtitle="Fresh designs, made to become your favourites."
       products={products}
       isLoading={isLoading}
       viewAllHref={viewAllHref}

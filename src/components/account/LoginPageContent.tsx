@@ -207,7 +207,7 @@ function LoginPageContentInner() {
       }
       footer={
         <p>
-          New to Celestia?{" "}
+          New to Nilmukh?{" "}
           <Link 
 prefetch={false} 
             href={

@@ -51,7 +51,7 @@ export function CategoryFilterTabs({
                   )
                 : cn(
                     "border-eyoliz-gold/60 bg-transparent text-eyoliz-black hover:border-eyoliz-gold hover:bg-eyoliz-gold hover:text-eyoliz-white",
-                    !flat && "hover:-translate-y-0.5 hover:shadow-[0_4px_16px_rgba(20,184,166,0.3)]",
+                    !flat && "hover:-translate-y-0.5 hover:shadow-[0_4px_16px_rgba(140,104,48,0.3)]",
                   ),
             )}
           >

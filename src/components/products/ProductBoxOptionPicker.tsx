@@ -32,7 +32,7 @@ export function ProductBoxOptionPicker({
               "flex size-12 items-center justify-center rounded-full border-2 text-sm font-semibold transition-all duration-300 sm:size-14 sm:text-base",
               !option.inStock && "cursor-not-allowed opacity-40 line-through",
               selectedQty === option.qtyPerBox && option.inStock
-                ? "border-eyoliz-gold bg-eyoliz-champagne/70 text-eyoliz-black shadow-[0_4px_16px_rgba(20,184,166,0.25)]"
+                ? "border-eyoliz-gold bg-eyoliz-champagne/70 text-eyoliz-black shadow-[0_4px_16px_rgba(140,104,48,0.25)]"
                 : option.inStock
                   ? "border-eyoliz-beige bg-eyoliz-white text-eyoliz-black hover:border-eyoliz-gold/50"
                   : "border-eyoliz-beige bg-eyoliz-champagne/20 text-eyoliz-black/45",

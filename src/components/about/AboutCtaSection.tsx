@@ -9,7 +9,7 @@ export function AboutCtaSection() {
   return (
     <AboutFadeIn className="mt-10 lg:mt-12">
       <div className="relative overflow-hidden rounded-3xl border border-eyoliz-gold/25 bg-eyoliz-black px-6 py-10 text-center sm:px-10 sm:py-12">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(20,184,166,0.18)_0%,transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(140,104,48,0.18)_0%,transparent_60%)]" />
         <div className="relative">
           <p className="text-[10px] font-medium tracking-[0.22em] text-eyoliz-gold-light uppercase">
             Explore Collections

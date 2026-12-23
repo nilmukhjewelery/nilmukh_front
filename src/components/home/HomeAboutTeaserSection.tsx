@@ -17,7 +17,7 @@ export function HomeAboutTeaserSection() {
               <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-[#EDE5D8] shadow-md">
                 <Image
                   src={hero3}
-                  alt="Celestia fine jewellery craftsmanship"
+                  alt="Nilmukh fine jewellery craftsmanship"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover object-center transition-transform duration-700 hover:scale-105"
@@ -26,7 +26,7 @@ export function HomeAboutTeaserSection() {
               <div className="relative mt-8 aspect-[3/4] overflow-hidden rounded-md bg-[#EDE5D8] shadow-md">
                 <Image
                   src={hero2}
-                  alt="Celestia bridal styling and shine"
+                  alt="Nilmukh bridal styling and shine"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover object-center transition-transform duration-700 hover:scale-105"

@@ -105,7 +105,7 @@ prefetch={false}
         ) : (
           <div
             className={cn(
-              "bg-eyoliz-gold/45 p-px drop-shadow-[0_16px_40px_rgba(15,118,110,0.12)]",
+              "bg-eyoliz-gold/45 p-px drop-shadow-[0_16px_40px_rgba(22,22,22,0.12)]",
               PRODUCT_JEWEL_SHAPE,
             )}
           >

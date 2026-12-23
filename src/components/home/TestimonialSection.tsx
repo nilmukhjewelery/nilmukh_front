@@ -35,7 +35,7 @@ const TESTIMONIALS: Testimonial[] = [
     city: "Hyderabad",
     product: "Celestial Layered Necklace",
     review:
-      "Celestia has become my go-to for daily wear jewellery. Real waterproof quality, comfortable weight, and designs that always draw compliments wherever I go.",
+      "Nilmukh has become my go-to for daily wear jewellery. Real waterproof quality, comfortable weight, and designs that always draw compliments wherever I go.",
     rating: 5,
   },
   {
@@ -44,7 +44,7 @@ const TESTIMONIALS: Testimonial[] = [
     city: "Ahmedabad",
     product: "Gold Filigree Bangles",
     review:
-      "As a retail partner, I trust Celestia for consistent finishing and pieces my clients adore. Pricing stays transparent and customer service is first-class.",
+      "As a retail partner, I trust Nilmukh for consistent finishing and pieces my clients adore. Pricing stays transparent and customer service is first-class.",
     rating: 5,
   },
   {
@@ -64,51 +64,51 @@ const INSTAGRAM_SHOTS = [
   { id: "3", image: hero3, handle: "@sneha_k", tag: "Temple Gold" },
   { id: "4", image: hero1, handle: "@meera.style", tag: "Festive Stack" },
   { id: "5", image: menBracelet, handle: "@rohit_m", tag: "Signature Kada" },
-  { id: "6", image: hero4, handle: "@celestia_jewels", tag: "New Season" },
+  { id: "6", image: hero4, handle: "@nilmukh.jewels", tag: "New Season" },
 ];
 
 export function TestimonialSection() {
   return (
-    <section className="bg-[#FDFBF7] py-5 sm:py-6 lg:py-7" aria-labelledby="testimonials-heading">
-      <div className="mx-auto max-w-[1140px] px-3 sm:px-4 lg:px-6">
+    <section className="site-section bg-[#FDFBF7]" aria-labelledby="testimonials-heading">
+      <div className="site-container">
         {/* Section Header */}
-        <div className="mb-3 text-center sm:mb-4">
-          <p className="text-[9.5px] font-semibold tracking-[0.2em] text-[#8C6830] uppercase">
+        <div className="mb-5 text-center sm:mb-6">
+          <p className="site-eyebrow">
             Community Love
           </p>
           <h2
             id="testimonials-heading"
-            className="mt-0.5 font-serif text-xl sm:text-2xl font-light tracking-tight text-[#161616]"
+            className="site-heading mt-1.5"
           >
             Loved by You
           </h2>
-          <p className="mt-0.5 text-[11px] text-[#78726A]">
+          {/* <p className="site-subheading mt-1.5">
             Genuine experiences from our cherished jewellery collectors.
-          </p>
+          </p> */}
         </div>
 
         {/* Review Cards Grid */}
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4 sm:gap-2.5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {TESTIMONIALS.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between rounded-md border border-[#EFE9DF] bg-white p-3.5 sm:p-4 shadow-xs transition-shadow duration-300 hover:shadow-md"
+              className="flex flex-col justify-between rounded-xl border border-[#EFE9DF] bg-white p-5 shadow-xs transition-shadow duration-300 hover:shadow-md"
             >
               <div>
                 {/* 5-Star Rating */}
                 <div className="flex items-center gap-0.5 text-[#D4AF67]">
                   {Array.from({ length: item.rating }).map((_, i) => (
-                    <Star key={i} className="size-3 fill-[#D4AF67]" />
+                    <Star key={i} className="size-3.5 fill-[#D4AF67]" />
                   ))}
                 </div>
 
                 {/* Review Text */}
-                <p className="mt-2.5 text-xs font-normal leading-relaxed text-[#3D3A36]">
+                <p className="mt-3 text-[13px] font-normal leading-relaxed text-[#3D3A36]">
                   &ldquo;{item.review}&rdquo;
                 </p>
               </div>
 
-              <div className="mt-4 border-t border-[#F2ECE1] pt-2.5">
+              <div className="mt-5 border-t border-[#F2ECE1] pt-3">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs font-semibold text-[#161616]">
                     {item.name}
@@ -124,32 +124,32 @@ export function TestimonialSection() {
         </div>
 
         {/* As Seen on You / Social Proof Grid */}
-        <div className="mt-8 sm:mt-10">
-          <div className="mb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+        <div className="mt-7 sm:mt-9">
+          <div className="mb-5 flex flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
             <div>
-              <p className="text-[10px] font-semibold tracking-[0.2em] text-[#8C6830] uppercase">
-                #CelestiaJewels
+              <p className="site-eyebrow">
+                #NilmukhJewels
               </p>
-              <h3 className="mt-0.5 font-serif text-lg sm:text-xl text-[#161616]">
+              <h3 className="mt-1 font-serif text-xl sm:text-2xl text-[#161616]">
                 As Seen on You
               </h3>
             </div>
             <a
-              href="https://www.instagram.com/celestia_.jewels"
+              href="https://www.instagram.com/nilmukh.jewels"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#161616] uppercase hover:text-[#8C6830] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#161616] uppercase transition-colors hover:text-[#8C6830]"
             >
-              <InstagramIcon className="size-3.5" />
-              <span>Follow @celestia_.jewels</span>
+              {/* <InstagramIcon className="size-3.5" /> */}
+              {/* <span>Follow @nilmukh.jewels</span> */}
             </a>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6 sm:gap-2.5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 sm:gap-3.5">
             {INSTAGRAM_SHOTS.map((shot) => (
               <a
                 key={shot.id}
-                href="https://www.instagram.com/celestia_.jewels"
+                href="https://www.instagram.com/nilmukh.jewels"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative aspect-square overflow-hidden rounded-md bg-[#EDE5D8]"

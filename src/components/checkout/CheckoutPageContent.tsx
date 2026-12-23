@@ -249,9 +249,9 @@ export function CheckoutPageContent() {
 
   return (
     <>
-      <div className="relative bg-white py-4 pb-2 sm:py-5 sm:pb-2 lg:py-4 lg:pb-4 xl:py-4">
+      <div className="relative bg-white py-5 pb-24 sm:py-6 sm:pb-24 lg:py-8 lg:pb-12">
 
-        <div className="relative mx-auto max-w-[1440px] px-4 lg:px-8">
+        <div className="site-container relative">
           <div className="mb-3 flex flex-wrap items-start gap-2.5 border-b border-eyoliz-gold/20 pb-3 sm:mb-4 sm:gap-3 sm:pb-4">
             <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
               <div
@@ -273,7 +273,7 @@ export function CheckoutPageContent() {
             </div>
           </div>
 
-          <div className="grid w-full items-start gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(460px,0.85fr)] lg:gap-6">
+          <div className="grid w-full items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(400px,0.85fr)] lg:gap-8">
             <div
               className={cn(
                 "min-w-0 w-full bg-eyoliz-gold/40 p-px drop-shadow-[0_8px_28px_rgba(22,22,22,0.06)]",

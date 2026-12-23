@@ -2,49 +2,46 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import { ArrowRight, LayoutGrid, Sparkles } from "lucide-react";
 import { useGetProductCategories } from "@/hooks/useProductCategory";
 import { getCategoryPrimaryImage } from "@/lib/categoryImage";
 
 export function ProductCategorySection() {
   const { data: collections = [], isLoading } = useGetProductCategories();
-  const visibleCollections = collections.slice(0, 7);
+  const visibleCollections = collections.slice(0, 5);
 
   if (!isLoading && visibleCollections.length === 0) {
     return null;
   }
 
   return (
-    <section className="bg-white py-6 sm:py-8" aria-labelledby="category-discovery-heading">
-      <div className="mx-auto max-w-[1280px] px-3 sm:px-4 lg:px-6">
+    <section className="site-section bg-white" aria-labelledby="category-discovery-heading">
+      <div className="site-container">
         {/* Section Header */}
-        <div className="mb-4 text-center sm:mb-5">
-          <p className="text-[9.5px] font-semibold tracking-[0.2em] text-[#8C6830] uppercase">
+        <div className="mb-5 text-center sm:mb-6">
+          <p className="site-eyebrow">
             Curated Collections
           </p>
           <h2
             id="category-discovery-heading"
-            className="mt-0.5 font-serif text-xl sm:text-2xl font-light tracking-tight text-[#161616]"
+            className="site-heading mt-1"
           >
             Find Your Favourite
           </h2>
-          <p className="mt-0.5 max-w-lg mx-auto text-[11px] font-normal text-[#78726A]">
-            Explore jewellery designed for every style and moment.
-          </p>
         </div>
 
-        {/* Collection Strip */}
+        {/* Collection Grid: 2 cards per row on mobile (5 categories + 6th Show All card), 3 on tablet, 6 on desktop */}
         {isLoading ? (
-          <div className="flex gap-3 overflow-x-auto pb-2 eyoliz-scrollbar-hide sm:grid sm:grid-cols-4 sm:gap-3.5 lg:grid-cols-7">
-            {Array.from({ length: 7 }).map((_, i) => (
-              <div key={i} className="flex w-24 shrink-0 flex-col items-center sm:w-auto">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:gap-4">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="flex flex-col items-center">
                 <div className="aspect-square w-full animate-pulse rounded-xl bg-neutral-100" />
-                <div className="mt-2 h-3 w-16 animate-pulse rounded bg-neutral-100" />
+                <div className="mt-2 h-3.5 w-20 animate-pulse rounded bg-neutral-100" />
               </div>
             ))}
           </div>
         ) : (
-          <div className="flex gap-3 overflow-x-auto pb-2 eyoliz-scrollbar-hide sm:grid sm:grid-cols-4 sm:gap-3.5 lg:grid-cols-7">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:gap-4">
             {visibleCollections.map((collection) => {
               const imageSrc = getCategoryPrimaryImage(collection);
               const href = `/shop?category=${encodeURIComponent(collection.slug || collection.id)}`;
@@ -53,15 +50,15 @@ export function ProductCategorySection() {
                 <Link
                   key={collection.id}
                   href={href}
-                  className="group flex w-24 shrink-0 flex-col items-center text-center sm:w-auto"
+                  className="group flex flex-col items-center text-center"
                 >
-                  <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-neutral-200/80 bg-[#FAF9F6] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-[#8C6830]/50 group-hover:shadow-md">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-[#EFE9DF] bg-[#FAF9F6] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-[#8C6830]/50 group-hover:shadow-md">
                     {imageSrc ? (
                       <Image
                         src={imageSrc}
                         alt={collection.name}
                         fill
-                        sizes="(max-width: 640px) 96px, (max-width: 1024px) 25vw, 14vw"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
                         unoptimized={imageSrc.startsWith("http")}
                         className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                       />
@@ -71,12 +68,31 @@ export function ProductCategorySection() {
                       </div>
                     )}
                   </div>
-                  <span className="mt-2 line-clamp-1 text-xs font-medium tracking-wide text-[#161616] transition-colors group-hover:text-[#8C6830]">
+                  <span className="mt-2 line-clamp-1 text-xs font-medium tracking-wide text-[#161616] transition-colors group-hover:text-[#8C6830] sm:text-[13px]">
                     {collection.name}
                   </span>
                 </Link>
               );
             })}
+
+            {/* 6th Card: Show All */}
+            <Link
+              href="/shop"
+              className="group flex flex-col items-center text-center"
+            >
+              <div className="relative flex aspect-square w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#E5DEC9] bg-[#FAF7F2] p-4 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-[#161616] group-hover:bg-[#161616] group-hover:shadow-md">
+                <span className="flex size-11 items-center justify-center rounded-full border border-[#8C6830]/25 bg-white text-[#8C6830] transition-colors duration-300 group-hover:border-white/20 group-hover:bg-white/10 group-hover:text-[#D4AF67]">
+                  <LayoutGrid className="size-5" strokeWidth={1.6} />
+                </span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.14em] text-[#161616] uppercase transition-colors duration-300 group-hover:text-white">
+                  <span>Show All</span>
+                  <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </span>
+              </div>
+              <span className="mt-2 line-clamp-1 text-xs font-medium tracking-wide text-[#8C6830] transition-colors group-hover:text-[#161616] sm:text-[13px]">
+                View All Jewellery
+              </span>
+            </Link>
           </div>
         )}
       </div>

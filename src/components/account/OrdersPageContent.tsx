@@ -58,7 +58,7 @@ export function OrdersPageContent() {
         ) : orders.length === 0 ? (
           <div
             className={cn(
-              "bg-eyoliz-gold/45 p-px drop-shadow-[0_16px_40px_rgba(15,118,110,0.12)]",
+              "bg-eyoliz-gold/45 p-px drop-shadow-[0_16px_40px_rgba(22,22,22,0.12)]",
               PRODUCT_JEWEL_SHAPE,
             )}
           >
@@ -69,7 +69,7 @@ export function OrdersPageContent() {
               )}
             >
               <div className="relative border-b border-eyoliz-beige/70 bg-linear-to-br from-eyoliz-pink/45 via-eyoliz-cream to-white px-4 py-8 sm:px-8 sm:py-10">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_100%_0%,rgba(20,184,166,0.35)_0%,transparent_55%)]" />
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_100%_0%,rgba(140,104,48,0.35)_0%,transparent_55%)]" />
                 <div className="relative flex flex-col items-center text-center">
                   <div
                     className={cn(

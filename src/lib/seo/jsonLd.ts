@@ -285,7 +285,7 @@ export function getFaqJsonLd() {
     },
     {
       q: "How can I contact nilmukh?",
-      a: "You can reach our support team through phone or visit www.celestiajewels.in.",
+      a: "You can reach our support team through phone or visit www.nilmukhjewels.in.",
     },
   ];
 

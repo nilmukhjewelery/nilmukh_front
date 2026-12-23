@@ -19,35 +19,35 @@ export default function Home() {
       {/* 1. Hero Editorial Banner */}
       <HeroSection />
 
-      {/* 2. Shop by Category Strip */}
+      {/* 2. Brand Value Strip */}
+      {/* <AnnouncementBar /> */}
+
+      {/* 3. Shop by Category Strip */}
       <ProductCategorySection />
 
-      {/* 3. Trending / Top Picks with Tabs */}
+      {/* 4. Trending / Top Picks with Tabs */}
       <Suspense fallback={null}>
         <TrendingTabsSection />
       </Suspense>
 
-      {/* 4. Best Sellers ("Most Loved Pieces") */}
+      {/* 5. Best Sellers ("Most Loved Pieces") */}
       <Suspense fallback={null}>
         <BestSellerSection />
       </Suspense>
 
-      {/* 5. New Arrivals ("Just Arrived") */}
+      {/* 6. Seasonal Promotional Banner */}
+      <PromotionalBannerSection />
+
+      {/* 7. New Arrivals ("Just Arrived") */}
       <Suspense fallback={null}>
         <NewInSection />
       </Suspense>
 
-      {/* Optional / Editorial Sections */}
-      {/* <PromotionalBannerSection /> */}
-      {/* <FeaturedEditorialSection /> */}
-      {/* <ShopByOccasionSection /> */}
-      {/* <GiftingSection /> */}
-
-      {/* 6. Customer Reviews & Styling */}
+      {/* 8. Customer Reviews & Social Proof */}
       <TestimonialSection />
 
-      {/* 7. Newsletter Signup */}
-      {/* <NewsletterSection /> */}
+      {/* 9. Newsletter Signup */}
+      <NewsletterSection />
     </div>
   );
 }

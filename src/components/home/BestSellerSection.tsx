@@ -38,7 +38,7 @@ export function BestSellerSection({
     <ProductCollectionSection
       eyebrow="Best Sellers"
       title="Most Loved Pieces"
-      subtitle="Discover the jewellery our customers can't stop wearing."
+      
       products={products}
       isLoading={isLoading}
       viewAllHref={viewAllHref}

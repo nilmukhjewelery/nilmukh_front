@@ -44,7 +44,7 @@ export default function Preloader() {
           className="pointer-events-none absolute top-1/2 left-1/2 size-44 -translate-x-1/2 -translate-y-[58%] animate-pulse rounded-full border border-eyoliz-gold-dark/15 sm:size-52"
         />
 
-        <div className="relative z-10 flex size-[5.5rem] items-center justify-center rounded-full bg-white shadow-[0_10px_36px_rgba(15,118,110,0.14)] ring-1 ring-eyoliz-gold/20 sm:size-[6.5rem]">
+        <div className="relative z-10 flex size-[5.5rem] items-center justify-center rounded-full bg-white shadow-[0_10px_36px_rgba(22,22,22,0.14)] ring-1 ring-eyoliz-gold/20 sm:size-[6.5rem]">
           <Image
             src={celestiaLogo}
             alt="nilmukh"
@@ -57,7 +57,7 @@ export default function Preloader() {
         </div>
 
         <p className="relative z-10 mt-5 font-serif text-lg tracking-tight text-eyoliz-gold-dark sm:text-xl">
-          Celestia
+          Nilmukh
         </p>
         <p className="relative z-10 mt-1 text-[9px] font-semibold tracking-[0.38em] text-eyoliz-black/45 uppercase sm:text-[10px]">
           Jewels

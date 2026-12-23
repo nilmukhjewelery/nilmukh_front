@@ -27,8 +27,8 @@ prefetch={false}
       className={cn(
         "group flex min-w-0 flex-col overflow-hidden border border-eyoliz-beige/90 bg-eyoliz-cream",
         CARD_SHELL,
-        "shadow-[0_4px_18px_rgba(15,118,110,0.08)] transition-all duration-300",
-        "hover:-translate-y-1 hover:border-eyoliz-gold/55 hover:shadow-[0_14px_36px_rgba(15,118,110,0.18)]",
+        "shadow-[0_4px_18px_rgba(22,22,22,0.08)] transition-all duration-300",
+        "hover:-translate-y-1 hover:border-eyoliz-gold/55 hover:shadow-[0_14px_36px_rgba(22,22,22,0.18)]",
         className,
       )}
     >

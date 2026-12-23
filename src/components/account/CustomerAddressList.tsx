@@ -43,7 +43,7 @@ export function CustomerAddressList({ addresses, onEdit }: CustomerAddressListPr
             value={address.id}
             className={cn(
               "overflow-hidden border-0 bg-eyoliz-gold/40 p-px transition-all duration-300",
-              "data-[state=open]:bg-eyoliz-gold/70 data-[state=open]:drop-shadow-[0_8px_24px_rgba(15,118,110,0.16)]",
+              "data-[state=open]:bg-eyoliz-gold/70 data-[state=open]:drop-shadow-[0_8px_24px_rgba(22,22,22,0.16)]",
               PRODUCT_JEWEL_SHAPE_MD,
             )}
           >

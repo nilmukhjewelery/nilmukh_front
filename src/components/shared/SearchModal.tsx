@@ -104,7 +104,7 @@ export function SearchModal({ open, onOpenChange }: SearchModalProps) {
             )}
           >
             <div className="relative border-b border-eyoliz-beige/70 bg-eyoliz-cream/40 px-4 py-4 sm:px-6 sm:py-5">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(15,118,110,0.18)_0%,transparent_60%)]" />
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(22,22,22,0.18)_0%,transparent_60%)]" />
 
               <div className="relative flex items-start justify-between gap-3">
                 <div>

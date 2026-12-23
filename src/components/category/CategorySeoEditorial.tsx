@@ -24,13 +24,13 @@ export function CategorySeoEditorial({
   return (
     <section
       aria-label={`About ${currentTitle}`}
-      className="mt-12 rounded-2xl border border-eyoliz-gold/25 bg-linear-to-b from-eyoliz-champagne/30 via-eyoliz-ivory to-white p-6 sm:p-8 md:p-10 shadow-[0_4px_24px_rgba(15,118,110,0.08)]"
+      className="mt-12 rounded-2xl border border-eyoliz-gold/25 bg-linear-to-b from-eyoliz-champagne/30 via-eyoliz-ivory to-white p-6 sm:p-8 md:p-10 shadow-[0_4px_24px_rgba(22,22,22,0.08)]"
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-eyoliz-gold/30 bg-eyoliz-champagne/60 px-3 py-1 text-[11px] font-semibold tracking-wider text-eyoliz-gold-dark uppercase">
             <Sparkles className="size-3" />
-            <span>Celestia Craftsmanship & Heritage</span>
+            <span>Nilmukh Craftsmanship & Heritage</span>
           </div>
 
           <h2 className="font-serif text-2xl font-normal tracking-tight text-eyoliz-black sm:text-3xl">

@@ -34,30 +34,30 @@ const PROMISES: PromiseItem[] = [
 
 export function HomeWhyCelestiaSection() {
   return (
-    <section className="relative overflow-hidden bg-[#f8fffd] py-5 sm:py-6 lg:py-7">
-      <div className="relative mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
-        <div className="mb-4 text-center sm:mb-5">
-          <p className="text-[10px] font-semibold tracking-[0.18em] text-eyoliz-gold-dark uppercase">
-            Why Celestia
+    <section className="site-section relative overflow-hidden bg-[#FAF7F2]">
+      <div className="site-container relative">
+        <div className="mb-6 text-center sm:mb-8">
+          <p className="site-eyebrow">
+            Why Nilmukh
           </p>
-          <h2 className="mt-1 font-serif text-xl text-eyoliz-black sm:text-2xl">
+          <h2 className="site-heading mt-1.5">
             Designed to delight, built to last
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-3">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
           {PROMISES.map(({ icon: Icon, title, text }) => (
             <article
               key={title}
-              className="group rounded-xl border border-eyoliz-gold/20 bg-white p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-eyoliz-gold/45 hover:shadow-[0_10px_28px_rgba(15,118,110,0.1)] sm:p-4"
+              className="group rounded-xl border border-[#EFE9DF] bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#8C6830]/45 hover:shadow-md sm:p-5"
             >
-              <span className="flex size-9 items-center justify-center rounded-lg bg-eyoliz-champagne text-eyoliz-gold-dark transition-colors group-hover:bg-eyoliz-gold-dark group-hover:text-white">
-                <Icon className="size-4" strokeWidth={1.75} />
+              <span className="flex size-10 items-center justify-center rounded-lg bg-[#FAF7F2] text-[#8C6830] transition-colors group-hover:bg-[#161616] group-hover:text-white">
+                <Icon className="size-4.5" strokeWidth={1.75} />
               </span>
-              <h3 className="mt-3 text-sm font-semibold text-eyoliz-black sm:text-[15px]">
+              <h3 className="mt-3.5 text-sm font-semibold text-[#161616] sm:text-[15px]">
                 {title}
               </h3>
-              <p className="mt-1 text-[12px] leading-snug text-eyoliz-black/55 sm:text-[13px]">
+              <p className="mt-1 text-xs leading-relaxed text-[#6B655E] sm:text-[13px]">
                 {text}
               </p>
             </article>

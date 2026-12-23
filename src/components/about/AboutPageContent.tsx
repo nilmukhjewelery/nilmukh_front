@@ -18,8 +18,8 @@ export function AboutPageContent() {
       /> */}
 
       <LazySection minHeight="min-h-[60vh]">
-        <div className="relative overflow-hidden bg-eyoliz-ivory">
-          <div className="relative mx-auto max-w-[1440px] px-3 py-6 sm:px-4 lg:px-8 lg:py-8">
+        <div className="relative overflow-hidden bg-white">
+          <div className="site-container relative py-8 lg:py-12">
             {/* <AboutBreadcrumb /> */}
             <AboutOrganizationSection />
           </div>

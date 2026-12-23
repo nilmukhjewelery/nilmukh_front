@@ -81,20 +81,20 @@ function CategoryProductsEmptyCard({
   return (
     <div
       className={cn(
-        "relative overflow-hidden border border-eyoliz-beige/90 bg-eyoliz-white px-5 py-8 text-center shadow-[0_8px_32px_rgba(15,118,110,0.14)] sm:px-8 sm:py-10",
+        "relative overflow-hidden border border-[#EFE9DF] bg-white px-5 py-10 text-center shadow-sm sm:px-8 sm:py-12",
         PRODUCT_JEWEL_SHAPE,
       )}
     >
-      <div className="pointer-events-none absolute -top-10 left-1/2 size-36 -translate-x-1/2 rounded-full bg-eyoliz-champagne/50 blur-3xl" />
+      <div className="pointer-events-none absolute -top-10 left-1/2 size-36 -translate-x-1/2 rounded-full bg-[#FAF7F2] blur-3xl" />
 
       <div className="relative z-10 mx-auto max-w-md">
         <div
           className={cn(
-            "mx-auto mb-4 flex size-14 items-center justify-center border border-eyoliz-gold/35 bg-linear-to-br from-eyoliz-champagne to-eyoliz-ivory shadow-[0_4px_16px_rgba(15,118,110,0.22)]",
+            "mx-auto mb-4 flex size-14 items-center justify-center border border-[#EFE9DF] bg-[#FAF7F2] shadow-xs",
             PRODUCT_JEWEL_SHAPE_MD,
           )}
         >
-          <Package className="size-6 text-eyoliz-gold-dark" strokeWidth={1.5} />
+          <Package className="size-6 text-[#8C6830]" strokeWidth={1.5} />
         </div>
 
         <h2 className="mt-2 font-mono text-lg leading-snug text-eyoliz-black sm:text-xl">
@@ -126,7 +126,7 @@ function CategoryProductsEmptyCard({
 prefetch={false} 
             href={clearFiltersHref || `/${category}`}
             className={cn(
-              "inline-flex h-10 w-full items-center justify-center bg-eyoliz-black px-6 text-xs font-semibold tracking-[0.12em] text-eyoliz-white uppercase shadow-[0_6px_18px_rgba(15,118,110,0.25)] transition-colors hover:bg-eyoliz-gold-dark sm:w-auto",
+              "inline-flex h-10 w-full items-center justify-center bg-eyoliz-black px-6 text-xs font-semibold tracking-[0.12em] text-eyoliz-white uppercase shadow-[0_6px_18px_rgba(22,22,22,0.25)] transition-colors hover:bg-eyoliz-gold-dark sm:w-auto",
               PRODUCT_JEWEL_SHAPE_SM,
             )}
           >
@@ -287,7 +287,7 @@ prefetch={false}
           showEmptyProductCard && "min-h-[min(50vh,28rem)] pb-6 sm:pb-8",
         )}
       >
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(20,184,166,0.1)_0%,transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(140,104,48,0.1)_0%,transparent_55%)]" />
 
         <div className={cn("relative mx-auto max-w-[1440px]", pagePadding)}>
           <nav

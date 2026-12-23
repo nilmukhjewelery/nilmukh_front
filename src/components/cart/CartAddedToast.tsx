@@ -45,7 +45,7 @@ export function CartAddedToast({ toast, onDismiss }: CartAddedToastProps) {
           transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
           className="pointer-events-auto fixed top-24 right-4 z-[160] w-[min(calc(100vw-2rem),380px)] sm:top-28 sm:right-6"
         >
-          <div className="overflow-hidden rounded-2xl border border-eyoliz-gold/35 bg-eyoliz-white shadow-[0_16px_48px_rgba(17,17,17,0.12),0_0_0_1px_rgba(20,184,166,0.15)]">
+          <div className="overflow-hidden rounded-2xl border border-eyoliz-gold/35 bg-eyoliz-white shadow-[0_16px_48px_rgba(17,17,17,0.12),0_0_0_1px_rgba(140,104,48,0.15)]">
             <div className="absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-eyoliz-gold/20 via-eyoliz-gold to-eyoliz-gold/20" />
 
             <div className="flex items-start gap-3 p-4">

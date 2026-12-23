@@ -66,7 +66,7 @@ export function PaymentProcessingDialog({ open }: PaymentProcessingDialogProps) 
               id="payment-processing-title"
               className="font-mono text-xl text-eyoliz-black"
             >
-              Processing Payment…
+              Payment…
             </h2>
             <p className="mt-2 text-sm text-eyoliz-black/55">
               Please do not close this window.

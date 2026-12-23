@@ -177,7 +177,7 @@ export function StickyBrowseBar({
             ? "sticky transition-[top,box-shadow] duration-300"
             : "relative",
           sticky && isStuck
-            ? "shadow-[0_8px_24px_rgba(15,118,110,0.12)]"
+            ? "shadow-[0_8px_24px_rgba(22,22,22,0.12)]"
             : "shadow-none",
           className,
         )}

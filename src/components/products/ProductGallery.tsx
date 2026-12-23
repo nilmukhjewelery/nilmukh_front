@@ -11,10 +11,6 @@ import {
   resolveProductImageSrc,
 } from "@/lib/productImage";
 import { cn } from "@/lib/utils";
-import {
-  PRODUCT_JEWEL_SHAPE,
-  PRODUCT_JEWEL_SHAPE_SM,
-} from "@/components/products/productJewelShape";
 import { MobilePinchZoomFrame } from "@/components/products/MobilePinchZoomFrame";
 
 type ProductGalleryProps = {
@@ -109,8 +105,7 @@ export function ProductGallery({
               mobileZoomed
                 ? "overflow-x-hidden touch-none"
                 : "overflow-x-auto [touch-action:pan-x_pan-y]",
-              PRODUCT_JEWEL_SHAPE,
-              "ring-1 ring-eyoliz-beige/80",
+              "rounded-none sm:rounded-xl ring-1 ring-[#EFE9DF]",
               imageClassName,
             )}
             aria-label="Product photos"
@@ -181,9 +176,8 @@ export function ProductGallery({
         href={getProductFullImageViewHref(product.slug, activeIndex)}
         aria-label="Open full screen image view"
         className={cn(
-          "group relative order-1 hidden aspect-square w-full lg:max-h-[540px] overflow-hidden bg-eyoliz-ivory lg:order-2 lg:block",
-          PRODUCT_JEWEL_SHAPE,
-          "ring-1 ring-eyoliz-beige/80",
+          "group relative order-1 hidden aspect-square w-full lg:max-h-[540px] overflow-hidden rounded-xl bg-[#FAF9F6] lg:order-2 lg:block",
+          "ring-1 ring-[#EFE9DF]",
           imageClassName,
         )}
       >
@@ -235,12 +229,11 @@ export function ProductGallery({
                   aria-label={`View image ${i + 1}`}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "relative shrink-0 overflow-hidden bg-eyoliz-ivory transition-all duration-300",
-                    PRODUCT_JEWEL_SHAPE_SM,
+                    "relative shrink-0 overflow-hidden rounded-lg bg-[#FAF9F6] transition-all duration-300",
                     "size-16 sm:size-[4.5rem] lg:size-[3.75rem] xl:size-16",
                     isActive
-                      ? "ring-2 ring-eyoliz-gold shadow-sm"
-                      : "ring-1 ring-eyoliz-beige/80 opacity-75 hover:ring-eyoliz-gold/40 hover:opacity-100",
+                      ? "ring-2 ring-[#161616] shadow-sm"
+                      : "ring-1 ring-[#EFE9DF] opacity-75 hover:ring-[#8C6830]/50 hover:opacity-100",
                   )}
                 >
                   <Image

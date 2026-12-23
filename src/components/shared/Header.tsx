@@ -39,12 +39,12 @@ const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
   { label: "Necklaces", href: "/shop?category=necklaces" },
   { label: "Rings", href: "/shop?category=rings" },
   { label: "Bracelets", href: "/shop?category=bracelets" },
-  { label: "Gifting", href: "/shop?collection=gifting", hasChevron: true },
-  { label: "About Us", href: "/about", hasChevron: true },
+  { label: "Gifting", href: "/shop?collection=gifting" },
+  { label: "About Us", href: "/about" },
 ];
 
 const SOCIAL_LINKS = [
-  { href: "https://www.instagram.com/celestia_.jewels", label: "Instagram", icon: InstagramIcon },
+  { href: "https://www.instagram.com/nilmukh.jewels", label: "Instagram", icon: InstagramIcon },
   { href: "https://www.facebook.com/share/1VRMDfhWPv/?mibextid=wwXIfr", label: "Facebook", icon: FacebookIcon },
 ] as const;
 
@@ -126,14 +126,21 @@ function DesktopNav({ openType, onOpenType, onCloseType }: DesktopNavProps) {
             href={item.href}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-4 py-3.5 text-[15px] transition-colors duration-200 xl:px-5",
+              "relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 py-3 text-[14px] transition-colors duration-200 xl:px-4.5",
               isActive
-                ? "font-semibold text-neutral-900"
-                : "font-medium text-neutral-800 hover:text-black",
+                ? "font-semibold text-[#161616]"
+                : "font-medium text-neutral-700 hover:text-[#161616]",
             )}
           >
-            {item.label}
-            {item.hasChevron && <ChevronDown className="size-4 text-neutral-700" strokeWidth={2} />}
+            <span>{item.label}</span>
+            {item.hasChevron && <ChevronDown className="size-3.5 text-neutral-600" strokeWidth={2} />}
+            <span
+              aria-hidden="true"
+              className={cn(
+                "absolute inset-x-3.5 bottom-0 h-[2px] rounded-full bg-[#8C6830] transition-opacity duration-200 xl:inset-x-4.5",
+                isActive ? "opacity-100" : "opacity-0",
+              )}
+            />
           </Link>
         );
       })}
@@ -223,11 +230,18 @@ export function Header() {
           }
         }}
       >
-        <div className="border-b border-neutral-200 bg-white">
+        {/* Top announcement strip */}
+        <div className="bg-[#161616] px-4 py-1.5 text-center text-[11px] font-medium tracking-[0.08em] text-[#FAF7F2]">
+          <span>18k Gold Plated &amp; Anti-Tarnish Jewellery</span>
+          <span className="mx-2 hidden text-[#D4AF67] sm:inline">•</span>
+          <span className="hidden sm:inline">Complimentary Insured Shipping Above ₹1,000</span>
+        </div>
+
+        <div className="border-b border-[#EFE9DF] bg-white">
           {/* ───────── Row 1: logo · search · actions ───────── */}
-          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
+          <div className="site-container">
             {/* Desktop */}
-            <div className="hidden items-center gap-6 py-4 lg:flex">
+            <div className="hidden items-center gap-6 py-3.5 lg:flex">
               <Link
                 prefetch={false}
                 href="/"
@@ -236,26 +250,25 @@ export function Header() {
               >
                 <CelestiaLogo
                   priority
-                  className="h-12 w-auto max-w-[220px] object-contain object-left xl:h-14 xl:max-w-[250px]"
+                  className="h-11 w-auto max-w-[200px] object-contain object-left xl:h-13 xl:max-w-[230px]"
                 />
               </Link>
 
               {/* Wide search, left-aligned beside the logo */}
               <div
                 className={cn(
-                  "w-full max-w-[690px] flex-1",
-                  // Force a clean Palmonas-style field: bordered, rounded, no shadow
+                  "w-full max-w-[660px] flex-1",
                   "[&_*]:shadow-none",
-                  "[&_input]:h-12 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-neutral-200",
-                  "[&_input]:bg-white [&_input]:px-5 [&_input]:text-[15px] [&_input]:text-neutral-900",
+                  "[&_input]:h-11 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-[#E5E0D8]",
+                  "[&_input]:bg-[#FAF9F6] [&_input]:px-4 [&_input]:text-[14px] [&_input]:text-[#161616]",
                   "[&_input]:outline-none [&_input]:placeholder:text-neutral-400",
-                  "[&_input:focus]:border-neutral-900 [&_input:focus]:ring-0",
+                  "[&_input:focus]:border-[#161616] [&_input:focus]:bg-white [&_input:focus]:ring-2 [&_input:focus]:ring-[#8C6830]/15",
                 )}
               >
                 <HeaderSearchBar />
               </div>
 
-              <div className="ml-auto flex shrink-0 items-center gap-3 xl:gap-4">
+              <div className="ml-auto flex shrink-0 items-center gap-2.5 xl:gap-3.5">
                 <WishlistNavLink />
                 <AccountNavLink layout="icon" />
                 <CartNavLink />
@@ -263,23 +276,15 @@ export function Header() {
             </div>
 
             {/* Mobile / Tablet */}
-            <div className="flex items-center justify-between gap-3 py-2.5 lg:hidden">
-              <div className="flex items-center gap-1">
+            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 py-2 lg:hidden">
+              <div className="flex items-center justify-start">
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(true)}
-                  className="flex size-9 items-center justify-center rounded-full text-neutral-900 transition-colors hover:bg-neutral-100"
+                  className="flex size-10 items-center justify-center rounded-full text-[#161616] transition-colors hover:bg-[#FAF7F2]"
                   aria-label="Open navigation menu"
                 >
                   <Menu className="size-5" strokeWidth={1.75} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMobileSearchOpen(true)}
-                  className="flex size-9 items-center justify-center rounded-full text-neutral-900 transition-colors hover:bg-neutral-100"
-                  aria-label="Search catalogue"
-                >
-                  <Search className="size-[18px]" strokeWidth={1.75} />
                 </button>
               </div>
 
@@ -291,21 +296,20 @@ export function Header() {
               >
                 <CelestiaLogo
                   priority
-                  className="h-10 w-auto max-w-[140px] object-contain sm:h-12 sm:max-w-[170px]"
+                  className="h-12 w-auto max-w-[180px] object-contain sm:h-14 sm:max-w-[210px]"
                 />
               </Link>
 
-              <div className="flex items-center gap-1">
+              <div className="flex items-center justify-end gap-0.5">
                 <WishlistNavLink />
-                <AccountNavLink layout="icon" />
                 <CartNavLink />
               </div>
             </div>
           </div>
 
           {/* ───────── Row 2: centered nav on white ───────── */}
-          <div className="relative hidden border-t border-neutral-100 bg-white lg:block">
-            <div className="relative mx-auto max-w-[1600px] px-8">
+          <div className="relative hidden border-t border-[#F4EFE6] bg-white lg:block">
+            <div className="site-container relative">
               <Suspense
                 fallback={
                   <div className="flex w-full items-center justify-center py-3">

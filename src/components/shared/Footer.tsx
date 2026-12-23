@@ -32,16 +32,58 @@ const ABOUT_LINKS = [
 ] as const;
 
 const SOCIAL_LINKS = [
-  { href: "https://www.instagram.com/celestia_.jewels", label: "Instagram", icon: InstagramIcon },
+  { href: "https://www.instagram.com/nilmukh.jewels", label: "Instagram", icon: InstagramIcon },
   { href: "https://www.facebook.com/share/1VRMDfhWPv/?mibextid=wwXIfr", label: "Facebook", icon: FacebookIcon },
   { href: buildWhatsAppSendUrl(), label: "WhatsApp", icon: WhatsAppIcon },
 ] as const;
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-neutral-200 bg-[#FAFAFA] text-[#161616] pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
+    <footer className="relative border-t border-[#EFE9DF] bg-[#FAF7F2] text-[#161616] pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
+      {/* Trust Strip */}
+      <div className="border-b border-[#EFE9DF] bg-white">
+        <div className="site-container grid grid-cols-2 gap-4 py-6 sm:grid-cols-4 sm:gap-6">
+          <div className="flex items-center gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#FAF7F2] text-[#8C6830]">
+              <ShieldCheck className="size-4.5" strokeWidth={1.75} />
+            </span>
+            <div>
+              <p className="text-xs font-semibold text-[#161616]">18k Gold Plated</p>
+              <p className="text-[11px] text-[#6B655E]">Anti-tarnish &amp; skin safe</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#FAF7F2] text-[#8C6830]">
+              <Truck className="size-4.5" strokeWidth={1.75} />
+            </span>
+            <div>
+              <p className="text-xs font-semibold text-[#161616]">Insured Shipping</p>
+              <p className="text-[11px] text-[#6B655E]">Free above ₹1,000 across India</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#FAF7F2] text-[#8C6830]">
+              <RefreshCw className="size-4.5" strokeWidth={1.75} />
+            </span>
+            <div>
+              <p className="text-xs font-semibold text-[#161616]">Easy Support</p>
+              <p className="text-[11px] text-[#6B655E]">Dedicated order assistance</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#FAF7F2] text-[#8C6830]">
+              <CreditCard className="size-4.5" strokeWidth={1.75} />
+            </span>
+            <div>
+              <p className="text-xs font-semibold text-[#161616]">Secure Checkout</p>
+              <p className="text-[11px] text-[#6B655E]">UPI, Cards &amp; Net Banking</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Main 4-Column Footer */}
-      <div className="mx-auto max-w-[1440px] px-4 pt-12 pb-10 sm:px-6 sm:pt-14 sm:pb-12 lg:px-8">
+      <div className="site-container pt-12 pb-10 sm:pt-14 sm:pb-12">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5 lg:gap-12">
           {/* Brand & Contact Information */}
           <div className="space-y-4 lg:col-span-2">
@@ -93,10 +135,10 @@ export function Footer() {
             <h3 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#161616]">
               Shop Collections
             </h3>
-            <ul className="mt-4 space-y-2 text-xs text-neutral-600">
+            <ul className="mt-4 space-y-2.5 text-[13px] text-[#6B655E]">
               {SHOP_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="hover:text-white transition-colors">
+                  <Link href={link.href} className="eyoliz-footer-link">
                     {link.label}
                   </Link>
                 </li>
@@ -109,10 +151,10 @@ export function Footer() {
             <h3 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#161616]">
               Customer Support
             </h3>
-            <ul className="mt-4 space-y-2 text-xs text-neutral-600">
+            <ul className="mt-4 space-y-2.5 text-[13px] text-[#6B655E]">
               {CUSTOMER_SUPPORT_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="hover:text-black transition-colors">
+                  <Link href={link.href} className="eyoliz-footer-link">
                     {link.label}
                   </Link>
                 </li>
@@ -120,15 +162,15 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: About Celestia */}
+          {/* Column 3: About Nilmukh */}
           <div>
             <h3 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#161616]">
               About Nilmukh
             </h3>
-            <ul className="mt-4 space-y-2 text-xs text-neutral-600">
+            <ul className="mt-4 space-y-2.5 text-[13px] text-[#6B655E]">
               {ABOUT_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="hover:text-black transition-colors">
+                  <Link href={link.href} className="eyoliz-footer-link">
                     {link.label}
                   </Link>
                 </li>
@@ -139,8 +181,8 @@ export function Footer() {
       </div>
 
       {/* Bottom Bar: Copyright & Developer credit */}
-      <div className="border-t border-neutral-200 bg-white">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-4 py-4 text-center text-xs text-neutral-500 sm:flex-row sm:text-left lg:px-8">
+      <div className="border-t border-[#EFE9DF] bg-white">
+        <div className="site-container flex flex-col items-center justify-between gap-3 py-4 text-center text-xs text-[#6B655E] sm:flex-row sm:text-left">
           <p>© {new Date().getFullYear()} Nilmukh Fine Jewellery. All rights reserved.</p>
           <div className="flex items-center gap-4 text-[11px] text-neutral-500">
             <span>UPI • RuPay • Visa • Mastercard • Net Banking</span>

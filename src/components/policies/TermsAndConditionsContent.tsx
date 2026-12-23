@@ -328,10 +328,10 @@ export function TermsAndConditionsContent() {
               Website:{" "}
               <Link
                 prefetch={false}
-                href="https://www.celestiajewels.in"
+                href="https://www.nilmukhjewels.in"
                 className="text-eyoliz-gold-dark underline-offset-4 transition-colors hover:underline"
               >
-                www.celestiajewels.in
+                www.nilmukhjewels.in
               </Link>
             </p>
           </PolicyContactCard>

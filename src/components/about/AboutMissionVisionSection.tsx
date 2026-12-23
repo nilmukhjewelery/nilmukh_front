@@ -18,7 +18,7 @@ const CARDS = [
     icon: Telescope,
     label: "Vision",
     title: "India's Trusted Jewellery House",
-    text: "To become the destination for discerning customers and wholesale partners — known for celestial-inspired collections, certified quality, and service that builds lasting relationships.",
+    text: "To become the destination for discerning customers and wholesale partners — known for signature 18k gold-plated collections, certified quality, and service that builds lasting relationships.",
     dark: false,
     delay: 0.14,
   },
@@ -44,8 +44,8 @@ export function AboutMissionVisionSection() {
                 "group relative h-full overflow-hidden rounded-3xl p-7 sm:p-8 lg:p-9",
                 "transition-all duration-500 hover:-translate-y-1",
                 card.dark
-                  ? "border border-eyoliz-gold/20 bg-eyoliz-black text-eyoliz-white shadow-[0_20px_56px_rgba(17,17,17,0.2)] hover:shadow-[0_28px_64px_rgba(20,184,166,0.15)]"
-                  : "border border-eyoliz-beige/80 bg-eyoliz-white shadow-[0_12px_40px_rgba(20,184,166,0.1)] hover:border-eyoliz-gold/35",
+                  ? "border border-eyoliz-gold/20 bg-eyoliz-black text-eyoliz-white shadow-[0_20px_56px_rgba(17,17,17,0.2)] hover:shadow-[0_28px_64px_rgba(140,104,48,0.15)]"
+                  : "border border-eyoliz-beige/80 bg-eyoliz-white shadow-[0_12px_40px_rgba(140,104,48,0.1)] hover:border-eyoliz-gold/35",
               )}
             >
               <div

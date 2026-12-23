@@ -13,7 +13,7 @@ import { InstagramIcon } from "@/components/shared/SocialIcons";
 import { ReelViewerModal } from "@/components/home/ReelViewerModal";
 import { cn } from "@/lib/utils";
 
-const INSTAGRAM_URL = "https://www.instagram.com/celestia_.jewels";
+const INSTAGRAM_URL = "https://www.instagram.com/nilmukh.jewels";
 
 type ReelItem = {
   id: string;
@@ -58,7 +58,7 @@ export function HomeReelsSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 55% at 50% -10%, rgba(20,184,166,0.35), transparent 60%), radial-gradient(ellipse 40% 50% at 100% 100%, rgba(153,246,228,0.12), transparent 50%)",
+            "radial-gradient(ellipse 70% 55% at 50% -10%, rgba(140,104,48,0.35), transparent 60%), radial-gradient(ellipse 40% 50% at 100% 100%, rgba(153,246,228,0.12), transparent 50%)",
         }}
         aria-hidden="true"
       />
@@ -76,7 +76,7 @@ export function HomeReelsSection() {
                 <span className="relative size-2 rounded-full bg-[#99f6e4]" />
               </span>
               <span className="text-[10px] font-semibold tracking-[0.2em] text-[#99f6e4] uppercase">
-                Celestia Reels
+                Nilmukh Reels
               </span>
             </div>
             <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl lg:text-[2.75rem]">
@@ -151,7 +151,7 @@ export function HomeReelsSection() {
                 />
 
                 <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-black/10" />
-                <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-400 group-hover:opacity-100 bg-[radial-gradient(circle_at_50%_40%,rgba(20,184,166,0.25),transparent_55%)]" />
+                <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-400 group-hover:opacity-100 bg-[radial-gradient(circle_at_50%_40%,rgba(140,104,48,0.25),transparent_55%)]" />
 
                 <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2 sm:top-4 sm:left-4 sm:right-4">
                   <span className="rounded-full bg-eyoliz-gold-dark/90 px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white uppercase shadow-lg backdrop-blur-sm">

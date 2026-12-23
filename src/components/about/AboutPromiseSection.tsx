@@ -11,9 +11,9 @@ export function AboutPromiseSection() {
         <div className="grid lg:grid-cols-2">
           <AboutFadeIn className="border-b border-eyoliz-beige/80 p-6 sm:p-8 lg:border-r lg:border-b-0">
             <HeadingHighlight
-              eyebrow="The Celestia Promise"
+              eyebrow="The Nilmukh Promise"
               title="Why Choose"
-              highlight="Celestia"
+              highlight="Nilmukh"
               description="We combine artisanal finishing with modern shopping convenience — so every order feels premium from browse to unboxing."
               align="left"
               as="h2"

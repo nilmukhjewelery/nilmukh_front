@@ -368,7 +368,7 @@ export function ProductDetailPageView({ product }: ProductDetailPageViewProps) {
 
       <div
         className={cn(
-          "relative mx-auto max-w-[1440px] px-3 pt-3 transition-[padding] duration-300 sm:px-4 sm:pt-4 lg:px-4 lg:pt-5",
+          "site-container relative pt-4 transition-[padding] duration-300 sm:pt-6 lg:pt-8",
           // Keep padding stable while scrolling — avoids jump when fixed bar toggles.
           pagePadding,
         )}
@@ -423,8 +423,8 @@ prefetch={false}
         </nav>
 
         {/* Hero — gallery sticky on tablet+ while purchase column scrolls */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-8 lg:gap-12 md:items-start">
-          <div className="min-w-0 -mx-3 sm:mx-0 md:col-span-7 md:sticky md:top-24 md:self-start md:z-10">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8 lg:gap-12 md:items-start">
+          <div className="min-w-0 -mx-4 sm:mx-0 md:col-span-7 md:sticky md:top-24 md:self-start md:z-10">
             <ProductGallery
               product={product}
               imageClassName="bg-eyoliz-ivory shadow-none sm:bg-eyoliz-white sm:shadow-[0_12px_40px_rgba(22,22,22,0.08)] sm:ring-eyoliz-beige/60"
@@ -565,7 +565,7 @@ prefetch={false}
               </div>
             ) : null}
 
-            <div className="mt-4">
+            {/* <div className="mt-4">
               <span
                 className={cn(
                   "inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium sm:text-sm",
@@ -584,7 +584,7 @@ prefetch={false}
                   ? "In stock — ready to ship within 24 hours"
                   : "Currently out of stock"}
               </span>
-            </div>
+            </div> */}
 
             <div className="mt-4 sm:mt-5">
               <div className="hidden flex-nowrap items-center gap-2 sm:gap-2.5 lg:flex">
@@ -694,20 +694,6 @@ prefetch={false}
                     {canPurchase ? "Add to Cart" : "Out of Stock"}
                   </motion.button>
                 </div>
-
-                {product.specifications.length > 0 ? (
-                  <button
-                    type="button"
-                    aria-label="View specifications"
-                    onClick={() => setSpecsOpen(true)}
-                    className={cn(
-                      "flex size-10 shrink-0 items-center justify-center border border-eyoliz-beige bg-eyoliz-white text-eyoliz-gold-dark transition-all duration-300 hover:border-eyoliz-gold/45 hover:bg-eyoliz-champagne/50 sm:size-12",
-                      PRODUCT_JEWEL_SHAPE_SM,
-                    )}
-                  >
-                    <ClipboardList className="size-4 sm:size-[18px]" strokeWidth={1.5} />
-                  </button>
-                ) : null}
               </div>
 
               {selectedBoxQty > 0 && product.boxOptions.length > 0 ? (
@@ -726,14 +712,14 @@ prefetch={false}
               {product.specifications.length > 0 ? (
                 <button
                   type="button"
-                  aria-label="View specifications"
                   onClick={() => setSpecsOpen(true)}
-                  className={cn(
-                    "mt-3 flex size-10 items-center justify-center border border-eyoliz-beige bg-eyoliz-white text-eyoliz-gold-dark transition-all duration-300 hover:border-eyoliz-gold/45 hover:bg-eyoliz-champagne/50 lg:hidden",
-                    PRODUCT_JEWEL_SHAPE_SM,
-                  )}
+                  className="mt-3 flex h-11 w-full items-center justify-between rounded-lg border border-[#EFE9DF] bg-[#FAF9F6] px-4 text-xs font-semibold tracking-[0.1em] text-[#161616] uppercase transition-colors hover:border-[#8C6830] hover:bg-[#FAF7F2]"
                 >
-                  <ClipboardList className="size-4" strokeWidth={1.5} />
+                  <span className="inline-flex items-center gap-2.5">
+                    <ClipboardList className="size-4 text-[#8C6830]" strokeWidth={1.75} />
+                    <span>Product Specifications</span>
+                  </span>
+                  <ChevronRight className="size-4 text-neutral-400" strokeWidth={1.75} />
                 </button>
               ) : null}
             </div>
@@ -742,7 +728,7 @@ prefetch={false}
             <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
               {[
                 { icon: Truck, label: "min order amount above ₹1000" },
-                { icon: ShieldCheck, label: "Authentic celestia craftsmanship" },
+                { icon: ShieldCheck, label: "Authentic Nilmukh craftsmanship" },
                 // { icon: Tag, label: "Easy 7-day exchange policy" },
               ].map(({ icon: Icon, label }) => (
                 <div
@@ -784,7 +770,7 @@ prefetch={false}
                 />
               </div>
 
-              <div className="-mx-3 px-1 sm:-mx-4 sm:px-1 lg:-mx-4 lg:px-1">
+              <div>
                 <SimilarProductsSection
                   slug={product.slug}
                   categoryLabel={product.category}

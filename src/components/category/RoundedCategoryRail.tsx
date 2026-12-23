@@ -33,7 +33,7 @@ function CategoryTile({
         className={cn(
           "relative mx-auto aspect-square w-full overflow-hidden rounded-xl bg-white",
           active
-            ? "ring-2 ring-eyoliz-gold-dark shadow-[0_6px_18px_rgba(15,118,110,0.2)]"
+            ? "ring-2 ring-eyoliz-gold-dark shadow-[0_6px_18px_rgba(22,22,22,0.2)]"
             : "ring-1 ring-[var(--eyoliz-grid-border)] group-hover:ring-eyoliz-gold/45",
         )}
       >
@@ -53,7 +53,7 @@ function CategoryTile({
               "flex size-full items-center justify-center",
               active
                 ? "bg-eyoliz-champagne text-eyoliz-gold-dark"
-                : "bg-[#f0fdfa] text-eyoliz-gold-dark/70",
+                : "bg-[#FAF7F2] text-eyoliz-gold-dark/70",
             )}
           >
             <span className="scale-110">{icon}</span>
@@ -77,7 +77,7 @@ function CategoryTile({
         className={cn(
           "relative flex size-12 items-center justify-center overflow-hidden rounded-full bg-white sm:size-[3.25rem]",
           active
-            ? "ring-2 ring-eyoliz-gold-dark ring-offset-1 ring-offset-white shadow-[0_4px_12px_rgba(15,118,110,0.18)]"
+            ? "ring-2 ring-eyoliz-gold-dark ring-offset-1 ring-offset-white shadow-[0_4px_12px_rgba(22,22,22,0.18)]"
             : "ring-1 ring-[var(--eyoliz-grid-border)] group-hover:ring-eyoliz-gold/55",
         )}
       >
@@ -97,7 +97,7 @@ function CategoryTile({
               "flex size-full items-center justify-center",
               active
                 ? "bg-eyoliz-gold-dark text-white"
-                : "bg-[#f0fdfa] text-eyoliz-gold-dark group-hover:bg-eyoliz-champagne",
+                : "bg-[#FAF7F2] text-eyoliz-gold-dark group-hover:bg-eyoliz-champagne",
             )}
           >
             {icon}

@@ -48,12 +48,11 @@ export function AccountPageLayout({
   return (
     <div
       className={cn(
-        "relative overflow-hidden bg-white py-2 lg:py-3",
+        "relative overflow-hidden bg-white py-5 pb-12 sm:py-6 lg:py-8",
         className,
       )}
     >
-
-      <div className="relative mx-auto max-w-[1440px] px-2 lg:px-4">
+      <div className="site-container relative">
         {hideHeading ? (
           <>
             <h1 className="sr-only">

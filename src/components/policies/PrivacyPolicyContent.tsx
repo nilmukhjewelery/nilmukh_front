@@ -398,7 +398,7 @@ export function PrivacyPolicyContent() {
             </p>
             <p>
               Address: Sant Kabir Main Road, Kanaknagar, Shakti Industrial Zone,
-              Viral Imitation, 360003 Rajkot, GJ, India
+              Nilmukh Fine Jewellery, 360003 Rajkot, GJ, India
             </p>
           </PolicyContactCard>
         </PolicyAccordionItem>

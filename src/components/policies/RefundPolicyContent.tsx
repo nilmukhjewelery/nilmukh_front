@@ -51,7 +51,7 @@ export function RefundPolicyContent() {
           </div>
 
           <p>
-            Every <strong>Celestia</strong> piece is handcrafted by expert karigars and
+            Every <strong>Nilmukh</strong> piece is handcrafted by expert karigars and
             quality-checked before it leaves us, so it should reach you just as you saw
             it. As each piece is handmade, it may vary slightly from the pictures. If your
             piece arrives damaged, or is not what you ordered, we replace it.
@@ -148,9 +148,9 @@ export function RefundPolicyContent() {
           />
         </PolicyAccordionItem>
 
-        <PolicyAccordionItem value="item-6" number="6" title="Genuine Celestia">
+        <PolicyAccordionItem value="item-6" number="6" title="Genuine Nilmukh">
           <p>
-            Every piece sold on this website is a genuine <strong>Celestia</strong> piece,
+            Every piece sold on this website is a genuine <strong>Nilmukh</strong> piece,
             hand-finished and quality-checked by our team before dispatch.
           </p>
         </PolicyAccordionItem>

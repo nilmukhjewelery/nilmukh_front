@@ -138,11 +138,8 @@ export function CartPageContent() {
   }
 
   return (
-    <div className="relative bg-eyoliz-ivory py-4 pb-28 sm:py-5 sm:pb-5 lg:py-6 lg:pb-6">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(20,184,166,0.12)_0%,transparent_55%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_90%_90%,rgba(20,184,166,0.08)_0%,transparent_45%)]" />
-
-      <div className="relative mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-8">
+    <div className="relative bg-eyoliz-ivory py-5 pb-28 sm:py-6 sm:pb-8 lg:py-8 lg:pb-12">
+      <div className="site-container relative">
         {hydrated && totalQuantity > 0 ? (
           <>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-eyoliz-gold/20 pb-3 sm:mb-4 sm:gap-3 sm:pb-4">
@@ -178,8 +175,8 @@ export function CartPageContent() {
             </div>
 
             {/* Sticky only while cart items scroll — similar section is outside this grid */}
-            <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
-              <div className="order-1 min-w-0 space-y-1.5 sm:space-y-2">
+            <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+              <div className="order-1 min-w-0 space-y-2.5 sm:space-y-3">
                 {cartProducts.map(({ product, quantity, boxQuantity }) => (
                   <CartItemRow
                     key={`${product.id}-${boxQuantity || 0}`}
@@ -194,7 +191,7 @@ export function CartPageContent() {
                 <div
                   style={{ top: stickyTop + 12 }}
                   className={cn(
-                    "border border-eyoliz-beige/80 bg-eyoliz-white shadow-[0_4px_24px_rgba(15,118,110,0.1)]",
+                    "border border-[#EFE9DF] bg-white shadow-sm",
                     "lg:sticky lg:z-20 lg:transition-[top] lg:duration-300",
                     PRODUCT_JEWEL_SHAPE_MD,
                   )}
@@ -290,10 +287,10 @@ export function CartPageContent() {
                         void handleProceedToCheckout();
                       }}
                       className={cn(
-                        "h-9 w-full rounded-none border-0 text-[10px] font-semibold tracking-[0.12em] uppercase sm:h-10 sm:text-[11px]",
+                        "h-11 w-full rounded-none border-0 text-[11px] font-semibold tracking-[0.12em] uppercase",
                         PRODUCT_JEWEL_SHAPE_SM,
                         checkoutAllowed && !isCheckingStock && !isSyncingCart
-                          ? "bg-eyoliz-black text-eyoliz-white shadow-[0_6px_18px_rgba(15,118,110,0.25)] hover:bg-eyoliz-gold-dark"
+                          ? "bg-[#161616] text-white shadow-sm hover:bg-[#8C6830]"
                           : "cursor-not-allowed bg-eyoliz-black/35 text-eyoliz-white/80",
                       )}
                     >
@@ -335,7 +332,7 @@ prefetch={false}  href="/">
         ) : hydrated ? (
           <div
             className={cn(
-              "mx-auto max-w-lg border border-eyoliz-beige/80 bg-eyoliz-white px-10 py-6 text-center shadow-[0_12px_48px_rgba(15,118,110,0.1)]",
+              "mx-auto max-w-lg border border-[#EFE9DF] bg-white px-6 py-10 text-center shadow-sm sm:px-10 sm:py-12",
               PRODUCT_JEWEL_SHAPE,
             )}
           >
@@ -369,7 +366,7 @@ prefetch={false}  href="/">
         ) : (
           <div
             className={cn(
-              "mx-auto max-w-lg animate-pulse border border-eyoliz-beige/80 bg-eyoliz-white px-10 py-6 text-center shadow-[0_12px_48px_rgba(15,118,110,0.1)]",
+              "mx-auto max-w-lg animate-pulse border border-eyoliz-beige/80 bg-eyoliz-white px-10 py-6 text-center shadow-[0_12px_48px_rgba(22,22,22,0.1)]",
               PRODUCT_JEWEL_SHAPE,
             )}
           >

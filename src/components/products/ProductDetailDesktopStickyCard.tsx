@@ -64,7 +64,7 @@ export function ProductDetailDesktopStickyCard({
       >
         <div
           className={cn(
-            "pointer-events-auto flex items-center gap-3 rounded-md border border-eyoliz-beige/90 bg-white/95 p-3 shadow-[0_8px_32px_rgba(17,17,17,0.12),0_0_0_1px_rgba(20,184,166,0.18)] backdrop-blur-md",
+            "pointer-events-auto flex items-center gap-3 rounded-md border border-eyoliz-beige/90 bg-white/95 p-3 shadow-[0_8px_32px_rgba(17,17,17,0.12),0_0_0_1px_rgba(140,104,48,0.18)] backdrop-blur-md",
             !showDesktopPurchaseCard && "pointer-events-none",
           )}
         >
@@ -152,7 +152,7 @@ export function ProductDetailDesktopStickyCard({
                 "relative z-10 inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-none px-5 text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors duration-300",
                 PRODUCT_JEWEL_SHAPE_MD,
                 inStock
-                  ? "bg-eyoliz-black text-eyoliz-white shadow-[0_6px_18px_rgba(15,118,110,0.25)] hover:bg-eyoliz-gold-dark"
+                  ? "bg-eyoliz-black text-eyoliz-white shadow-[0_6px_18px_rgba(22,22,22,0.25)] hover:bg-eyoliz-gold-dark"
                   : "cursor-not-allowed bg-eyoliz-black/25 text-eyoliz-white/70",
               )}
             >

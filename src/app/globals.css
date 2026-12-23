@@ -8,10 +8,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-body-sans);
-  --font-serif: var(--font-display-serif);
-  --font-mono: var(--font-title-sans);
-  --font-heading: var(--font-display-serif);
+  --font-sans: var(--font-header-sans);
+  --font-serif: var(--font-header-sans);
+  --font-mono: var(--font-header-sans);
+  --font-heading: var(--font-header-sans);
   --font-header: var(--font-header-sans);
   --color-eyoliz-champagne: var(--eyoliz-champagne);
   --color-eyoliz-ivory: var(--eyoliz-ivory);
@@ -188,16 +188,39 @@
     @apply border-border outline-ring/50;
   }
 
+  html,
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
   }
 
   html {
-    @apply font-sans;
+    @apply font-sans scroll-smooth;
   }
 }
 
 @layer utilities {
+  /* Global Design System Layout & Typography Primitives */
+  .site-container {
+    @apply mx-auto w-full max-w-[1536px] px-2.5 sm:px-4 lg:px-5;
+  }
+
+  .site-section {
+    @apply py-6 sm:py-8 lg:py-10;
+  }
+
+  .site-eyebrow {
+    @apply text-[11px] font-semibold tracking-[0.2em] text-[#8C6830] uppercase;
+  }
+
+  .site-heading {
+    @apply font-sans text-2xl font-semibold tracking-tight text-[#161616] sm:text-3xl lg:text-[32px] lg:leading-[1.2];
+  }
+
+  .site-subheading {
+    @apply text-xs leading-relaxed text-[#6B655E] sm:text-sm;
+  }
+
   .eyoliz-nav-link {
     @apply relative text-[15px] font-medium text-eyoliz-black/80 transition-colors duration-200;
   }
@@ -299,14 +322,12 @@
     color: #ffffff;
   }
 
-  /* Product grid — small gap between cards */
+  /* Product grid — consistent gap between cards across all pages */
   .eyoliz-product-grid {
-    display: grid;
-    gap: 0;
+    @apply grid gap-2.5 sm:gap-3 lg:gap-3.5;
   }
 
   .eyoliz-product-grid>* {
-    border: 1px solid var(--eyoliz-grid-border);
     min-width: 0;
   }
 
@@ -639,8 +660,8 @@ button {
 }
 
 .eyoliz-swal-title {
-  font-family: var(--font-display-serif), serif !important;
-  font-size: 1.75rem !important;
+  font-family: var(--font-header-sans), sans-serif !important;
+  font-size: 1.5rem !important;
   font-weight: 600 !important;
   color: var(--eyoliz-black) !important;
 }

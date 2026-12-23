@@ -29,6 +29,7 @@ import { Header } from "@/components/shared/Header";
 import { LazyFooter } from "@/components/shared/LazyFooter";
 // import { CookieConsent } from "@/components/shared/CookieConsent";
 import { FloatingScrollButton } from "@/components/shared/FloatingScrollButton";
+import { FloatingWhatsAppButton } from "@/components/shared/FloatingWhatsAppButton";
 import { StorageGate } from "@/components/shared/StorageAccessRequired";
 import { InfluencerCodeCapture } from "@/components/shared/InfluencerCodeCapture";
 import { ChunkLoadRecovery } from "@/components/shared/ChunkLoadRecovery";
@@ -126,7 +127,7 @@ export default function RootLayout({
       lang="en"
       className={`${bodySans.variable} ${titleSans.variable} ${displaySerif.variable} ${headerSans.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col overflow-x-hidden bg-white font-sans text-[#161616]">
+      <body className="flex min-h-full flex-col overflow-x-clip bg-white font-sans text-[#161616]">
         <JsonLd data={getRootJsonLd()} />
         <GoogleTagManagerNoscript />
         <GoogleTagManager />
@@ -149,7 +150,7 @@ export default function RootLayout({
                   <WishlistDrawer />
                   <main className="flex-1 bg-white text-[#161616]">{children}</main>
                   <LazyFooter />
-                  {/* <FloatingWhatsAppButton /> */}
+                  <FloatingWhatsAppButton />
                   <FloatingScrollButton />
                   {/* <CookieConsent /> */}
                 </WishlistProvider>

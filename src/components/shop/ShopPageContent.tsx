@@ -424,17 +424,17 @@ export function ShopPageContent() {
         <div className="fixed inset-0 z-[180] bg-white" aria-hidden />
       ) : null}
       <section className="pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-12">
-        <div className="border-b border-neutral-200 bg-white">
-          <div className="mx-auto flex max-w-[1440px] items-end justify-between gap-3 px-3 py-2 sm:px-5 sm:py-2.5 lg:px-6">
+        <div className="border-b border-[#EFE9DF] bg-[#FAF9F6]">
+          <div className="site-container flex items-end justify-between gap-4 py-4 sm:py-5">
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold tracking-[0.16em] text-eyoliz-gold-dark uppercase">
-                Shop
+              <p className="site-eyebrow">
+                Shop Collection
               </p>
-              <h1 className="truncate font-serif text-[1.2rem] leading-tight text-eyoliz-black sm:text-[1.45rem]">
+              <h1 className="mt-1 truncate font-serif text-2xl leading-tight font-light text-[#161616] sm:text-3xl">
                 {pageTitle}
               </h1>
             </div>
-            <div className="flex shrink-0 items-center gap-0.5 rounded-lg border border-eyoliz-gold/20 bg-white p-0.5">
+            <div className="flex shrink-0 items-center gap-0.5 rounded-lg border border-[#EFE9DF] bg-white p-1">
               {(
                 [
                   { value: 2 as const, label: "2 per row", Icon: Columns2, mobile: true },
@@ -453,8 +453,8 @@ export function ShopPageContent() {
                     "inline-flex size-8 items-center justify-center rounded-md transition-colors",
                     !mobile && "hidden md:inline-flex",
                     viewMode === value
-                      ? "bg-eyoliz-gold-dark text-white"
-                      : "text-eyoliz-black/50 hover:text-eyoliz-gold-dark",
+                      ? "bg-[#161616] text-white"
+                      : "text-neutral-500 hover:bg-[#FAF7F2] hover:text-[#161616]",
                   )}
                 >
                   <Icon className="size-4" strokeWidth={1.75} />
@@ -464,9 +464,9 @@ export function ShopPageContent() {
           </div>
         </div>
 
-        <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-1.5 lg:px-2 lg:pt-2 xl:grid-cols-[248px_minmax(0,1fr)]">
+        <div className="site-container grid grid-cols-1 gap-2.5 pt-0 lg:grid-cols-[248px_minmax(0,1fr)] lg:gap-6 lg:pt-5 xl:grid-cols-[264px_minmax(0,1fr)]">
           <div
-            className="sticky z-30 bg-white shadow-[0_4px_14px_rgba(22,22,22,0.06)] lg:self-start lg:shadow-none"
+            className="sticky z-30 -mx-2.5 bg-white shadow-[0_4px_14px_rgba(22,22,22,0.06)] sm:-mx-4 lg:sticky lg:mx-0 lg:self-start lg:shadow-none"
             style={{ top: stickyTop }}
           >
             <ShopSidebar
@@ -488,23 +488,28 @@ export function ShopPageContent() {
             />
           </div>
 
-          <div className="w-full min-w-0 px-1.5 pt-2 sm:px-2 sm:pt-2.5 lg:px-0 lg:pt-0">
+          <div className="w-full min-w-0">
             {productsLoading ? (
-              <div className="flex justify-center py-12">
-                <Loader2 className="size-6 animate-spin text-eyoliz-gold-dark" />
+              <div className="flex justify-center py-16">
+                <Loader2 className="size-6 animate-spin text-[#8C6830]" />
               </div>
             ) : productsError ? (
-              <p className="py-10 text-center text-sm text-eyoliz-black/55">
-                Unable to load products right now. Please try again.
-              </p>
+              <div className="rounded-xl border border-[#EFE9DF] bg-[#FAF9F6] px-6 py-12 text-center">
+                <p className="text-sm text-[#6B655E]">
+                  Unable to load products right now. Please try again.
+                </p>
+              </div>
             ) : products.length === 0 ? (
-              <p className="py-10 text-center text-sm text-eyoliz-black/55">
-                No products found for this selection.
-              </p>
+              <div className="rounded-xl border border-[#EFE9DF] bg-[#FAF9F6] px-6 py-12 text-center">
+                <p className="font-serif text-lg text-[#161616]">No matching pieces found</p>
+                <p className="mt-1 text-xs text-[#6B655E]">
+                  Try adjusting your price range or clearing filters to explore all jewellery.
+                </p>
+              </div>
             ) : (
               <>
                 {viewMode === "list" ? (
-                  <div className="flex w-full flex-col gap-2">
+                  <div className="flex w-full flex-col gap-3">
                     {products.map((product, index) => (
                       <Fragment key={product.id}>
                         <ProductCard
@@ -524,17 +529,16 @@ export function ShopPageContent() {
                   </div>
                 ) : (
                   <div
-                    className="w-full"
+                    className="w-full gap-2.5 sm:gap-3 lg:gap-3.5"
                     style={{
                       display: "grid",
                       gridTemplateColumns: `repeat(${gridCols}, minmax(0, 1fr))`,
-                      gap: "0.375rem",
                     }}
                   >
                     {products.map((product, index) => (
                       <div
                         key={product.id}
-                        className="min-w-0 overflow-hidden border border-[var(--eyoliz-grid-border)] bg-white"
+                        className="min-w-0"
                       >
                         <ProductCard
                           product={product}
@@ -554,8 +558,8 @@ export function ShopPageContent() {
                 )}
 
                 {hasNextPage && isFetchingNextPage ? (
-                  <div className="mt-5 flex h-12 items-center justify-center">
-                    <Loader2 className="size-5 animate-spin text-eyoliz-gold-dark" />
+                  <div className="mt-6 flex h-12 items-center justify-center">
+                    <Loader2 className="size-5 animate-spin text-[#8C6830]" />
                   </div>
                 ) : null}
               </>

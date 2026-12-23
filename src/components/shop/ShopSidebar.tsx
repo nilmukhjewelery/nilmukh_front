@@ -47,7 +47,7 @@ function RailTile({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "group flex w-[4.1rem] shrink-0 flex-col items-center lg:w-auto lg:items-stretch lg:overflow-hidden lg:rounded-lg lg:border lg:bg-white lg:text-left lg:transition-all lg:duration-200",
+        "group flex w-[4.75rem] shrink-0 flex-col items-center sm:w-[5.25rem] lg:w-auto lg:items-stretch lg:overflow-hidden lg:rounded-lg lg:border lg:bg-white lg:text-left lg:transition-all lg:duration-200",
         active
           ? "lg:border-[#161616] lg:ring-1 lg:ring-[#161616]"
           : "lg:border-[#EFE9DF] lg:hover:border-[#8C6830]/50",
@@ -56,18 +56,18 @@ function RailTile({
       <span
         className={cn(
           "relative overflow-hidden",
-          /* Mobile: circular rail thumb */
-          "size-12 rounded-full sm:size-[3.25rem]",
+          /* Mobile: rounded-md larger rail thumb */
+          "size-[4.25rem] rounded-md sm:size-[4.75rem]",
           /* Desktop sidebar: square card image */
           "lg:aspect-square lg:size-auto lg:w-full lg:rounded-none",
           icon
             ? active
-              ? "bg-eyoliz-gold-dark text-white"
-              : "bg-[#FAF7F2] text-eyoliz-gold-dark"
-            : "bg-[#f8faf9]",
+              ? "bg-[#161616] text-white"
+              : "bg-[#FAF7F2] text-[#8C6830]"
+            : "bg-[#FAF9F6]",
           active
-            ? "ring-2 ring-eyoliz-gold-dark ring-offset-1 ring-offset-white lg:ring-0 lg:ring-offset-0"
-            : "ring-1 ring-[var(--eyoliz-grid-border)] lg:ring-0",
+            ? "ring-2 ring-[#161616] ring-offset-1 ring-offset-white lg:ring-0 lg:ring-offset-0"
+            : "ring-1 ring-[#EFE9DF] lg:ring-0",
         )}
       >
         {icon ? (
@@ -85,10 +85,10 @@ function RailTile({
       </span>
       <span
         className={cn(
-          "mt-1 w-full truncate px-0.5 text-center text-[9px] leading-tight tracking-[0.02em] lg:mt-0 lg:line-clamp-2 lg:min-h-[2em] lg:py-0.5 lg:text-[8px] lg:uppercase xl:text-[9px]",
+          "mt-1 w-full truncate px-0.5 text-center text-[10px] leading-tight lg:mt-0 lg:line-clamp-2 lg:min-h-[2.2em] lg:py-1.5 lg:text-[10.5px] lg:font-medium",
           active
-            ? "font-semibold text-eyoliz-gold-dark"
-            : "font-medium text-eyoliz-black/60",
+            ? "font-semibold text-[#161616]"
+            : "font-medium text-[#6B655E]",
         )}
       >
         {label}
@@ -98,9 +98,9 @@ function RailTile({
 }
 
 const railScrollClass = cn(
-  "flex w-full min-w-0 gap-2.5 overflow-x-auto overflow-y-hidden overscroll-x-contain eyoliz-scrollbar-hide",
-  "[-webkit-overflow-scrolling:touch] [scrollbar-width:none] px-1 py-1",
-  "lg:grid lg:max-h-[min(62vh,34rem)] lg:grid-cols-2 lg:gap-2 lg:overflow-y-auto lg:overflow-x-hidden lg:overscroll-contain lg:px-0 lg:py-0",
+  "flex w-full min-w-0 gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain eyoliz-scrollbar-hide",
+  "[-webkit-overflow-scrolling:touch] [scrollbar-width:none] px-0 py-0",
+  "lg:grid lg:max-h-[min(62vh,34rem)] lg:grid-cols-2 lg:gap-1.5 lg:overflow-y-auto lg:overflow-x-hidden lg:overscroll-contain lg:px-0 lg:py-0",
 );
 
 export function ShopSidebar({
@@ -131,22 +131,22 @@ export function ShopSidebar({
   return (
     <aside
       className={cn(
-        "flex w-full min-w-0 flex-col gap-2 bg-white",
-        "border-b border-[var(--eyoliz-grid-border)] px-2 py-2",
-        "lg:gap-2 lg:border lg:border-[var(--eyoliz-grid-border)] lg:p-2",
+        "flex w-full min-w-0 flex-col gap-1.5 bg-white",
+        "border-b border-[#EFE9DF] px-2.5 py-1.5",
+        "lg:gap-3 lg:rounded-xl lg:border lg:border-[#EFE9DF] lg:p-3",
         className,
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[9px] font-semibold tracking-[0.12em] text-eyoliz-gold-dark uppercase sm:text-[10px]">
-          {inCategoryPanel ? selectedName || "Categories" : "Shop filters"}
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8C6830] uppercase">
+          {inCategoryPanel ? selectedName || "Categories" : ""}
         </p>
         <div className="flex items-center gap-1.5">
           {inCategoryPanel ? (
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex items-center gap-0.5 rounded border border-eyoliz-gold/25 bg-[#f8fffd] px-1.5 py-0.5 text-[9px] font-semibold tracking-[0.05em] text-eyoliz-gold-dark uppercase"
+              className="inline-flex items-center gap-1 rounded-md border border-[#EFE9DF] bg-[#FAF7F2] px-2 py-1 text-[10px] font-semibold tracking-[0.06em] text-[#161616] uppercase transition-colors hover:border-[#8C6830]"
             >
               <ArrowLeft className="size-2.5" strokeWidth={2} />
               Back
@@ -176,7 +176,7 @@ export function ShopSidebar({
         stacked="lg"
       />
 
-      <div className="min-w-0 border-t border-[var(--eyoliz-grid-border)] pt-2">
+      <div className="min-w-0 border-t border-[#EFE9DF] pt-1.5">
         {isLoading ? (
           <div className="flex justify-center py-4">
             <Loader2 className="size-4 animate-spin text-eyoliz-gold-dark" />

@@ -36,7 +36,7 @@ export function CustomerOrderList({ orders }: CustomerOrderListProps) {
             <div
               className={cn(
                 "bg-eyoliz-gold/40 p-px transition-all duration-300",
-                "hover:bg-eyoliz-gold/70 hover:drop-shadow-[0_8px_24px_rgba(15,118,110,0.18)]",
+                "hover:bg-eyoliz-gold/70 hover:drop-shadow-[0_8px_24px_rgba(22,22,22,0.18)]",
                 PRODUCT_JEWEL_SHAPE_MD,
               )}
             >
