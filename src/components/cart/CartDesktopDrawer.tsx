@@ -32,7 +32,7 @@ import { useAuth } from "@/provider/AuthProvider";
 import { useCart } from "@/provider/CartProvider";
 import { checkoutSummaryAPI } from "@/services/api/checkoutAPI";
 
-const OPEN_DESKTOP_CART = "celestia-open-cart-drawer";
+const OPEN_DESKTOP_CART = "nilmukh-open-cart-drawer";
 
 export function openDesktopCartDrawer() {
   if (typeof window === "undefined") return;

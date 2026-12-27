@@ -36,6 +36,8 @@ export type EcommerceProductListItem = {
   price: number;
   inventory_options?: EcommerceInventoryOption[];
   images: EcommerceProductImageRef[];
+  rating?: number;
+  review_count?: number;
 };
 
 export type EcommerceProductDetail = EcommerceProductListItem & {

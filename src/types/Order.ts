@@ -39,6 +39,8 @@ export type CustomerOrder = {
   created_at: string;
   items_count?: number;
   items?: CustomerOrderItem[];
+  can_review?: boolean;
+  has_review?: boolean;
 };
 
 export type CustomerOrderResponse = {

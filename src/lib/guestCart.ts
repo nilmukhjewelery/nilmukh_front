@@ -4,7 +4,7 @@ import { resolveProductImageSrc } from "@/lib/productImage";
 import { calculateCartBenefits, MIN_ORDER_AMOUNT } from "@/lib/cartConstants";
 import { clearGuestCoupon } from "@/lib/guestCoupon";
 
-const GUEST_CART_KEY = "celestia-guest-cart";
+const GUEST_CART_KEY = "nilmukh-guest-cart";
 
 export type GuestCartLine = {
   productId: string;

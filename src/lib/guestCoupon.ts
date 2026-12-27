@@ -1,6 +1,6 @@
 import type { GuestCartLine } from "@/lib/guestCart";
 
-const GUEST_COUPON_KEY = "celestia-guest-coupon";
+const GUEST_COUPON_KEY = "nilmukh-guest-coupon";
 
 export type GuestCoupon = {
   id: string;

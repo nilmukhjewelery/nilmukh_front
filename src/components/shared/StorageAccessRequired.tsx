@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ShieldAlert, RefreshCw, CheckCircle2 } from "lucide-react";
-import celestiaLogo from "@/assets/Logo/Logo.png";
+import nilmukhLogo from "@/assets/Logo/logo.webp";
 import { Button } from "@/components/ui/button";
 import {
   PRODUCT_JEWEL_SHAPE,
@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 export function canUseSiteStorage(): boolean {
   if (typeof window === "undefined") return true;
   try {
-    const key = "__celestia_storage_test__";
+    const key = "__nilmukh_storage_test__";
     localStorage.setItem(key, "1");
     localStorage.removeItem(key);
     sessionStorage.setItem(key, "1");
@@ -112,7 +112,7 @@ export function StorageAccessRequired() {
           {/* Header & Brand */}
           <div className="flex flex-col items-center text-center">
             <Image
-              src={celestiaLogo}
+              src={nilmukhLogo}
               alt="nilmukh"
               width={180}
               height={70}

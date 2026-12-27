@@ -10,6 +10,7 @@ import {
   Download,
   Images,
   Loader2,
+  Star,
   LocateIcon,
   MapPin,
   Package,
@@ -24,6 +25,7 @@ import {
   PRODUCT_JEWEL_SHAPE_XS,
 } from "@/components/products/productJewelShape";
 import { ChangeOrderShippingAddressDialog } from "@/components/account/ChangeOrderShippingAddressDialog";
+import { OrderReviewDialog } from "@/components/account/OrderReviewDialog";
 import {
   canChangeOrderShippingAddress,
   formatOrderDate,
@@ -31,6 +33,7 @@ import {
   formatOrderStatusLabel,
   getOrderStatusClass,
   isCancelledOrderStatus,
+  isDeliveredOrderStatus,
   isInvoiceDownloadOrderStatus,
   isPaidOrder,
 } from "@/lib/formatCustomerOrder";
@@ -237,6 +240,7 @@ export function OrderDetailPageContent({ orderId }: OrderDetailPageContentProps)
   const [downloadingPhotos, setDownloadingPhotos] = useState(false);
   const [openingReceipt, setOpeningReceipt] = useState(false);
   const [changeAddressOpen, setChangeAddressOpen] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(false);
 
   const orderItems = useMemo(
     () => itemsPages?.pages.flatMap((page) => page.items) ?? [],
@@ -326,6 +330,9 @@ export function OrderDetailPageContent({ orderId }: OrderDetailPageContentProps)
   const isPaid = order ? isPaidOrder(order) : false;
   const showInvoice = order ? isInvoiceDownloadOrderStatus(order.status) : false;
   const canChangeAddress = order ? canChangeOrderShippingAddress(order) : false;
+  const canReview = order
+    ? (order.can_review ?? isDeliveredOrderStatus(order.status))
+    : false;
   const trackingUrl = buildDtdcTrackUrl(order?.dtdc_no, {
     orderId: order?.id || orderId,
   });
@@ -411,6 +418,19 @@ export function OrderDetailPageContent({ orderId }: OrderDetailPageContentProps)
                 <Images className="size-3.5" />
               )}
               Photos
+            </Button>
+          ) : null}
+          {canReview ? (
+            <Button
+              type="button"
+              onClick={() => setReviewOpen(true)}
+              className={cn(
+                "h-9 border border-eyoliz-gold-dark bg-eyoliz-gold/30 px-3 text-[11px] font-semibold tracking-[0.1em] text-eyoliz-black uppercase hover:bg-eyoliz-gold/50",
+                PRODUCT_JEWEL_SHAPE_SM,
+              )}
+            >
+              <Star className="size-3.5 fill-eyoliz-gold-dark text-eyoliz-gold-dark" />
+              {order?.has_review ? "Edit Review" : "Review"}
             </Button>
           ) : null}
         </div>
@@ -600,6 +620,14 @@ export function OrderDetailPageContent({ orderId }: OrderDetailPageContentProps)
                 open={changeAddressOpen}
                 onOpenChange={setChangeAddressOpen}
                 currentAddressId={order.customer_address_id}
+              />
+
+              <OrderReviewDialog
+                orderId={orderId}
+                orderNumber={order.order_number}
+                items={orderItems}
+                open={reviewOpen}
+                onOpenChange={setReviewOpen}
               />
 
               {order.is_gst ? (

@@ -10,7 +10,7 @@ import {
   InstagramIcon,
   WhatsAppIcon,
 } from "@/components/shared/SocialIcons";
-import { CelestiaLogo } from "@/components/shared/EvolizLogo";
+import { NilmukhLogo } from "@/components/shared/NilmukhLogo";
 import { MobileSearchPanel } from "@/components/shared/MobileSearchPanel";
 import { AccountNavLink } from "@/components/shared/AccountNavLink";
 import { CartNavLink } from "@/components/shared/CartNavLink";
@@ -248,7 +248,7 @@ export function Header() {
                 aria-label="nilmukh home"
                 className="flex shrink-0 items-center transition-opacity hover:opacity-90"
               >
-                <CelestiaLogo
+                <NilmukhLogo
                   priority
                   className="h-11 w-auto max-w-[200px] object-contain object-left xl:h-13 xl:max-w-[230px]"
                 />
@@ -294,9 +294,10 @@ export function Header() {
                 aria-label="nilmukh home"
                 className="flex items-center justify-center transition-opacity hover:opacity-90"
               >
-                <CelestiaLogo
+                <NilmukhLogo
+                  variant="mark"
                   priority
-                  className="h-12 w-auto max-w-[180px] object-contain sm:h-14 sm:max-w-[210px]"
+                  className="h-11 w-auto object-contain sm:h-12"
                 />
               </Link>
 
@@ -346,7 +347,7 @@ export function Header() {
 
           <div className="relative z-10 flex h-full w-[82vw] max-w-sm flex-col bg-white">
             <div className="flex items-center justify-between border-b border-neutral-100 px-5 py-4">
-              <CelestiaLogo className="h-8 w-auto max-w-[130px] object-contain" />
+              <NilmukhLogo className="h-8 w-auto max-w-[130px] object-contain" />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}

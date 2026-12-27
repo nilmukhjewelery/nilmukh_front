@@ -25,7 +25,7 @@ import {
   X,
 } from "lucide-react";
 import { z } from "zod";
-import { CelestiaLogo } from "@/components/shared/EvolizLogo";
+import { NilmukhLogo } from "@/components/shared/NilmukhLogo";
 import { CheckoutAddressSelector } from "@/components/checkout/CheckoutAddressSelector";
 import { IncludedGstRows } from "@/components/checkout/IncludedGstRows";
 import { CustomerAddressForm } from "@/components/account/CustomerAddressForm";
@@ -642,7 +642,7 @@ export function CheckoutModal() {
             {/* GoKwik-style Top Bar */}
             <header className="flex shrink-0 items-center justify-between gap-3 border-b border-eyoliz-beige/80 bg-gradient-to-r from-[#FDF9F5] via-white to-[#FDF9F5] px-4 py-2 sm:px-5 sm:py-2.5">
               <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
-                <CelestiaLogo className="h-6 w-auto shrink-0 sm:h-7" />
+                <NilmukhLogo className="h-6 w-auto shrink-0 sm:h-7" />
                 <div className="hidden h-5 w-px bg-eyoliz-beige sm:block" />
                 {/* <div className="flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/80 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-emerald-800 sm:text-[11px]">
                   <ShieldCheck className="size-3.5 text-emerald-600" />

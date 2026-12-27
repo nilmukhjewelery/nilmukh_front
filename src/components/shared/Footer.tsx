@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone, ShieldCheck, Truck, RefreshCw, CreditCard } from "lucide-react";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/shared/SocialIcons";
-import { CelestiaLogo } from "@/components/shared/EvolizLogo";
+import { NilmukhLogo } from "@/components/shared/NilmukhLogo";
 import { STORE_PHONE_2_DISPLAY, STORE_PHONE_2_E164, buildWhatsAppSendUrl } from "@/lib/storeContact";
 
 const SHOP_LINKS = [
@@ -88,7 +88,7 @@ export function Footer() {
           {/* Brand & Contact Information */}
           <div className="space-y-4 lg:col-span-2">
             <Link href="/" className="inline-block transition-opacity hover:opacity-85">
-              <CelestiaLogo className="h-10 w-auto lg:h-11" />
+              <NilmukhLogo className="h-10 w-auto lg:h-11" />
             </Link>
 
             <p className="max-w-sm text-xs leading-relaxed text-neutral-600">

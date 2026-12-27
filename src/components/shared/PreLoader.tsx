@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import celestiaLogo from "@/assets/Logo/Logo.png";
+import nilmukhLogo from "@/assets/Logo/logo-mark.webp";
 import { cn } from "@/lib/utils";
 
 const HIDE_DELAY_MS = 1100;
@@ -46,7 +46,7 @@ export default function Preloader() {
 
         <div className="relative z-10 flex size-[5.5rem] items-center justify-center rounded-full bg-white shadow-[0_10px_36px_rgba(22,22,22,0.14)] ring-1 ring-eyoliz-gold/20 sm:size-[6.5rem]">
           <Image
-            src={celestiaLogo}
+            src={nilmukhLogo}
             alt="nilmukh"
             width={180}
             height={120}
@@ -67,7 +67,7 @@ export default function Preloader() {
           aria-hidden="true"
           className="relative z-10 mt-5 h-[2px] w-16 overflow-hidden rounded-full bg-eyoliz-champagne sm:w-20"
         >
-          <span className="absolute inset-y-0 left-0 w-1/2 animate-[celestia-loader_1.05s_ease-in-out_infinite] bg-linear-to-r from-transparent via-eyoliz-gold-dark to-transparent" />
+          <span className="absolute inset-y-0 left-0 w-1/2 animate-[nilmukh-loader_1.05s_ease-in-out_infinite] bg-linear-to-r from-transparent via-eyoliz-gold-dark to-transparent" />
         </div>
       </div>
     </div>

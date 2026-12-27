@@ -1,6 +1,6 @@
 import { getSafeRedirectPath } from "@/lib/authRedirect";
 
-const REGISTER_OTP_SESSION_KEY = "celestia-register-otp";
+const REGISTER_OTP_SESSION_KEY = "nilmukh-register-otp";
 
 export type RegisterOtpSession = {
   mobile: string;

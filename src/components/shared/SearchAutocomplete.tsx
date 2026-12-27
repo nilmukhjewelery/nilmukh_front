@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 const MIN_QUERY_LENGTH = 2;
 
 /** History state flag for the mobile search overlay (browser / UI back). */
-export const MOBILE_SEARCH_HISTORY_KEY = "celestiaMobileSearch";
+export const MOBILE_SEARCH_HISTORY_KEY = "nilmukhMobileSearch";
 
 function shouldReplaceForMobileSearchNav(): boolean {
   if (typeof window === "undefined") return false;

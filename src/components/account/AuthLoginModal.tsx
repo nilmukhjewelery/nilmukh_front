@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Crown, Eye, EyeOff, Gift, Loader2, Sparkles, X } from "lucide-react";
-import { CelestiaLogo } from "@/components/shared/EvolizLogo";
+import { NilmukhLogo } from "@/components/shared/NilmukhLogo";
 import { useAuth } from "@/provider/AuthProvider";
 import {
   useCompleteRegistration,
@@ -155,7 +155,7 @@ export function AuthLoginModal({
         {/* Left Side: Editorial Brand Banner */}
         <div className="hidden flex-col justify-between bg-gradient-to-br from-[#FBF0F2] via-[#FDF7F8] to-[#FAF3F0] p-7 md:col-span-7 md:flex">
           <div className="flex items-center justify-between">
-            <CelestiaLogo className="h-9 w-auto" />
+            <NilmukhLogo className="h-9 w-auto" />
           </div>
 
           <div className="my-6 text-center">
@@ -187,7 +187,7 @@ export function AuthLoginModal({
         <div className="flex flex-col justify-center bg-white p-6 sm:p-8 md:col-span-5">
           <div className="mb-5 text-center md:text-left">
             <div className="mb-3 flex justify-center md:hidden">
-              <CelestiaLogo className="h-8 w-auto" />
+              <NilmukhLogo className="h-8 w-auto" />
             </div>
             <h3 className="font-serif text-xl font-normal text-[#161616]">
               {mode === "login" ? "Explore Nilmukh" : "Create Account"}

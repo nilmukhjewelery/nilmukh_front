@@ -33,7 +33,7 @@ const TESTIMONIALS: Testimonial[] = [
     id: "2",
     name: "Ananya Reddy",
     city: "Hyderabad",
-    product: "Celestial Layered Necklace",
+    product: "Nilmukh Layered Necklace",
     review:
       "Nilmukh has become my go-to for daily wear jewellery. Real waterproof quality, comfortable weight, and designs that always draw compliments wherever I go.",
     rating: 5,

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const RELOAD_KEY = "celestia:chunk-load-reload";
+const RELOAD_KEY = "nilmukh:chunk-load-reload";
 
 function isChunkLoadError(error: unknown) {
   const message =

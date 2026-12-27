@@ -32,7 +32,7 @@ const PROMISES: PromiseItem[] = [
   },
 ];
 
-export function HomeWhyCelestiaSection() {
+export function HomeWhyNilmukhSection() {
   return (
     <section className="site-section relative overflow-hidden bg-[#FAF7F2]">
       <div className="site-container relative">

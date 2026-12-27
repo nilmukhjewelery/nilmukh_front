@@ -1,4 +1,4 @@
-const INFLUENCER_CODE_KEY = "celestia-influencer-code";
+const INFLUENCER_CODE_KEY = "nilmukh-influencer-code";
 
 export function readInfluencerCode(): string | null {
   if (typeof window === "undefined") return null;

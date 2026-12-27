@@ -40,7 +40,7 @@ export function FeaturedEditorialSection() {
                   Featured Piece
                 </span>
                 <p className="truncate text-xs font-medium text-[#161616]">
-                  Celestial Layered Chain
+                  Nilmukh Layered Chain
                 </p>
                 <p className="mt-0.5 text-xs font-semibold text-[#161616]">
                   ₹1,499

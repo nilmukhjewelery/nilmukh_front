@@ -62,6 +62,14 @@ const SimilarCollectionProductsSection = dynamic(
   { loading: () => <SectionSkeleton minHeight="min-h-[320px]" /> },
 );
 
+const ProductReviewsSection = dynamic(
+  () =>
+    import("@/components/products/ProductReviewsSection").then((m) => ({
+      default: m.ProductReviewsSection,
+    })),
+  { loading: () => <SectionSkeleton minHeight="min-h-[220px]" /> },
+);
+
 type ProductDetailPageViewProps = {
   product: ProductDetail;
 };
@@ -465,13 +473,15 @@ prefetch={false}
                 className="mt-1"
               />
             </div>
-{/* 
-            <div className="mt-2 flex flex-wrap items-center gap-3">
-              <StarRating rating={product.rating} />
-              <span className="text-xs text-eyoliz-black/50 sm:text-sm">
-                {product.rating} · {product.reviews} reviews
-              </span>
-            </div> */}
+            {product.reviews > 0 ? (
+              <div className="mt-2 flex flex-wrap items-center gap-3">
+                <StarRating rating={product.rating} />
+                <span className="text-xs text-eyoliz-black/50 sm:text-sm">
+                  {product.rating.toFixed(1)} · {product.reviews}{" "}
+                  {product.reviews === 1 ? "review" : "reviews"}
+                </span>
+              </div>
+            ) : null}
 
             <div className="mt-3 flex flex-wrap items-end gap-2 sm:mt-4 lg:mt-5">
               <p className="font-mono text-2xl text-eyoliz-black sm:text-3xl lg:text-[2rem]">
@@ -761,6 +771,8 @@ prefetch={false}
                   />
                 </section>
               ) : null}
+
+              <ProductReviewsSection slug={product.slug} />
 
               {/* Inline cart always in flow before similar — prevents scroll jump on up/down */}
               <div ref={inlineCartRef} className="lg:hidden">

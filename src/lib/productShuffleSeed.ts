@@ -5,10 +5,10 @@
  * product detail; create a new seed on fresh visits / refresh / filter change.
  */
 
-const PRESERVE_KEY = "celestia-preserve-product-order";
-const SCROLL_KEY = "celestia-list-scroll";
-const PDP_SCROLL_KEY = "celestia-pdp-back-scroll";
-const seedStorageKey = (listKey: string) => `celestia-product-shuffle-seed:${listKey}`;
+const PRESERVE_KEY = "nilmukh-preserve-product-order";
+const SCROLL_KEY = "nilmukh-list-scroll";
+const PDP_SCROLL_KEY = "nilmukh-pdp-back-scroll";
+const seedStorageKey = (listKey: string) => `nilmukh-product-shuffle-seed:${listKey}`;
 
 type PdpScrollEntry = {
   path: string;
