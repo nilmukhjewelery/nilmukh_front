@@ -1,9 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import {
+  NilmukhSearchIcon as Search,
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { ChevronRight, Loader2, Search, X } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { ProductCard } from "@/components/products/ProductCard";
 import { useGetProductsInfinite } from "@/hooks/useProduct";
 import { useHeaderScroll } from "@/hooks/useHeaderScroll";
@@ -327,7 +332,7 @@ prefetch={false}
 
           {showLoading ? (
             <div className="flex flex-col items-center justify-center py-20">
-              <Loader2 className="size-8 animate-spin text-eyoliz-gold-dark" />
+              <NilmukhLoader className="size-8 text-eyoliz-gold-dark"/>
               <p className="mt-3 text-sm text-eyoliz-black/50">Searching products…</p>
             </div>
           ) : null}
@@ -388,7 +393,7 @@ prefetch={false}
                   aria-hidden
                 >
                   {isFetchingNextPage ? (
-                    <Loader2 className="size-5 animate-spin text-eyoliz-gold-dark" />
+                    <NilmukhLoader className="size-5 text-eyoliz-gold-dark"/>
                   ) : null}
                 </div>
               ) : null}

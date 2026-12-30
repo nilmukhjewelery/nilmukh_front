@@ -1,8 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import {
+  NilmukhGemIcon as Sparkles,
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Loader2, Search, Sparkles, X } from "lucide-react";
+import { Search } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -196,7 +201,7 @@ export function SearchModal({ open, onOpenChange }: SearchModalProps) {
               </div>
               {collectionsLoading ? (
                 <div className="flex justify-center py-6">
-                  <Loader2 className="size-5 animate-spin text-eyoliz-gold-dark" />
+                  <NilmukhLoader className="size-5 text-eyoliz-gold-dark"/>
                 </div>
               ) : collectionChips.length > 0 ? (
                 <div className="mt-3 flex flex-wrap gap-2">

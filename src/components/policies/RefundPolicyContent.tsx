@@ -34,12 +34,14 @@ export function RefundPolicyContent() {
               </thead>
               <tbody className="divide-y divide-eyoliz-beige/60 text-eyoliz-black/80">
                 <tr>
-                  <td className="px-4 py-2.5 font-medium">Damaged or wrong piece</td>
-                  <td className="px-4 py-2.5">Free replacement</td>
+                  <td className="px-4 py-2.5 font-medium">Damaged piece</td>
+                  <td className="px-4 py-2.5">Replacement with sealed-parcel unboxing video</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-2.5 font-medium">Report damage or wrong item</td>
-                  <td className="px-4 py-2.5">Within 48 hours of delivery</td>
+                  {/* <td className="px-4 py-2.5 font-medium">Report damage or wrong item</td>
+                  <td className="px-4 py-2.5">Within 48 hours of delivery</td> */}
+                  <td className="px-4 py-2.5 font-medium">Report damage</td>
+                  <td className="px-4 py-2.5">Same day of delivery only</td>
                 </tr>
 
                 {/* <tr>
@@ -66,12 +68,13 @@ export function RefundPolicyContent() {
           title="When We Replace Your Piece"
         >
           <p>
-            If your order arrives damaged in transit, or we sent you the wrong piece,
-            we replace it at no cost to you, with free pick-up and free delivery of your
-            replacement.
+            If your order arrives damaged in transit, we replace it at no cost to
+            you, provided a continuous unboxing video from the sealed parcel is
+            shared on the <strong>same day of delivery</strong>.
           </p>
           <p className="font-medium text-eyoliz-black">
-            Returns and exchanges are accepted only in these two cases.
+            Returns and replacements are accepted strictly for damaged items with a
+            valid sealed-parcel opening video; no other returns are accepted.
           </p>
         </PolicyAccordionItem>
 
@@ -105,7 +108,8 @@ export function RefundPolicyContent() {
           <p>Follow these steps to report an issue or request an exchange:</p>
           <PolicyList
             items={[
-              "You need to tell us within 48 hours of receiving your order.",
+              /* "You need to tell us within 48 hours of receiving your order.", */
+              "You must report the damage on the same day of delivery (claims raised after the delivery day are not eligible).",
               "Contact our support team on WhatsApp at +91 63564 96735 or email us with your order number, details, and unboxing video.",
               "Our quality team reviews every request and decides whether it is approved.",
               "Once approved, we arrange the pick-up. It is free for a damaged or wrong piece.",

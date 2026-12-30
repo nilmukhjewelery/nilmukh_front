@@ -1,8 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import {
+  NilmukhVideoIcon as Video,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ImagePlus, Loader2, Play, Trash2, Video } from "lucide-react";
+import { ImagePlus, Play, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -217,7 +221,7 @@ export function OrderReviewDialog({
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5">
           {isLoading ? (
             <div className="flex items-center justify-center gap-2 py-16 text-sm text-eyoliz-black/45">
-              <Loader2 className="size-4 animate-spin text-eyoliz-gold-dark" />
+              <NilmukhLoader className="size-4 text-eyoliz-gold-dark"/>
               Loading review…
             </div>
           ) : (
@@ -324,7 +328,7 @@ export function OrderReviewDialog({
             )}
           >
             {saveReviews.isPending ? (
-              <Loader2 className="size-4 animate-spin" />
+              <NilmukhLoader className="size-4"/>
             ) : data?.has_review ? (
               "Update review"
             ) : (
@@ -523,7 +527,7 @@ function MediaPicker({
             )}
             {item.uploading ? (
               <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                <Loader2 className="size-4 animate-spin text-white" />
+                <NilmukhLoader className="size-4 text-white"/>
               </div>
             ) : null}
             {item.media_type === "video" && !item.uploading ? (

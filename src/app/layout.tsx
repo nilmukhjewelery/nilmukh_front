@@ -29,7 +29,7 @@ import { Header } from "@/components/shared/Header";
 import { LazyFooter } from "@/components/shared/LazyFooter";
 // import { CookieConsent } from "@/components/shared/CookieConsent";
 import { FloatingScrollButton } from "@/components/shared/FloatingScrollButton";
-import { FloatingWhatsAppButton } from "@/components/shared/FloatingWhatsAppButton";
+// import { FloatingWhatsAppButton } from "@/components/shared/FloatingWhatsAppButton";
 import { StorageGate } from "@/components/shared/StorageAccessRequired";
 import { InfluencerCodeCapture } from "@/components/shared/InfluencerCodeCapture";
 import { ChunkLoadRecovery } from "@/components/shared/ChunkLoadRecovery";
@@ -59,8 +59,8 @@ const headerSans = Inter({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  // maximumScale: 1,
+  // userScalable: false,
 };
 
 export const metadata: Metadata = {
@@ -150,7 +150,7 @@ export default function RootLayout({
                   <WishlistDrawer />
                   <main className="flex-1 bg-white text-[#161616]">{children}</main>
                   <LazyFooter />
-                  <FloatingWhatsAppButton />
+                  {/* <FloatingWhatsAppButton /> */}
                   <FloatingScrollButton />
                   {/* <CookieConsent /> */}
                 </WishlistProvider>

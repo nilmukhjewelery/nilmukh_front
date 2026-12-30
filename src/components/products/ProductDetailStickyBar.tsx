@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Minus, Plus, ShoppingBag } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
+import { NilmukhBagIcon as ShoppingBag } from "@/components/shared/NilmukhIcons";
 import { useCartAddBurst } from "@/hooks/useCartAddBurst";
 import { cn } from "@/lib/utils";
 import { PRODUCT_JEWEL_SHAPE_MD } from "@/components/products/productJewelShape";

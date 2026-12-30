@@ -1,8 +1,10 @@
+import {
+  NilmukhGemIcon as Sparkles,
+} from "@/components/shared/NilmukhIcons";
 "use client";
 
-import { Sparkles } from "lucide-react";
 
-const ANNOUNCEMENTS = [
+/* const ANNOUNCEMENTS = [
   "18k Gold Plated Luxury",
   "Complimentary Shipping Above ₹1,000",
   "Anti-Tarnish & Waterproof Jewellery",
@@ -10,6 +12,15 @@ const ANNOUNCEMENTS = [
   "Trusted By 10,000+ Jewellers & Retailers",
   "Wholesale & Custom Orders Welcome",
   "Crafted with Indian Heritage & Modern Finesse",
+] as const; */
+
+const ANNOUNCEMENTS = [
+  "Anti-Tarnish Stainless Steel",
+  "Free Insured Shipping Above ₹1,000",
+  "Daily Wear & Korean Jewellery",
+  "Hypoallergenic & Sensitive-Skin Safe",
+  "100% Secure Prepaid Checkout",
+  "Same-Day Damage Replacement (With Unboxing Video)",
 ] as const;
 
 function DiamondSep() {

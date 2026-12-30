@@ -1,10 +1,16 @@
 "use client";
 
-import { Gem, ShieldCheck, Sparkles, Truck } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
+import {
+  NilmukhGemIcon as Gem,
+  NilmukhShieldIcon as ShieldCheck,
+  NilmukhGemIcon as Sparkles,
+  NilmukhDeliveryIcon as Truck,
+  type NilmukhIconProps,
+} from "@/components/shared/NilmukhIcons";
 
 type PromiseItem = {
-  icon: LucideIcon;
+  icon: ComponentType<NilmukhIconProps>;
   title: string;
   text: string;
 };

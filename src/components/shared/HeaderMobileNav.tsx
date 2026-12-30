@@ -2,8 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { LucideIcon } from "lucide-react";
-import { Home, Search, ShoppingBag, Sparkles, User } from "lucide-react";
+import type { ComponentType } from "react";
+import {
+  NilmukhHomeIcon as Home,
+  NilmukhSearchIcon as Search,
+  NilmukhBagIcon as ShoppingBag,
+  NilmukhGemIcon as Sparkles,
+  NilmukhUserIcon as User,
+  type NilmukhIconProps,
+} from "@/components/shared/NilmukhIcons";
 import { useProductDetailScrollChrome } from "@/hooks/useProductDetailScrollChrome";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +22,7 @@ function isNavActive(pathname: string, href: string) {
 type TabLinkProps = {
   href: string;
   label: string;
-  icon: LucideIcon;
+  icon: ComponentType<NilmukhIconProps>;
   active: boolean;
 };
 
@@ -24,30 +31,31 @@ function TabLink({ href, label, icon: Icon, active }: TabLinkProps) {
     <Link
       prefetch={false}
       href={href}
+      aria-label={label}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 py-1.5 transition-colors duration-200",
+        "group relative flex min-w-0 flex-1 flex-col items-center justify-center py-2 transition-colors duration-200",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C6830]/40 focus-visible:ring-offset-1",
         active ? "text-[#161616]" : "text-neutral-500",
       )}
     >
       <span
         className={cn(
-          "flex size-9 items-center justify-center rounded-full transition-all duration-200",
+          "flex size-10 items-center justify-center rounded-full transition-all duration-200",
           active
-            ? "bg-[#FAF7F2] text-[#8C6830]"
+            ? "bg-gradient-to-b from-[#FAF7F2] to-[#F3ECE0] text-[#8C6830] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_6px_rgba(140,104,48,0.12)] ring-1 ring-[#EFE9DF]"
             : "group-active:scale-95 group-hover:bg-[#FAF7F2]",
         )}
       >
         <Icon
           className={cn(
-            "size-[20px] transition-transform duration-200",
+            "size-[21px] transition-transform duration-200",
             !active && "group-hover:scale-105 group-hover:text-[#161616]",
           )}
-          strokeWidth={active ? 2.25 : 1.6}
+          strokeWidth={active ? 2.1 : 1.6}
         />
       </span>
-      <span
+      {/* <span
         className={cn(
           "text-[10px] leading-none tracking-wide transition-colors duration-200",
           active
@@ -56,7 +64,7 @@ function TabLink({ href, label, icon: Icon, active }: TabLinkProps) {
         )}
       >
         {label}
-      </span>
+      </span> */}
       <span
         aria-hidden="true"
         className={cn(
@@ -101,8 +109,8 @@ export function HeaderMobileBottomNav({ onOpenSearch }: HeaderMobileBottomNavPro
       aria-label="Mobile navigation"
       aria-hidden={!showMobileBottomNav}
     >
-      <div className="pointer-events-auto mx-auto max-w-lg rounded-2xl border border-[#EFE9DF] bg-white/95 shadow-[0_8px_28px_rgba(22,22,22,0.12)] backdrop-blur-xl">
-        <div className="flex items-end px-2 pt-1.5 pb-1.5">
+      <div className="pointer-events-auto mx-auto max-w-lg rounded-[22px] border border-[#EFE9DF] bg-white/95 shadow-[0_12px_32px_rgba(22,22,22,0.10),0_2px_6px_rgba(140,104,48,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl">
+        <div className="flex items-center px-2 py-1">
           <TabLink
             href="/"
             label="Home"
@@ -116,24 +124,29 @@ export function HeaderMobileBottomNav({ onOpenSearch }: HeaderMobileBottomNavPro
             active={isNavActive(pathname, "/shop")}
           />
 
-          {/* Center elevated search */}
-          <div className="relative flex min-w-0 flex-1 flex-col items-center justify-end">
+          {/* Center elevated 3D Search button */}
+          <div className="relative flex min-w-0 flex-1 flex-col items-center justify-center">
             <button
               type="button"
               onClick={onOpenSearch}
               aria-label="Search"
               className={cn(
-                "group -mt-7 mb-1 flex size-[3.25rem] items-center justify-center rounded-full",
-                "bg-[#161616] text-white ring-4 ring-white shadow-[0_8px_20px_rgba(22,22,22,0.28)]",
-                "transition-transform duration-200 active:scale-95",
+                "group relative -mt-6 flex size-[3.5rem] items-center justify-center rounded-full",
+                "bg-gradient-to-b from-[#2A2825] via-[#161616] to-[#0B0B0B] text-[#FAF7F2]",
+                "ring-[5px] ring-[#FAF7F2] shadow-[0_12px_24px_rgba(22,22,22,0.32),0_4px_10px_rgba(140,104,48,0.22),inset_0_1.5px_1px_rgba(255,255,255,0.22)]",
+                "transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C6830] focus-visible:ring-offset-2",
               )}
             >
-              <Search className="size-5" strokeWidth={2.25} />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[2px] rounded-full border border-[#D4AF67]/25"
+              />
+              <Search className="relative size-[21px] text-[#FAF7F2] transition-transform duration-200 group-hover:scale-105" strokeWidth={1.9} />
             </button>
-            <span className="pb-0.5 text-[10px] font-semibold leading-none tracking-wide text-[#161616]">
+            {/* <span className="pb-0.5 text-[10px] font-semibold leading-none tracking-wide text-[#8C6830]">
               Search
-            </span>
+            </span> */}
           </div>
 
           <TabLink

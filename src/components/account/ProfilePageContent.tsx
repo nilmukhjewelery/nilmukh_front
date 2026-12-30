@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
-import { CheckCircle2, Eye, EyeOff, KeyRound, Phone, User } from "lucide-react";
+import {
+  NilmukhEyeIcon as Eye,
+  NilmukhPhoneIcon as Phone,
+  NilmukhUserIcon as User,
+} from "@/components/shared/NilmukhIcons";
+import { CheckCircle2, EyeOff, KeyRound } from "lucide-react";
 import { AccountPageLayout } from "@/components/account/AccountPageLayout";
 import { OtpInput } from "@/components/account/OtpInput";
 import {

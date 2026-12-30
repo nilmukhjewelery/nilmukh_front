@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { BadgeCheck, Star } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
+import { NilmukhStarIcon as Star } from "@/components/shared/NilmukhIcons";
 import hero1 from "@/assets/Hero/Hero_1.webp";
 import hero2 from "@/assets/Hero/Hero_2.webp";
 import hero3 from "@/assets/Hero/Hero_3.webp";
@@ -19,7 +20,7 @@ type Testimonial = {
   rating: number;
 };
 
-const TESTIMONIALS: Testimonial[] = [
+/* const TESTIMONIALS: Testimonial[] = [
   {
     id: "1",
     name: "Priya Sharma",
@@ -64,7 +65,55 @@ const INSTAGRAM_SHOTS = [
   { id: "3", image: hero3, handle: "@sneha_k", tag: "Temple Gold" },
   { id: "4", image: hero1, handle: "@meera.style", tag: "Festive Stack" },
   { id: "5", image: menBracelet, handle: "@rohit_m", tag: "Signature Kada" },
-  { id: "6", image: hero4, handle: "@nilmukh.jewels", tag: "New Season" },
+  { id: "6", image: hero4, handle: "@nilmukh.jewellery", tag: "New Season" },
+]; */
+
+const TESTIMONIALS: Testimonial[] = [
+  {
+    id: "1",
+    name: "Priya Sharma",
+    city: "Mumbai",
+    product: "Korean Minimal Pendant",
+    review:
+      "Super lightweight for all-day office wear. I have worn it in humid weather for weeks and the stainless steel finish still looks brand new.",
+    rating: 5,
+  },
+  {
+    id: "2",
+    name: "Ananya Reddy",
+    city: "Hyderabad",
+    product: "Layered Daily Necklace",
+    review:
+      "Nilmukh has become my go-to for daily wear jewellery. Great quality, comfortable fit, and designs that always draw compliments.",
+    rating: 5,
+  },
+  {
+    id: "3",
+    name: "Riya Mehta",
+    city: "Ahmedabad",
+    product: "Minimalist Studs & Hoops",
+    review:
+      "Zero skin irritation even on sensitive ears. Love how clean and minimal the Korean pieces look with both kurtis and western outfits.",
+    rating: 5,
+  },
+  {
+    id: "4",
+    name: "Kavya Nair",
+    city: "Kochi",
+    product: "Adjustable Handwear Bracelet",
+    review:
+      "The bracelet fits my wrist effortlessly and the anti-tarnish stainless steel finish stays bright every day!",
+    rating: 5,
+  },
+];
+
+const INSTAGRAM_SHOTS = [
+  { id: "1", image: hero2, handle: "@priya_sharma", tag: "Korean Edit" },
+  { id: "2", image: womenNecklace, handle: "@ananya.r", tag: "Daily Layer" },
+  { id: "3", image: hero3, handle: "@sneha_k", tag: "Minimalist Gold" },
+  { id: "4", image: hero1, handle: "@meera.style", tag: "Everyday Stack" },
+  { id: "5", image: menBracelet, handle: "@kavya.n", tag: "Handwear" },
+  { id: "6", image: hero4, handle: "@nilmukh.jewellery", tag: "New Arrivals" },
 ];
 
 export function TestimonialSection() {
@@ -73,18 +122,16 @@ export function TestimonialSection() {
       <div className="site-container">
         {/* Section Header */}
         <div className="mb-5 text-center sm:mb-6">
-          <p className="site-eyebrow">
+          {/* <p className="site-eyebrow">
             Community Love
-          </p>
+          </p> */}
           <h2
             id="testimonials-heading"
-            className="site-heading mt-1.5"
+            className="site-heading"
           >
-            Loved by You
+            {/* Loved by You */}
+            Customer Reviews
           </h2>
-          {/* <p className="site-subheading mt-1.5">
-            Genuine experiences from our cherished jewellery collectors.
-          </p> */}
         </div>
 
         {/* Review Cards Grid */}
@@ -127,21 +174,22 @@ export function TestimonialSection() {
         <div className="mt-7 sm:mt-9">
           <div className="mb-5 flex flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
             <div>
-              <p className="site-eyebrow">
+              {/* <p className="site-eyebrow">
                 #NilmukhJewels
-              </p>
-              <h3 className="mt-1 font-serif text-xl sm:text-2xl text-[#161616]">
-                As Seen on You
+              </p> */}
+              <h3 className="font-serif text-xl sm:text-2xl text-[#161616]">
+                {/* As Seen on You */}
+                Styled by You
               </h3>
             </div>
             <a
-              href="https://www.instagram.com/nilmukh.jewels"
+              href="https://www.instagram.com/nilmukh.jewellery?bqrl=MWNiNjJzdzd1cmE2eA=="
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#161616] uppercase transition-colors hover:text-[#8C6830]"
             >
-              {/* <InstagramIcon className="size-3.5" /> */}
-              {/* <span>Follow @nilmukh.jewels</span> */}
+              <InstagramIcon className="size-3.5" />
+              <span>Follow @nilmukh.jewellery</span>
             </a>
           </div>
 
@@ -149,7 +197,7 @@ export function TestimonialSection() {
             {INSTAGRAM_SHOTS.map((shot) => (
               <a
                 key={shot.id}
-                href="https://www.instagram.com/nilmukh.jewels"
+                href="https://www.instagram.com/nilmukh.jewellery?bqrl=MWNiNjJzdzd1cmE2eA=="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative aspect-square overflow-hidden rounded-md bg-[#EDE5D8]"

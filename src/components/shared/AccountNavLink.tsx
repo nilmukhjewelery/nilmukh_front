@@ -3,7 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, LogOut, MapPin, Package, User } from "lucide-react";
+import { LogOut, Package } from "lucide-react";
+import {
+  NilmukhChevronDownIcon as ChevronDown,
+  NilmukhPinIcon as MapPin,
+  NilmukhUserIcon as User,
+} from "@/components/shared/NilmukhIcons";
 import { useAuth } from "@/provider/AuthProvider";
 import { buildLoginUrl } from "@/lib/authRedirect";
 import { confirmLogout } from "@/lib/confirmLogout";

@@ -3,8 +3,8 @@
 // import Link from "next/link";
 // import Image from "next/image";
 // import { ArrowRight, ShoppingBag } from "lucide-react";
-import { ShoppingBag } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { NilmukhBagIcon as ShoppingBag } from "@/components/shared/NilmukhIcons";
+import { usePathname } from "next/navigation";
 import { openDesktopCartDrawer } from "@/components/cart/CartDesktopDrawer";
 // import { cartItemToProduct } from "@/lib/mapProduct";
 // import { formatPrice } from "@/lib/formatPrice";
@@ -35,7 +35,7 @@ export function CartNavLink({
   showLabel = false,
   onClick,
 }: CartNavLinkProps) {
-  const router = useRouter();
+  // const router = useRouter();
   const pathname = usePathname() ?? "/";
   // const { items, totalQuantity, subtotal, hydrated: cartHydrated } = useCart();
   const { totalQuantity } = useCart();
@@ -45,11 +45,12 @@ export function CartNavLink({
 
   const handleClick = () => {
     onClick?.();
-    if (window.matchMedia("(min-width: 1024px)").matches) {
+    /* if (window.matchMedia("(min-width: 1024px)").matches) {
       openDesktopCartDrawer();
       return;
     }
-    router.push("/cart");
+    router.push("/cart"); */
+    openDesktopCartDrawer();
   };
 
   // const cartProducts = items.map((item) => ({

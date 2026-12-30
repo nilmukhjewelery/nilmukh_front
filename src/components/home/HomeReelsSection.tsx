@@ -1,8 +1,11 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
+import {
+  NilmukhChevronRightIcon as ChevronRight,
+} from "@/components/shared/NilmukhIcons";
 import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ChevronLeft, Play } from "lucide-react";
 import hero1 from "@/assets/Hero/Hero_1.webp";
 import hero2 from "@/assets/Hero/Hero_2.webp";
 import hero3 from "@/assets/Hero/Hero_3.webp";
@@ -13,7 +16,7 @@ import { InstagramIcon } from "@/components/shared/SocialIcons";
 import { ReelViewerModal } from "@/components/home/ReelViewerModal";
 import { cn } from "@/lib/utils";
 
-const INSTAGRAM_URL = "https://www.instagram.com/nilmukh.jewels";
+const INSTAGRAM_URL = "https://www.instagram.com/nilmukh.jewellery?bqrl=MWNiNjJzdzd1cmE2eA==";
 
 type ReelItem = {
   id: string;

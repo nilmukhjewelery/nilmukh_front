@@ -1,19 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import type { ReactNode } from "react";
 import {
-  Building2,
-  ChevronRight,
-  LogOut,
-  MapPin,
-  Package,
-  Pencil,
-  ShoppingBag,
-  User,
-  type LucideIcon,
-} from "lucide-react";
+  NilmukhChevronRightIcon as ChevronRight,
+  NilmukhPinIcon as MapPin,
+  NilmukhBagIcon as ShoppingBag,
+  NilmukhUserIcon as User,
+} from "@/components/shared/NilmukhIcons";
+import { useRouter } from "next/navigation";
+import type { ComponentType, ReactNode } from "react";
+import { Building2, LogOut, Package, Pencil } from "lucide-react";
 import { useAuth } from "@/provider/AuthProvider";
 import { confirmLogout } from "@/lib/confirmLogout";
 import { formatMobileDisplay } from "@/lib/phoneUtils";
@@ -33,7 +29,7 @@ type HubLink = {
   href: string;
   label: string;
   description?: string;
-  icon: LucideIcon;
+  icon: ComponentType<{ className?: string; strokeWidth?: number }>;
 };
 
 const ACTIVITY_LINKS: HubLink[] = [

@@ -1,29 +1,26 @@
 "use client";
 
 import Image from "next/image";
+import {
+  NilmukhArrowRightIcon as ArrowRight,
+  NilmukhChevronDownIcon as ChevronDown,
+  NilmukhChevronUpIcon as ChevronUp,
+  NilmukhCardIcon as CreditCard,
+  NilmukhEyeIcon as Eye,
+  NilmukhPinIcon as MapPin,
+  NilmukhShieldIcon as ShieldCheck,
+  NilmukhBagIcon as ShoppingBag,
+  NilmukhUserIcon as User,
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  ChevronDown,
-  ChevronUp,
-  CreditCard,
-  Eye,
-  EyeOff,
-  Gift,
-  Loader2,
-  Lock,
-  MapPin,
-  ShieldCheck,
-  ShoppingBag,
-  User,
-  X,
-} from "lucide-react";
+  ArrowLeft, CheckCircle2, EyeOff, Gift, Lock } from "lucide-react";
 import { z } from "zod";
 import { NilmukhLogo } from "@/components/shared/NilmukhLogo";
 import { CheckoutAddressSelector } from "@/components/checkout/CheckoutAddressSelector";
@@ -590,7 +587,7 @@ export function CheckoutModal() {
       >
         {isPaymentBusy ? (
           <span className="flex w-full items-center justify-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase">
-            <Loader2 className="size-4 animate-spin text-eyoliz-gold" />
+            <NilmukhLoader className="size-4 text-eyoliz-gold"/>
             Payment…
           </span>
         ) : variant === "desktop" ? (
@@ -738,7 +735,7 @@ export function CheckoutModal() {
             {/* Main Scrollable Content */}
             {!authHydrated ? (
               <div className="flex min-h-[280px] items-center justify-center py-12">
-                <Loader2 className="size-6 animate-spin text-eyoliz-gold-dark" />
+                <NilmukhLoader className="size-6 text-eyoliz-gold-dark"/>
               </div>
             ) : !isAuthenticated ? (
               /* STEP 1: LOGIN INSIDE MODAL */
@@ -894,7 +891,7 @@ export function CheckoutModal() {
                     >
                       {authSubmitting ? (
                         <>
-                          <Loader2 className="size-4 animate-spin" />
+                          <NilmukhLoader className="size-4"/>
                           Continuing…
                         </>
                       ) : (
@@ -944,7 +941,7 @@ export function CheckoutModal() {
                       {/* Delivery Address */}
                       {addressesLoading ? (
                         <div className="flex justify-center py-8">
-                          <Loader2 className="size-6 animate-spin text-eyoliz-gold-dark" />
+                          <NilmukhLoader className="size-6 text-eyoliz-gold-dark"/>
                         </div>
                       ) : (
                         <CheckoutAddressSelector
@@ -1057,7 +1054,7 @@ export function CheckoutModal() {
                     <div className="rounded-xl border border-eyoliz-beige/80 bg-white p-3.5">
                       {effectiveAddressId && summaryLoading ? (
                         <div className="flex justify-center py-4">
-                          <Loader2 className="size-5 animate-spin text-eyoliz-gold-dark" />
+                          <NilmukhLoader className="size-5 text-eyoliz-gold-dark"/>
                         </div>
                       ) : (
                         <>

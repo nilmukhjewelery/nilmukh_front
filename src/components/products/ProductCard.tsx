@@ -4,7 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
-import { Eye, Heart, ShoppingBag } from "lucide-react";
+import {
+  NilmukhEyeIcon as Eye,
+  NilmukhHeartIcon as Heart,
+  NilmukhBagIcon as ShoppingBag,
+  NilmukhStarIcon as Star,
+} from "@/components/shared/NilmukhIcons";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { getProductHref } from "@/lib/productSlug";
 import { resolveProductImageSrc } from "@/lib/productImage";
@@ -131,9 +136,15 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
     const x = Math.min(Math.max(rect.left + rect.width / 2, min), window.innerWidth - min);
     const y = rect.top + rect.height / 2;
 
-    // Fly-to-cart thumbnail
-    const cartEl =
-      document.querySelector('[aria-label*="cart" i]') ?? document.querySelector('a[href="/cart"]');
+    // Fly-to-cart thumbnail: pick the first actually visible cart icon (fixes mobile hitting hidden desktop header)
+    /* const cartEl =
+      document.querySelector('[aria-label*="cart" i]') ?? document.querySelector('a[href="/cart"]'); */
+    const cartEl = Array.from(
+      document.querySelectorAll('[aria-label*="cart" i], a[href="/cart"]'),
+    ).find((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    });
     const cartRect = cartEl?.getBoundingClientRect();
     if (cartRect) {
       const flyer = document.createElement("div");
@@ -254,22 +265,36 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
 
   const details = (
     <Link {...linkProps} className="block min-w-0">
-      <h3 className="line-clamp-2 min-h-[2.7em] text-[13.5px] leading-[1.35] text-[#161616] hover:text-[#8C6830] sm:text-[15px]">
+      {/* <h3 className="line-clamp-2 min-h-[2.7em] text-[13.5px] leading-[1.35] text-[#161616] hover:text-[#8C6830] sm:text-[15px]">
+        {product.name}
+      </h3> */}
+      <h3 className="line-clamp-2 text-[13.5px] font-medium leading-[1.3] text-[#161616] transition-colors hover:text-[#8C6830] sm:text-[14.5px]">
         {product.name}
       </h3>
-      <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
-        <span className="text-[15px] font-semibold text-[#161616] sm:text-[17px]">
-          {formatPrice(product.price)}
-        </span>
-        {discount > 0 ? (
-          <>
-            <span className="text-[12px] text-[#9A9288] line-through">
-              {formatPrice(product.originalPrice)}
-            </span>
-            <span className="text-[12px] font-semibold text-[#8C6830]">{discount}% off</span>
-          </>
+      <div className="mt-1 flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-baseline gap-x-1.5">
+          <span className="text-[15px] font-semibold text-[#161616] sm:text-[16px]">
+            {formatPrice(product.price)}
+          </span>
+          {discount > 0 ? (
+            <>
+              <span className="text-[11.5px] text-[#9A9288] line-through">
+                {formatPrice(product.originalPrice)}
+              </span>
+              <span className="text-[11.5px] font-semibold text-[#8C6830]">{discount}% off</span>
+            </>
+          ) : null}
+        </div>
+        {product.rating > 0 ? (
+          <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-medium text-[#6B655E]">
+            <Star className="size-3 fill-[#D4AF67] text-[#D4AF67]" />
+            {product.rating.toFixed(1)}
+          </span>
         ) : null}
       </div>
+      {/* <p className="mt-0.5 truncate text-[11px] text-[#6B655E]">
+        Waterproof • Free Size
+      </p> */}
     </Link>
   );
 
@@ -280,7 +305,8 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
       onClick={handleAddToCart}
       disabled={isOutOfStock}
       className={cn(
-        "mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-full border text-[12.5px] font-medium transition-colors sm:h-11",
+        /* "mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-full border text-[12.5px] font-medium transition-colors sm:h-11", */
+        "mt-2.5 flex h-9 w-full items-center justify-center gap-2 rounded-full border text-[12px] font-medium transition-colors sm:h-10",
         isOutOfStock
           ? "cursor-not-allowed border-[#E5DED0] bg-[#F5F1E8] text-[#9A9288]"
           : "border-[#161616] text-[#161616] hover:bg-[#161616] hover:text-white active:scale-[0.98]",
@@ -369,7 +395,8 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
         <div
           className={cn(
             "flex min-w-0 flex-1 flex-col justify-between",
-            isList ? "py-1" : "px-1 pt-3",
+            /* isList ? "py-1" : "px-1 pt-3", */
+            isList ? "py-1" : "px-1 pt-2.5",
           )}
         >
           <div className="flex items-start justify-between gap-3">

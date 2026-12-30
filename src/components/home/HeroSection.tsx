@@ -3,7 +3,11 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  NilmukhArrowRightIcon as ArrowRight,
+  NilmukhChevronLeftIcon as ChevronLeft,
+  NilmukhChevronRightIcon as ChevronRight,
+} from "@/components/shared/NilmukhIcons";
 import hero1 from "@/assets/Hero/Hero_1.webp";
 import hero2 from "@/assets/Hero/Hero_2.webp";
 import hero3 from "@/assets/Hero/Hero_3.webp";
@@ -21,7 +25,7 @@ type HeroSlide = {
   secondaryCtaHref: string;
 };
 
-const SLIDES: HeroSlide[] = [
+/* const SLIDES: HeroSlide[] = [
   {
     image: hero2,
     eyebrow: "Autumn / Winter Edit",
@@ -57,6 +61,52 @@ const SLIDES: HeroSlide[] = [
     eyebrow: "Just Arrived",
     title: "Modern Icons, Crafted to Shine",
     subtitle: "Lightweight statement pieces made for effortless layering.",
+    primaryCtaText: "Shop New Arrivals",
+    primaryCtaHref: "/new-arrivals",
+    secondaryCtaText: "View All",
+    secondaryCtaHref: "/shop",
+  },
+]; */
+
+const SLIDES: HeroSlide[] = [
+  {
+    image: hero2,
+    eyebrow: "Daily Wear & Korean Edit",
+    title: "Effortless Shine, Every Day",
+    subtitle:
+      "Anti-tarnish stainless steel pendants, earrings, and handwear crafted for everyday style.",
+    primaryCtaText: "Shop Daily Wear",
+    primaryCtaHref: "/shop",
+    secondaryCtaText: "New Arrivals",
+    secondaryCtaHref: "/new-arrivals",
+  },
+  {
+    image: hero1,
+    eyebrow: "Anti-Tarnish Stainless Steel",
+    title: "Wear It Through Everything",
+    subtitle:
+      "Skin-safe, sweat-resistant minimalist jewellery designed for non-stop daily styling.",
+    primaryCtaText: "Shop Best Sellers",
+    primaryCtaHref: "/shop?sort_by=best_seller",
+    secondaryCtaText: "Explore All",
+    secondaryCtaHref: "/shop",
+  },
+  {
+    image: hero3,
+    eyebrow: "Korean Minimalist Edit",
+    title: "Delicate Layers, Modern Silhouettes",
+    subtitle:
+      "Featherlight necklaces, sculpted studs, and bracelets made to stack.",
+    primaryCtaText: "Explore Necklaces",
+    primaryCtaHref: "/shop?category=necklaces",
+    secondaryCtaText: "Shop Pendants",
+    secondaryCtaHref: "/shop?category=pendants",
+  },
+  {
+    image: hero4,
+    eyebrow: "Just Arrived",
+    title: "New Season Icons",
+    subtitle: "Fresh imitation and Korean pieces crafted to stay tarnish-free.",
     primaryCtaText: "Shop New Arrivals",
     primaryCtaHref: "/new-arrivals",
     secondaryCtaText: "View All",
@@ -128,24 +178,25 @@ export function HeroSection() {
                 )}
               />
 
-              {/* Layered editorial gradient for crisp text contrast on mobile & desktop */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/15 sm:bg-gradient-to-r sm:from-black/75 sm:via-black/40 sm:to-transparent" />
+              {/* Lighter editorial gradient so jewellery imagery stays bright and crisp */}
+              {/* <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/15 sm:bg-gradient-to-r sm:from-black/75 sm:via-black/40 sm:to-transparent" /> */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/25 to-transparent sm:bg-gradient-to-r sm:from-black/60 sm:via-black/25 sm:to-transparent" />
 
-              {/* Editorial Text Content */}
+              {/* Editorial Text Content — ultra-minimal: short clean title + CTA only */}
               <div className="site-container relative z-10 flex h-full items-end pb-12 sm:items-center sm:pb-0 md:px-14 lg:px-16">
                 <div className="max-w-xl text-white">
-                  {/* <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/30 px-3 py-1 backdrop-blur-md">
+                  {/* <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3 py-1 backdrop-blur-md">
                     <span className="size-1.5 rounded-full bg-[#D4AF67]" />
-                    <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#D4AF67] sm:text-[11px]">
+                    <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#FAF7F2] sm:text-[11px]">
                       {slide.eyebrow}
                     </span>
                   </div> */}
 
-                  <h1 className="mt-3 font-serif text-[28px] leading-[1.12] font-light tracking-tight sm:mt-4 sm:text-4xl md:text-5xl lg:text-[54px]">
+                  <h1 className="font-sans text-[28px] leading-[1.12] font-semibold tracking-tight sm:text-4xl md:text-5xl lg:text-[50px]">
                     {slide.title}
                   </h1>
 
-                  {/* <p className="mt-2 line-clamp-2 max-w-md text-xs leading-relaxed text-white/85 sm:mt-3 sm:line-clamp-none sm:text-sm md:text-[15px]">
+                  {/* <p className="mt-2 line-clamp-2 max-w-md text-xs leading-relaxed text-white/90 sm:mt-3 sm:line-clamp-none sm:text-sm md:text-[15px]">
                     {slide.subtitle}
                   </p> */}
 

@@ -1,12 +1,15 @@
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 import Link from "next/link";
-import { ChevronRight, Shield, type LucideIcon } from "lucide-react";
+import {
+  NilmukhChevronRightIcon as ChevronRight,
+  NilmukhShieldIcon as Shield,
+} from "@/components/shared/NilmukhIcons";
 
 type PolicyPageLayoutProps = {
   title: string;
   lastUpdated?: string;
   eyebrow?: string;
-  icon?: LucideIcon;
+  icon?: ComponentType<{ className?: string; strokeWidth?: number }>;
   children: ReactNode;
 };
 

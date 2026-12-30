@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BadgeCheck, Loader2, Play } from "lucide-react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
+import { BadgeCheck, Play } from "lucide-react";
 import { HeadingHighlight } from "@/components/shared/HeadingHighlight";
 import { ReviewStars } from "@/components/reviews/ReviewStars";
 import { useGetProductReviews } from "@/hooks/useReview";
@@ -59,7 +60,7 @@ export function ProductReviewsSection({ slug, className }: ProductReviewsSection
 
       {isLoading ? (
         <div className="flex items-center justify-center gap-2 py-10 text-sm text-eyoliz-black/45">
-          <Loader2 className="size-4 animate-spin text-eyoliz-gold-dark" />
+          <NilmukhLoader className="size-4 text-eyoliz-gold-dark"/>
           Loading reviews…
         </div>
       ) : summary.count === 0 ? (
@@ -174,7 +175,7 @@ export function ProductReviewsSection({ slug, className }: ProductReviewsSection
                 )}
               >
                 {isFetchingNextPage ? (
-                  <Loader2 className="size-3.5 animate-spin" />
+                  <NilmukhLoader className="size-3.5"/>
                 ) : null}
                 Load more reviews
               </button>

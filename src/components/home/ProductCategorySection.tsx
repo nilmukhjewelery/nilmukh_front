@@ -2,7 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, LayoutGrid, Sparkles } from "lucide-react";
+import {
+  NilmukhArrowRightIcon as ArrowRight,
+  NilmukhGridIcon as LayoutGrid,
+  NilmukhGemIcon as Sparkles,
+} from "@/components/shared/NilmukhIcons";
 import { useGetProductCategories } from "@/hooks/useProductCategory";
 import { getCategoryPrimaryImage } from "@/lib/categoryImage";
 
@@ -19,14 +23,15 @@ export function ProductCategorySection() {
       <div className="site-container">
         {/* Section Header */}
         <div className="mb-5 text-center sm:mb-6">
-          <p className="site-eyebrow">
+          {/* <p className="site-eyebrow">
             Curated Collections
-          </p>
+          </p> */}
           <h2
             id="category-discovery-heading"
-            className="site-heading mt-1"
+            className="site-heading"
           >
-            Find Your Favourite
+            {/* Find Your Favourite */}
+            Shop by Category
           </h2>
         </div>
 

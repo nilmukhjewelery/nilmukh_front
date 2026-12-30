@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, ChevronDown, Search } from "lucide-react";
+import {
+  NilmukhChevronDownIcon as ChevronDown,
+  NilmukhSearchIcon as Search,
+} from "@/components/shared/NilmukhIcons";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type FilterComboboxOption = {

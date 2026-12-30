@@ -1,8 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import {
+  NilmukhMenuIcon as Menu,
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { usePathname } from "next/navigation";
-import { ChevronRight, Loader2, Menu, X } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import {
   Drawer,
   DrawerClose,
@@ -88,7 +93,7 @@ export function HeaderMobileMenu({ open, onOpenChange }: HeaderMobileMenuProps) 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-3 py-3 [-webkit-overflow-scrolling:touch]">
           {isLoading ? (
             <div className="flex items-center justify-center gap-2 py-12 text-sm text-eyoliz-black/45">
-              <Loader2 className="size-4 animate-spin text-eyoliz-gold-dark" />
+              <NilmukhLoader className="size-4 text-eyoliz-gold-dark"/>
               Loading collections…
             </div>
           ) : collectionNav.length === 0 ? (

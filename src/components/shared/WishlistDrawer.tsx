@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, ShoppingBag, Trash2, X } from "lucide-react";
+import { Trash2 } from "lucide-react";
+import {
+  NilmukhHeartIcon as Heart,
+  NilmukhBagIcon as ShoppingBag,
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
 import { useWishlist } from "@/provider/WishlistProvider";
 import { useCart } from "@/provider/CartProvider";
 import { resolveProductImageSrc } from "@/lib/productImage";

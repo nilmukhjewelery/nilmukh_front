@@ -1,9 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import {
+  NilmukhEyeIcon as Eye,
+  NilmukhGemIcon as Sparkles,
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { Crown, Eye, EyeOff, Gift, Loader2, Sparkles, X } from "lucide-react";
+import { Crown, EyeOff, Gift } from "lucide-react";
 import { NilmukhLogo } from "@/components/shared/NilmukhLogo";
 import { useAuth } from "@/provider/AuthProvider";
 import {
@@ -302,7 +308,7 @@ export function AuthLoginModal({
               className="flex h-10 w-full items-center justify-center rounded-lg bg-[#161616] text-xs font-semibold tracking-[0.12em] text-white uppercase transition-colors hover:bg-[#8C6830] disabled:opacity-60"
             >
               {submitting ? (
-                <Loader2 className="size-4 animate-spin" />
+                <NilmukhLoader className="size-4"/>
               ) : mode === "login" ? (
                 "Sign In"
               ) : (

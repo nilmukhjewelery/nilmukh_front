@@ -1,9 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import {
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Minus, Plus, RotateCcw, X, ZoomIn } from "lucide-react";
+import { Minus, Plus, RotateCcw, ZoomIn } from "lucide-react";
 import {
   FULL_IMAGE_ZOOM_DEFAULT,
   FULL_IMAGE_ZOOM_MAX,

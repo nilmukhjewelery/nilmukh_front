@@ -1,7 +1,9 @@
 "use client";
 
-import { Check } from "lucide-react";
 import { MIN_ORDER_AMOUNT } from "@/lib/cartConstants";
+import {
+  NilmukhCheckIcon as Check,
+} from "@/components/shared/NilmukhIcons";
 import { formatPrice } from "@/lib/formatPrice";
 import { cn } from "@/lib/utils";
 import { PRODUCT_JEWEL_SHAPE_MD } from "@/components/products/productJewelShape";

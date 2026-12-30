@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Truck } from "lucide-react";
+import {
+  NilmukhDeliveryIcon as Truck,
+} from "@/components/shared/NilmukhIcons";
 import { Accordion } from "@/components/ui/accordion";
 import {
   PolicyAccordionItem,
@@ -76,13 +78,21 @@ export function ShippingPolicyContent() {
           </p>
         </PolicyAccordionItem>
 
-        <PolicyAccordionItem value="item-4" number="4" title="Shipping Charges">
-          <p>
+        <PolicyAccordionItem value="item-4" number="4" title="Shipping Charges & Payment">
+          {/* <p>
             Shipping charges, if applicable, are shown at checkout before payment.
           </p>
           <p>
             From time to time, nilmukh may offer free shipping on eligible
             orders.
+          </p> */}
+          <p>
+            Enjoy <strong>free insured shipping</strong> on all orders of{" "}
+            <strong>₹1,000 and above</strong> across India. Applicable shipping
+            charges for orders below ₹1,000 are displayed at checkout before payment.
+          </p>
+          <p>
+            All orders are <strong>Prepaid Only</strong> (UPI, Cards, and Net Banking).
           </p>
         </PolicyAccordionItem>
 
@@ -127,18 +137,25 @@ export function ShippingPolicyContent() {
         </PolicyAccordionItem>
 
         <PolicyAccordionItem value="item-9" number="9" title="Damaged or Missing Packages">
-          <p>
+          {/* <p>
             If your order arrives damaged or an item is missing, contact us within{" "}
             <strong>48 hours</strong> of delivery with:
+          </p> */}
+          <p>
+            If your order arrives damaged, contact us on the{" "}
+            <strong>same day of delivery</strong> with:
           </p>
           <PolicyList
             items={[
               "Your order number",
-              "Photos of the package and product",
+              "A continuous, uncut 360° unboxing video starting from the sealed parcel showing the damage clearly",
               "A brief description of the issue",
             ]}
           />
-          <p>We will review the case and guide you on next steps.</p>
+          <p>
+            Claims without a continuous sealed-parcel opening video or reported after
+            the delivery day will not be eligible for replacement.
+          </p>
         </PolicyAccordionItem>
 
         <PolicyAccordionItem value="item-10" number="10" title="Delays Beyond Our Control">

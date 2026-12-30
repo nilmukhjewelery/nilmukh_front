@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { Loader2 } from "lucide-react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { cn } from "@/lib/utils";
 import { PRODUCT_JEWEL_SHAPE } from "@/components/products/productJewelShape";
 
@@ -61,7 +61,7 @@ export function PaymentProcessingDialog({ open }: PaymentProcessingDialogProps) 
           )}
         >
           <div className="relative">
-            <Loader2 className="mx-auto mb-3 size-8 animate-spin text-eyoliz-gold-dark" />
+            <NilmukhLoader className="mx-auto mb-3 size-8 text-eyoliz-gold-dark"/>
             <h2
               id="payment-processing-title"
               className="font-mono text-xl text-eyoliz-black"

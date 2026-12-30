@@ -1,23 +1,19 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
+import {
+  NilmukhChevronUpIcon as ChevronUp,
+  NilmukhHeartIcon as Heart,
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ChevronDown,
-  ChevronUp,
-  Heart,
-  Pause,
-  Play,
-  Share2,
-  Volume2,
-  VolumeX,
-  X,
-} from "lucide-react";
+  ChevronDown, Pause, Play, Share2, Volume2, VolumeX } from "lucide-react";
 import { InstagramIcon } from "@/components/shared/SocialIcons";
 import { cn } from "@/lib/utils";
 
-const INSTAGRAM_URL = "https://www.instagram.com/nilmukh.jewels";
+const INSTAGRAM_URL = "https://www.instagram.com/nilmukh.jewellery?bqrl=MWNiNjJzdzd1cmE2eA==";
 const REEL_DURATION_MS = 5500;
 
 export type ReelViewerItem = {
@@ -287,7 +283,7 @@ export function ReelViewerModal({
             </span>
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-white">
-                nilmukh.jewels
+                nilmukh.jewellery
               </p>
               <p className="text-[11px] text-white/65">{reel.views} views</p>
             </div>

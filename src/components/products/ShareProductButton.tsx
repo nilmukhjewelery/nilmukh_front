@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Share2, Check } from "lucide-react";
+import {
+  NilmukhCheckIcon as Check,
+} from "@/components/shared/NilmukhIcons";
+import { Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type ShareProductButtonProps = {

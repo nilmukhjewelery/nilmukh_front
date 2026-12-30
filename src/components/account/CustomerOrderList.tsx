@@ -1,7 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, LocateIcon, Package } from "lucide-react";
+import {
+  NilmukhChevronRightIcon as ChevronRight,
+} from "@/components/shared/NilmukhIcons";
+import { LocateIcon, Package } from "lucide-react";
 import {
   formatOrderDate,
   formatOrderStatusLabel,

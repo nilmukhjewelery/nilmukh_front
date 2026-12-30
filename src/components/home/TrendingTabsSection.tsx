@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import Link from "next/link";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ProductCard } from "@/components/products/ProductCard";
 import { useGetProducts } from "@/hooks/useProduct";
 import { cn } from "@/lib/utils";
@@ -40,14 +41,15 @@ export function TrendingTabsSection() {
       <div className="site-container">
         {/* Header */}
         <div className="mb-4 text-center sm:mb-5">
-          <p className="site-eyebrow">
+          {/* <p className="site-eyebrow">
             Curated Discovery
-          </p>
+          </p> */}
           <h2
             id="trending-tabs-heading"
-            className="site-heading mt-1"
+            className="site-heading"
           >
-            Trending Right Now
+            {/* Trending Right Now */}
+            Trending Jewellery
           </h2>
         </div>
 
@@ -76,7 +78,7 @@ export function TrendingTabsSection() {
         {/* Product Grid */}
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="size-6 animate-spin text-[#8C6830]" />
+            <NilmukhLoader className="size-6 text-[#8C6830]"/>
           </div>
         ) : products.length > 0 ? (
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4 lg:gap-3.5">

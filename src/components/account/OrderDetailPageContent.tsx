@@ -1,21 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import {
+  NilmukhCardIcon as CreditCard,
+  NilmukhStarIcon as Star,
+  NilmukhPinIcon as MapPin,
+  NilmukhPhoneIcon as Phone,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowLeft,
-  CreditCard,
-  ExternalLink,
-  Download,
-  Images,
-  Loader2,
-  Star,
-  LocateIcon,
-  MapPin,
-  Package,
-  Phone,
-} from "lucide-react";
+  ArrowLeft, ExternalLink, Download, Images, LocateIcon, Package } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -377,7 +373,7 @@ export function OrderDetailPageContent({ orderId }: OrderDetailPageContentProps)
               )}
             >
               {openingReceipt ? (
-                <Loader2 className="size-3.5 animate-spin" />
+                <NilmukhLoader className="size-3.5"/>
               ) : (
                 <ExternalLink className="size-3.5" />
               )}
@@ -395,7 +391,7 @@ export function OrderDetailPageContent({ orderId }: OrderDetailPageContentProps)
               )}
             >
               {downloadingInvoice ? (
-                <Loader2 className="size-3.5 animate-spin" />
+                <NilmukhLoader className="size-3.5"/>
               ) : (
                 <Download className="size-3.5" />
               )}
@@ -413,7 +409,7 @@ export function OrderDetailPageContent({ orderId }: OrderDetailPageContentProps)
               )}
             >
               {downloadingPhotos ? (
-                <Loader2 className="size-3.5 animate-spin" />
+                <NilmukhLoader className="size-3.5"/>
               ) : (
                 <Images className="size-3.5" />
               )}
@@ -439,7 +435,7 @@ export function OrderDetailPageContent({ orderId }: OrderDetailPageContentProps)
       {isLoading ? (
         <JewelPanel>
           <div className="flex flex-col items-center justify-center gap-3 px-4 py-14">
-            <Loader2 className="size-7 animate-spin text-eyoliz-gold-dark" />
+            <NilmukhLoader className="size-7 text-eyoliz-gold-dark"/>
             <p className="text-sm text-eyoliz-black/45">Loading order…</p>
           </div>
         </JewelPanel>
@@ -546,7 +542,7 @@ export function OrderDetailPageContent({ orderId }: OrderDetailPageContentProps)
               >
                 {itemsLoading && orderItems.length === 0 ? (
                   <div className="flex items-center justify-center gap-2 px-4 py-10 text-sm text-eyoliz-black/45">
-                    <Loader2 className="size-4 animate-spin text-eyoliz-gold-dark" />
+                    <NilmukhLoader className="size-4 text-eyoliz-gold-dark"/>
                     Loading items…
                   </div>
                 ) : orderItems.length === 0 ? (
@@ -569,7 +565,7 @@ export function OrderDetailPageContent({ orderId }: OrderDetailPageContentProps)
                       >
                         {isFetchingNextPage ? (
                           <>
-                            <Loader2 className="size-3.5 animate-spin text-eyoliz-gold-dark" />
+                            <NilmukhLoader className="size-3.5 text-eyoliz-gold-dark"/>
                             Loading more…
                           </>
                         ) : (

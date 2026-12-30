@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect } from "react";
-import { Loader2 } from "lucide-react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { notFound } from "next/navigation";
 import { ProductDetailPageView } from "@/components/products/ProductDetailPageView";
 import { peekPreservedPdpScroll } from "@/lib/productShuffleSeed";
@@ -31,7 +31,7 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
       <>
         <div className="fixed inset-0 z-[180] bg-eyoliz-ivory" aria-hidden />
         <div className="relative z-[181] flex min-h-[100dvh] items-center justify-center bg-eyoliz-ivory">
-          <Loader2 className="size-8 animate-spin text-eyoliz-gold-dark" />
+          <NilmukhLoader className="size-8 text-eyoliz-gold-dark"/>
         </div>
       </>
     );

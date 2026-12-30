@@ -2,14 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Check,
-  ChevronRight,
-  Loader2,
-  Percent,
-  Tag,
-  Ticket,
-  X,
-} from "lucide-react";
+  NilmukhChevronRightIcon as ChevronRight,
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
+import {
+  Check, Percent, Tag, Ticket } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Drawer,
@@ -335,7 +333,7 @@ export function CartCouponSection({ className }: { className?: string }) {
               aria-label="Remove coupon"
             >
               {busy ? (
-                <Loader2 className="size-3.5 animate-spin" />
+                <NilmukhLoader className="size-3.5"/>
               ) : (
                 <X className="size-3.5" strokeWidth={1.75} />
               )}
@@ -440,7 +438,7 @@ export function CartCouponSection({ className }: { className?: string }) {
 
               {couponsQuery.isLoading ? (
                 <div className="flex justify-center py-8">
-                  <Loader2 className="size-5 animate-spin text-eyoliz-gold-dark" />
+                  <NilmukhLoader className="size-5 text-eyoliz-gold-dark"/>
                 </div>
               ) : available.length === 0 ? (
                 <p className="py-6 text-center text-sm text-eyoliz-black/45">

@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, ArrowRight, Search, Home, Compass, ShoppingBag } from "lucide-react";
-import { PRODUCT_JEWEL_SHAPE_MD, PRODUCT_JEWEL_SHAPE_SM } from "@/components/products/productJewelShape";
+/* import { Sparkles, ArrowRight, Search, Home, Compass, ShoppingBag } from "lucide-react"; */
+import {
+  NilmukhGemIcon as Sparkles,
+  NilmukhArrowRightIcon as ArrowRight,
+  NilmukhSearchIcon as Search,
+  NilmukhHomeIcon as Home,
+  NilmukhGridIcon as Compass,
+  NilmukhBagIcon as ShoppingBag,
+} from "@/components/shared/NilmukhIcons";
+import { PRODUCT_JEWEL_SHAPE_SM } from "@/components/products/productJewelShape";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Page Not Found | Nilmukh Fine Jewellery",
-  description: "The imitation jewellery piece or collection you are seeking could not be found.",
+  /* title: "Page Not Found | Nilmukh Fine Jewellery",
+  description: "The imitation jewellery piece or collection you are seeking could not be found.", */
+  title: "Page Not Found | Nilmukh",
+  description: "The jewellery piece or page you are looking for could not be found.",
   robots: {
     index: false,
     follow: true,
@@ -14,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default function NotFound() {
-  const popularDestinations = [
+  /* const popularDestinations = [
     {
       title: "Women's Collection",
       desc: "Necklaces, earrings, rings, and bangles",
@@ -39,6 +49,33 @@ export default function NotFound() {
       href: "/faq",
       icon: Search,
     },
+  ]; */
+
+  const popularDestinations = [
+    {
+      title: "Shop All Jewellery",
+      desc: "Pendants, necklaces, earrings, and handwear",
+      href: "/shop",
+      icon: Sparkles,
+    },
+    {
+      title: "Best Sellers",
+      desc: "Everyday anti-tarnish favourites",
+      href: "/shop?sort_by=best_seller",
+      icon: Compass,
+    },
+    {
+      title: "New Arrivals",
+      desc: "Latest Korean & daily-wear designs",
+      href: "/new-arrivals",
+      icon: ShoppingBag,
+    },
+    {
+      title: "Help & FAQ",
+      desc: "Shipping, prepaid orders, and return policy",
+      href: "/faq",
+      icon: Search,
+    },
   ];
 
   return (
@@ -53,17 +90,21 @@ export default function NotFound() {
         </div>
 
         <p className="font-mono text-xs font-semibold tracking-[0.2em] text-eyoliz-gold-dark uppercase sm:text-sm">
-          Error 404 • Lost in the Stars
+          {/* Error 404 • Lost in the Stars */}
+          404 • Page Not Found
         </p>
 
         <h1 className="mt-3 font-serif text-3xl font-normal tracking-tight text-eyoliz-black sm:text-4xl md:text-5xl">
-          A Piece That Cannot Be Found
+          {/* A Piece That Cannot Be Found */}
+          Page Not Found
         </h1>
 
         <p className="mt-4 text-sm leading-relaxed text-eyoliz-black/65 sm:text-base">
-          The jewellery creation or page you are seeking may have been renamed,
+          {/* The jewellery creation or page you are seeking may have been renamed,
           moved, or is currently being curated in our atelier. Allow us to guide
-          you back to our exquisite collections.
+          you back to our exquisite collections. */}
+          The page or piece you are looking for may have moved or been sold out.
+          Explore our latest collections below.
         </p>
 
         {/* Primary Interactive CTAs */}
@@ -96,7 +137,8 @@ export default function NotFound() {
         {/* Interactive Curated Shortcuts */}
         <div className="mt-14 border-t border-eyoliz-gold/20 pt-8 text-left">
           <p className="text-center font-mono text-[11px] font-semibold tracking-[0.18em] text-eyoliz-black/50 uppercase sm:text-xs">
-            Or explore our distinguished categories
+            {/* Or explore our distinguished categories */}
+            Explore Collections
           </p>
 
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">

@@ -36,9 +36,10 @@ export function BestSellerSection({
 
   return (
     <ProductCollectionSection
-      eyebrow="Best Sellers"
-      title="Most Loved Pieces"
-      
+      /* eyebrow="Best Sellers"
+      title="Most Loved Pieces" */
+      eyebrow=""
+      title="Best Sellers"
       products={products}
       isLoading={isLoading}
       viewAllHref={viewAllHref}

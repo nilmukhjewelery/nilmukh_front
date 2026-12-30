@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
-import { Loader2 } from "lucide-react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { ProductCard } from "@/components/products/ProductCard";
 import { HeadingHighlight } from "@/components/shared/HeadingHighlight";
 import { useGetCollections } from "@/hooks/useCollections";
@@ -103,7 +103,7 @@ export function SimilarCollectionProductsSection({
         <div className="min-h-[280px]" aria-hidden="true" />
       ) : isLoading ? (
         <div className="flex min-h-[280px] items-center justify-center py-12">
-          <Loader2 className="size-7 animate-spin text-eyoliz-gold-dark" />
+          <NilmukhLoader className="size-7 text-eyoliz-gold-dark"/>
         </div>
       ) : visibleProducts.length > 0 ? (
         <>
@@ -140,7 +140,7 @@ export function SimilarCollectionProductsSection({
               >
                 {isFetchingNextPage ? (
                   <>
-                    <Loader2 className="size-4 animate-spin" />
+                    <NilmukhLoader className="size-4"/>
                     Loading…
                   </>
                 ) : (

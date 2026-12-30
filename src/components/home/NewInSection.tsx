@@ -36,8 +36,10 @@ export function NewInSection({
 
   return (
     <ProductCollectionSection
-      eyebrow="New Arrivals"
-      title="Just Arrived"
+      /* eyebrow="New Arrivals"
+      title="Just Arrived" */
+      eyebrow=""
+      title="New Arrivals"
       // subtitle="Fresh designs, made to become your favourites."
       products={products}
       isLoading={isLoading}

@@ -65,7 +65,8 @@ export function getProductJsonLd(product: EcommerceProductDetail) {
     product.seo_description ||
     product.short_description ||
     product.long_description ||
-    `${name} handcrafted by nilmukh. Premium quality jewellery designed for timeless elegance.`;
+    /* `${name} handcrafted by nilmukh. Premium quality jewellery designed for timeless elegance.`; */
+    `${name} by Nilmukh — anti-tarnish, skin-safe imitation jewellery made for comfortable everyday wear.`;
 
   const images: string[] = Array.isArray(product.images) && product.images.length > 0
     ? product.images

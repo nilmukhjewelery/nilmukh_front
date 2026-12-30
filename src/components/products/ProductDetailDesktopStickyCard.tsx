@@ -36,9 +36,7 @@ export function ProductDetailDesktopStickyCard({
   image,
   inStock,
   quantity,
-  selectedBoxQty,
   totalPieces,
-  hasPackOptions,
   onAddToCart,
 }: ProductDetailDesktopStickyCardProps) {
   const { showDesktopPurchaseCard } = useProductDetailScrollChrome();
@@ -79,15 +77,17 @@ export function ProductDetailDesktopStickyCard({
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="truncate font-mono text-sm font-semibold leading-tight text-eyoliz-black">
+            <p className="truncate font-sans text-sm font-semibold leading-tight text-eyoliz-black">
               {name}
             </p>
             <p className="mt-0.5 truncate text-xs text-eyoliz-black/50">{categoryLabel}</p>
-            <p className="mt-1 font-mono text-base font-bold leading-none text-eyoliz-black">
+            <p className="mt-1 font-sans text-base font-bold leading-none text-eyoliz-black">
               {formatPrice(price)}
             </p>
             <p className="mt-1 text-xs font-medium text-eyoliz-black/55">
-              {hasPackOptions && selectedBoxQty > 0 ? (
+              Qty:{" "}
+              <span className="font-semibold text-eyoliz-gold-dark">{quantity}</span>
+              {/* {hasPackOptions && selectedBoxQty > 0 ? (
                 <>
                   <span className="text-eyoliz-black">{quantity}</span>
                   {" × "}
@@ -101,7 +101,7 @@ export function ProductDetailDesktopStickyCard({
                   Qty:{" "}
                   <span className="font-semibold text-eyoliz-gold-dark">{totalPieces}</span>
                 </>
-              )}
+              )} */}
             </p>
           </div>
 

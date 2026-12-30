@@ -1,26 +1,32 @@
 "use client";
 
 import Link from "next/link";
+import {
+  NilmukhChevronRightIcon as ChevronRight,
+  NilmukhGemIcon as Gem,
+  NilmukhShieldIcon as ShieldCheck,
+  NilmukhBagIcon as ShoppingBag,
+  NilmukhStarIcon as Star,
+  NilmukhDeliveryIcon as Truck,
+  NilmukhVideoIcon as Video,
+} from "@/components/shared/NilmukhIcons";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  ArrowLeft,
-  ChevronRight,
-  ClipboardList,
-  Minus,
-  Plus,
-  ShieldCheck,
-  ShoppingBag,
-  Star,
-  Truck,
-} from "lucide-react";
+  ArrowLeft, ClipboardList, Minus, Plus } from "lucide-react";
 import { ProductGallery } from "@/components/products/ProductGallery";
-import { ProductBoxOptionPicker } from "@/components/products/ProductBoxOptionPicker";
+// import { ProductBoxOptionPicker } from "@/components/products/ProductBoxOptionPicker";
 import { ProductDetailStickyBar } from "@/components/products/ProductDetailStickyBar";
 import { ProductLongDescription } from "@/components/products/ProductLongDescription";
-import { ProductSpecificationsModal } from "@/components/products/ProductSpecificationsModal";
+// import { ProductSpecificationsModal } from "@/components/products/ProductSpecificationsModal";
 import { ShareProductButton } from "@/components/products/ShareProductButton";
 import { HeadingHighlight } from "@/components/shared/HeadingHighlight";
 import { SectionSkeleton } from "@/components/shared/SectionSkeleton";
@@ -97,7 +103,7 @@ export function ProductDetailPageView({ product }: ProductDetailPageViewProps) {
   const router = useRouter();
   const [quantity, setQuantity] = useState(1);
   const [qtyDraft, setQtyDraft] = useState("1");
-  const [specsOpen, setSpecsOpen] = useState(false);
+  // const [specsOpen, setSpecsOpen] = useState(false);
   const { addToCart, getQuantity } = useCart();
   const [selectedColor, setSelectedColor] = useState(product.colors[0]?.name ?? "");
   const defaultSize =
@@ -464,7 +470,7 @@ prefetch={false}
             ) : null}
 
             <div className="mt-1 hidden items-start justify-between gap-3 lg:mt-1.5 lg:flex">
-              <h1 className="min-w-0 flex-1 font-serif text-2xl leading-tight text-eyoliz-black sm:text-3xl lg:font-mono lg:text-[2.35rem]">
+              <h1 className="min-w-0 flex-1 font-sans text-2xl font-semibold leading-tight text-eyoliz-black sm:text-3xl lg:text-[2.15rem]">
                 {product.name}
               </h1>
               <ShareProductButton
@@ -484,7 +490,7 @@ prefetch={false}
             ) : null}
 
             <div className="mt-3 flex flex-wrap items-end gap-2 sm:mt-4 lg:mt-5">
-              <p className="font-mono text-2xl text-eyoliz-black sm:text-3xl lg:text-[2rem]">
+              <p className="font-sans text-2xl font-semibold text-eyoliz-black sm:text-3xl lg:text-[2rem]">
                 {formatPrice(displayPrice)}
               </p>
               {hasDiscount ? (
@@ -498,6 +504,9 @@ prefetch={false}
                 </>
               ) : null}
             </div>
+            <p className="mt-1 text-xs text-eyoliz-black/55">
+              Inclusive of all taxes • Prepaid checkout only (UPI, Cards &amp; Net Banking)
+            </p>
 
             <div className="eyoliz-gold-line mt-4 h-px w-full opacity-50" />
 
@@ -515,11 +524,13 @@ prefetch={false}
               ))}
             </ul>
 
+            {/* Wholesale box picker commented out for retail-first storefront
             <ProductBoxOptionPicker
               options={product.boxOptions}
               selectedQty={selectedBoxQty}
               onSelect={setSelectedBoxQty}
             />
+            */}
 
             {product.colors.length > 0 ? (
               <div className="mt-5">
@@ -706,6 +717,7 @@ prefetch={false}
                 </div>
               </div>
 
+              {/* Wholesale piece multiplier commented out for retail-first storefront
               {selectedBoxQty > 0 && product.boxOptions.length > 0 ? (
                 <p className="mt-2.5 hidden text-sm font-medium text-eyoliz-black/60 lg:block">
                   <span className="text-eyoliz-black">{quantity}</span>
@@ -718,7 +730,9 @@ prefetch={false}
                   {" Qty"}
                 </p>
               ) : null}
+              */}
 
+              {/* Modal trigger commented out — Product Specifications moved into inline expand/collapse accordion below
               {product.specifications.length > 0 ? (
                 <button
                   type="button"
@@ -732,24 +746,105 @@ prefetch={false}
                   <ChevronRight className="size-4 text-neutral-400" strokeWidth={1.75} />
                 </button>
               ) : null}
+              */}
             </div>
 
-            {/* Trust strip */}
-            <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
+            {/* Compact 1-row Trust Strip (mobile & desktop) */}
+            <div className="mt-4 grid grid-cols-3 gap-1.5 sm:mt-5 sm:gap-2.5">
               {[
-                { icon: Truck, label: "min order amount above ₹1000" },
-                { icon: ShieldCheck, label: "Authentic Nilmukh craftsmanship" },
-                // { icon: Tag, label: "Easy 7-day exchange policy" },
+                { icon: Truck, label: "Free shipping ₹1,000+" },
+                { icon: ShieldCheck, label: "Anti-tarnish & skin safe" },
+                { icon: Video, label: "Same-day damage support" },
               ].map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  className="flex items-center gap-2 rounded-lg border border-eyoliz-beige/70 bg-eyoliz-white/60 px-3 py-2.5"
+                  className="flex flex-col items-center justify-center gap-1.5 rounded-lg border border-eyoliz-beige/70 bg-[#FAF7F2]/60 px-2 py-2.5 text-center sm:flex-row sm:justify-start sm:gap-2 sm:px-3 sm:text-left"
                 >
                   <Icon className="size-4 shrink-0 text-eyoliz-gold-dark" strokeWidth={1.5} />
-                  <span className="text-xs leading-snug text-eyoliz-black/60">{label}</span>
+                  <span className="text-[10.5px] font-medium leading-tight text-eyoliz-black/80 sm:text-xs">
+                    {label}
+                  </span>
                 </div>
               ))}
             </div>
+
+            {/* Inline Expand / Collapse: Specifications, Material Care & Shipping/Return Policy */}
+            <Accordion type="multiple" className="mt-4 w-full border-t border-eyoliz-beige/80" defaultValue={["shipping-returns"]}>
+              {product.specifications.length > 0 ? (
+                <AccordionItem value="specifications" className="border-eyoliz-beige/80">
+                  <AccordionTrigger className="py-3.5 text-xs font-semibold tracking-[0.12em] text-eyoliz-black uppercase hover:no-underline">
+                    <span className="flex items-center gap-2">
+                      <ClipboardList className="size-4 text-eyoliz-gold-dark" strokeWidth={1.5} />
+                      Product Specifications
+                    </span>
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-4">
+                    <dl className="divide-y divide-eyoliz-beige/60">
+                      {product.specifications.map((spec) => (
+                        <div
+                          key={spec.label}
+                          className="flex items-center justify-between gap-4 py-2 text-xs sm:text-sm"
+                        >
+                          <dt className="text-eyoliz-black/55">{spec.label}</dt>
+                          <dd className="text-right font-medium text-eyoliz-black">{spec.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </AccordionContent>
+                </AccordionItem>
+              ) : null}
+              <AccordionItem value="material-care" className="border-eyoliz-beige/80">
+                <AccordionTrigger className="py-3.5 text-xs font-semibold tracking-[0.12em] text-eyoliz-black uppercase hover:no-underline">
+                  <span className="flex items-center gap-2">
+                    <Gem className="size-4 text-eyoliz-gold-dark" strokeWidth={1.5} />
+                    Material &amp; Care
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="pb-4">
+                  <p className="text-xs leading-relaxed text-eyoliz-black/70 sm:text-sm">
+                    {product.careInstructions ||
+                      "Crafted in anti-tarnish, skin-safe stainless steel. Wipe gently with a soft dry cloth after wear and store in a dry pouch away from direct perfume sprays."}
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="shipping-returns" className="border-eyoliz-beige/80">
+                <AccordionTrigger className="py-3.5 text-xs font-semibold tracking-[0.12em] text-eyoliz-black uppercase hover:no-underline">
+                  <span className="flex items-center gap-2">
+                    <Video className="size-4 text-eyoliz-gold-dark" strokeWidth={1.5} />
+                    Shipping &amp; Return Policy
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="pb-4">
+                  <ul className="space-y-2 text-xs leading-relaxed text-eyoliz-black/70 sm:text-sm">
+                    <li className="flex items-start gap-2">
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-eyoliz-gold" />
+                      <span>
+                        <strong className="font-medium text-eyoliz-black">Free Shipping:</strong>{" "}
+                        Complimentary insured delivery on orders ₹1,000 and above across India.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-eyoliz-gold" />
+                      <span>
+                        <strong className="font-medium text-eyoliz-black">Prepaid Only:</strong>{" "}
+                        100% secure checkout via UPI, Cards &amp; Net Banking.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-eyoliz-gold" />
+                      <span>
+                        <strong className="font-medium text-eyoliz-black">Damaged Item Return:</strong>{" "}
+                        Accepted only for damaged products reported on the{" "}
+                        <strong className="font-medium text-eyoliz-black">same day of delivery</strong>,
+                        strictly with a continuous, uncut parcel-opening video from the sealed package
+                        showing the damage.
+                      </span>
+                    </li>
+                  </ul>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </div>
         </div>
 
@@ -802,12 +897,14 @@ prefetch={false}
         </div>
       </div>
 
+      {/* Specifications modal commented out in favor of inline accordion
       <ProductSpecificationsModal
         productName={product.name}
         specifications={product.specifications}
         open={specsOpen}
         onOpenChange={setSpecsOpen}
       />
+      */}
 
       {showFixedCartBar ? (
         <ProductDetailStickyBar

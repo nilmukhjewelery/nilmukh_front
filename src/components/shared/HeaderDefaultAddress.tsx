@@ -1,7 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ChevronRight, MapPin } from "lucide-react";
+import {
+  NilmukhPinIcon as MapPin,
+} from "@/components/shared/NilmukhIcons";
+import { ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 import { useGetMyAddresses } from "@/hooks/useCustomerAddress";
 import {

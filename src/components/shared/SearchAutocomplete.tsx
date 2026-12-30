@@ -1,10 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { ArrowLeft, Loader2, Search, X } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import {
+  NilmukhSearchIcon as Search,
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
 import { PRODUCT_JEWEL_SHAPE_SM } from "@/components/products/productJewelShape";
 import { useSearchSuggestions } from "@/hooks/useSearchSuggestions";
 import { resolveFileUrl } from "@/lib/mapProduct";
@@ -55,7 +60,7 @@ export function SearchAutocomplete({
   variant = "desktop",
   onClose,
   onDismiss,
-  placeholder = "Search for Products, Brands and More",
+  placeholder = "Search pendants, earrings, necklaces...",
 }: SearchAutocompleteProps) {
   const isMobile = variant === "mobile";
   const router = useRouter();
@@ -183,7 +188,7 @@ export function SearchAutocomplete({
     >
       {isLoading ? (
         <li className="flex items-center justify-center gap-2 px-4 py-6 text-sm text-eyoliz-black/50">
-          <Loader2 className="size-4 animate-spin text-eyoliz-gold-dark" />
+          <NilmukhLoader className="size-4 text-eyoliz-gold-dark"/>
           Searching…
         </li>
       ) : suggestions.length > 0 ? (
@@ -277,8 +282,8 @@ export function SearchAutocomplete({
 
           <div
             className={cn(
-              "group/search min-w-0 flex-1 rounded-full border border-neutral-200/90 bg-[#FAF9F6] transition-all duration-200",
-              "hover:border-neutral-300 focus-within:border-[#161616] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(0,0,0,0.06)]",
+              "group/search min-w-0 flex-1 rounded-full border border-[#EFE9DF] bg-[#FAF7F2]/60 transition-all duration-200",
+              "hover:border-[#8C6830]/40 focus-within:border-[#161616] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(22,22,22,0.06)]",
             )}
           >
             <div className="relative flex items-center rounded-full">

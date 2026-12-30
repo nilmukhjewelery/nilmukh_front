@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Loader2 } from "lucide-react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { Button } from "@/components/ui/button";
 import { CartBenefitProgress } from "@/components/cart/CartBenefitProgress";
 import {
@@ -136,7 +136,7 @@ export function CheckoutSummaryPanel({
           <div className="space-y-3 px-3.5 py-3 sm:space-y-4 sm:px-4 sm:py-4">
             {isLoading ? (
               <div className="flex justify-center py-6">
-                <Loader2 className="size-6 animate-spin text-eyoliz-gold-dark" />
+                <NilmukhLoader className="size-6 text-eyoliz-gold-dark"/>
               </div>
             ) : summary ? (
               <>

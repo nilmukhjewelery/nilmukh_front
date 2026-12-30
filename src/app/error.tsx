@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import {
+  NilmukhHomeIcon as Home,
+} from "@/components/shared/NilmukhIcons";
 import Link from "next/link";
-import { AlertTriangle, RotateCcw, Home } from "lucide-react";
+import { AlertTriangle, RotateCcw } from "lucide-react";
 import { PRODUCT_JEWEL_SHAPE_SM } from "@/components/products/productJewelShape";
 import { cn } from "@/lib/utils";
 

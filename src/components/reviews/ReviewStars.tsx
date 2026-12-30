@@ -1,6 +1,6 @@
 "use client";
 
-import { Star } from "lucide-react";
+import { NilmukhStarIcon as Star } from "@/components/shared/NilmukhIcons";
 import { cn } from "@/lib/utils";
 
 const SIZE_CLASS = {

@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  NilmukhChevronDownIcon as ChevronDown,
+  NilmukhSearchIcon as Search,
+} from "@/components/shared/NilmukhIcons";
 import { createPortal } from "react-dom";
-import { Check, ChevronDown, Search } from "lucide-react";
+import { Check } from "lucide-react";
 import { authFieldClassName } from "@/components/account/AuthFormField";
 import { cn } from "@/lib/utils";
 

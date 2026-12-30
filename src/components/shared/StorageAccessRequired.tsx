@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ShieldAlert, RefreshCw, CheckCircle2 } from "lucide-react";
+import { ShieldAlert, CheckCircle2 } from "lucide-react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import nilmukhLogo from "@/assets/Logo/logo.webp";
 import { Button } from "@/components/ui/button";
 import {
@@ -212,7 +213,7 @@ export function StorageAccessRequired() {
             >
               {checking ? (
                 <>
-                  <RefreshCw className="mr-2 size-3.5 animate-spin sm:size-4" />
+                  <NilmukhLoader size="xs" className="mr-2 text-white sm:size-4" />
                   Checking Permission…
                 </>
               ) : (

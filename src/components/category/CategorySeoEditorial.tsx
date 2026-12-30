@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { Sparkles, ArrowRight, ShieldCheck, Gem, Award } from "lucide-react";
+import {
+  NilmukhGemIcon as Sparkles,
+  NilmukhArrowRightIcon as ArrowRight,
+  NilmukhShieldIcon as ShieldCheck,
+  NilmukhGemIcon as Gem,
+} from "@/components/shared/NilmukhIcons";
+import { Award } from "lucide-react";
 import type { CategoryPageConfig } from "@/data/categoryPages";
 
 type CategorySeoEditorialProps = {

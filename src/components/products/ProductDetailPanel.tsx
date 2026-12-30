@@ -3,21 +3,19 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
+import { FileText, Minus, Plus, Tag } from "lucide-react";
 import {
-  ChevronRight,
-  FileText,
-  Minus,
-  Plus,
-  Star,
-  Tag,
-} from "lucide-react";
+  NilmukhChevronRightIcon as ChevronRight,
+  NilmukhStarIcon as Star,
+  NilmukhVideoIcon as Video,
+} from "@/components/shared/NilmukhIcons";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { ProductBoxOptionPicker } from "@/components/products/ProductBoxOptionPicker";
+// import { ProductBoxOptionPicker } from "@/components/products/ProductBoxOptionPicker";
 import { ProductLongDescription } from "@/components/products/ProductLongDescription";
 import { formatPrice } from "@/lib/formatPrice";
 import { getProductHref } from "@/lib/productSlug";
@@ -81,6 +79,10 @@ export function ProductDetailPanel({
   );
 
   const displayPrice = selectedBox?.price ?? product.price;
+  const discount =
+    product.originalPrice > displayPrice
+      ? Math.round(((product.originalPrice - displayPrice) / product.originalPrice) * 100)
+      : 0;
   const canPurchase = Boolean(selectedBox?.inStock);
   const maxBoxes = selectedBox?.boxCount ?? 0;
   const totalPieces =
@@ -116,9 +118,9 @@ export function ProductDetailPanel({
     [maxBoxes],
   );
 
-  const handleBoxSelect = useCallback((qtyPerBox: number) => {
+  /* const handleBoxSelect = useCallback((qtyPerBox: number) => {
     setSelectedBoxQty(qtyPerBox);
-  }, []);
+  }, []); */
 
   const handleAddToCart = useCallback(() => {
     if (!canPurchase || !selectedBox) return;
@@ -162,14 +164,24 @@ export function ProductDetailPanel({
               {product.name}
             </h2>
           </div>
-          <p
-            className={cn(
-              "shrink-0 font-mono text-eyoliz-black",
-              isPage ? "text-2xl lg:text-3xl" : "text-xl",
-            )}
-          >
-            {formatPrice(displayPrice)}
-          </p>
+          <div className="shrink-0 text-right">
+            <p
+              className={cn(
+                "font-mono font-semibold text-eyoliz-black",
+                isPage ? "text-2xl lg:text-3xl" : "text-xl",
+              )}
+            >
+              {formatPrice(displayPrice)}
+            </p>
+            {discount > 0 ? (
+              <div className="mt-0.5 flex items-center justify-end gap-1.5 text-xs">
+                <span className="text-[#9A9288] line-through">
+                  {formatPrice(product.originalPrice)}
+                </span>
+                <span className="font-semibold text-[#8C6830]">{discount}% off</span>
+              </div>
+            ) : null}
+          </div>
         </div>
 
         <div className="mt-2 flex items-center gap-2">
@@ -183,11 +195,30 @@ export function ProductDetailPanel({
           {product.shortDescription}
         </p>
 
+        {/* Wholesale box picker commented out for retail-first storefront
         <ProductBoxOptionPicker
           options={product.boxOptions}
           selectedQty={selectedBoxQty}
           onSelect={handleBoxSelect}
         />
+        */}
+
+        {/* Minimal Free-Size & Material Highlights commented out per user request
+        <div className="mt-3 flex flex-wrap gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EFE9DF] bg-[#FAF7F2] px-3 py-1 text-[11px] font-medium text-[#161616]">
+            <Sparkles className="size-3 text-[#8C6830]" strokeWidth={1.75} />
+            Free Size / Adjustable
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EFE9DF] bg-[#FAF7F2] px-3 py-1 text-[11px] font-medium text-[#161616]">
+            <Droplets className="size-3 text-[#8C6830]" strokeWidth={1.75} />
+            Waterproof &amp; Anti-Tarnish
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EFE9DF] bg-[#FAF7F2] px-3 py-1 text-[11px] font-medium text-[#161616]">
+            <ShieldCheck className="size-3 text-[#8C6830]" strokeWidth={1.75} />
+            Skin-Safe Stainless Steel
+          </span>
+        </div>
+        */}
 
         {product.sizes.length > 0 ? (
           <div className="mt-4">
@@ -348,6 +379,7 @@ export function ProductDetailPanel({
           </div>
         </div>
 
+        {/* Wholesale piece multiplier commented out for retail-first storefront
         {selectedBoxQty > 0 && product.boxOptions.length > 0 ? (
           <p className="mt-2.5 text-sm font-medium text-eyoliz-black/60">
             <span className="text-eyoliz-black">{quantity}</span>
@@ -360,8 +392,9 @@ export function ProductDetailPanel({
             {" Qty"}
           </p>
         ) : null}
+        */}
 
-        <Accordion type="multiple" className="mt-2 w-full" defaultValue={isPage ? ["about", "specs", "offers"] : []}>
+        <Accordion type="multiple" className="mt-2 w-full" defaultValue={isPage ? ["about", "specs", "shipping-returns"] : []}>
           <AccordionItem value="about" className="border-eyoliz-beige/80">
             <AccordionTrigger className="py-4 text-xs font-semibold tracking-[0.14em] text-eyoliz-black uppercase hover:no-underline">
               <span className="flex items-center gap-2">
@@ -415,6 +448,42 @@ export function ProductDetailPanel({
                     {offer}
                   </li>
                 ))}
+              </ul>
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="shipping-returns" className="border-eyoliz-beige/80">
+            <AccordionTrigger className="py-4 text-xs font-semibold tracking-[0.14em] text-eyoliz-black uppercase hover:no-underline">
+              <span className="flex items-center gap-2">
+                <Video className="size-4 text-eyoliz-gold-dark" strokeWidth={1.5} />
+                Shipping &amp; Return Policy
+              </span>
+            </AccordionTrigger>
+            <AccordionContent className="pb-4">
+              <ul className="space-y-2 text-sm leading-relaxed text-eyoliz-black/70">
+                <li className="flex items-start gap-2">
+                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-eyoliz-gold" />
+                  <span>
+                    <strong className="font-medium text-eyoliz-black">Free Shipping:</strong>{" "}
+                    Complimentary insured delivery on orders ₹1,000 and above across India.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-eyoliz-gold" />
+                  <span>
+                    <strong className="font-medium text-eyoliz-black">Prepaid Only:</strong>{" "}
+                    100% secure checkout via UPI, Cards &amp; Net Banking.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-eyoliz-gold" />
+                  <span>
+                    <strong className="font-medium text-eyoliz-black">Damaged Item Return:</strong>{" "}
+                    Accepted only for damaged products reported on the{" "}
+                    <strong className="font-medium text-eyoliz-black">same day of delivery</strong>,
+                    strictly with a continuous, uncut parcel-opening video from the sealed package
+                    showing the damage.
+                  </span>
+                </li>
               </ul>
             </AccordionContent>
           </AccordionItem>

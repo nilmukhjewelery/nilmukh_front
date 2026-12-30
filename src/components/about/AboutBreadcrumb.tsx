@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import {
+  NilmukhChevronRightIcon as ChevronRight,
+} from "@/components/shared/NilmukhIcons";
 
 export function AboutBreadcrumb() {
   return (

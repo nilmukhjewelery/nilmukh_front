@@ -26,7 +26,7 @@ export type AboutStatItem = {
   label: string;
 };
 
-export const ABOUT_VALUES: AboutValueItem[] = [
+/* export const ABOUT_VALUES: AboutValueItem[] = [
   {
     icon: Gem,
     title: "Craftsmanship",
@@ -64,6 +64,47 @@ export const ABOUT_PILLARS: AboutPillarItem[] = [
     icon: Truck,
     title: "Pan India Delivery",
     text: "Secure packaging and dependable shipping to your doorstep nationwide.",
+  },
+]; */
+
+export const ABOUT_VALUES: AboutValueItem[] = [
+  {
+    icon: Gem,
+    title: "Anti-Tarnish Finish",
+    text: "Crafted in durable stainless steel with refined plating designed to keep its shine through everyday wear.",
+  },
+  {
+    icon: Heart,
+    title: "Skin-Safe Comfort",
+    text: "Lightweight, nickel-free, and gentle on sensitive skin so you can wear your favourites from morning to night.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Honest Pricing",
+    text: "Clean, transparent retail pricing and secure prepaid checkout with zero hidden surprises.",
+  },
+  {
+    icon: Users,
+    title: "Thoughtful Curation",
+    text: "From Korean minimalist silhouettes to effortless layering essentials, every design is chosen for modern wardrobes.",
+  },
+];
+
+export const ABOUT_PILLARS: AboutPillarItem[] = [
+  {
+    icon: Award,
+    title: "Quality Checked",
+    text: "Every pendant, necklace, earring, and bracelet is inspected before dispatch for clasp strength and finish.",
+  },
+  {
+    icon: Sparkles,
+    title: "Daily & Korean Edits",
+    text: "Minimalist, stackable pieces made for workdays, coffee runs, and effortless evening styling.",
+  },
+  {
+    icon: Truck,
+    title: "Insured Pan-India Delivery",
+    text: "Complimentary insured shipping on orders ₹1,000+ with careful protective packaging.",
   },
 ];
 

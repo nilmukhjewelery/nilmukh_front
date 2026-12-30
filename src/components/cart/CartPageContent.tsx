@@ -1,11 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import {
+  NilmukhBagIcon as ShoppingBag,
+  NilmukhGemIcon as Sparkles,
+} from "@/components/shared/NilmukhIcons";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, ShoppingBag, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CartItemRow } from "@/components/cart/CartItemRow";
 import { CartCouponSection } from "@/components/cart/CartCouponSection";
 import { CartFloatingCheckoutButton } from "@/components/cart/CartFloatingCheckoutButton";

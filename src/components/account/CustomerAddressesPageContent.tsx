@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Loader2, MapPin, Plus } from "lucide-react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
+import { MapPin, Plus } from "lucide-react";
 import { AccountPageLayout } from "@/components/account/AccountPageLayout";
 import { CustomerAddressList } from "@/components/account/CustomerAddressList";
 import {
@@ -62,7 +63,7 @@ prefetch={false}
                 PRODUCT_JEWEL_SHAPE,
               )}
             >
-              <Loader2 className="size-7 animate-spin text-eyoliz-gold-dark" />
+              <NilmukhLoader className="size-7 text-eyoliz-gold-dark"/>
               <p className="mt-3 text-sm text-eyoliz-black/45">Loading addresses…</p>
             </div>
           </div>

@@ -1,8 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import {
+  NilmukhArrowRightIcon as ArrowRight,
+  NilmukhCheckIcon as Check,
+  NilmukhGemIcon as Sparkles,
+} from "@/components/shared/NilmukhIcons";
 import Link from "next/link";
-import { ArrowRight, Check, Sparkles } from "lucide-react";
 import hero1 from "@/assets/Hero/Hero_1.webp";
 import womenNecklace from "@/assets/products/women/women_necklace_1.webp";
 

@@ -1,10 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+// import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { openDesktopCartDrawer } from "@/components/cart/CartDesktopDrawer";
-import { Check, ShoppingBag, X } from "lucide-react";
+import {
+  NilmukhCheckIcon as Check,
+  NilmukhBagIcon as ShoppingBag,
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
 // import { CartMinOrderProgress } from "@/components/cart/CartMinOrderProgress";
 // import { useCart } from "@/provider/CartProvider";
 import type { Product } from "@/types/Product";
@@ -20,16 +24,17 @@ type CartAddedToastProps = {
 };
 
 export function CartAddedToast({ toast, onDismiss }: CartAddedToastProps) {
-  const router = useRouter();
+  // const router = useRouter();
   // const { subtotal } = useCart();
 
   const viewCart = () => {
     onDismiss();
-    if (window.matchMedia("(min-width: 1024px)").matches) {
+    /* if (window.matchMedia("(min-width: 1024px)").matches) {
       openDesktopCartDrawer();
       return;
     }
-    router.push("/cart");
+    router.push("/cart"); */
+    openDesktopCartDrawer();
   };
 
   return (
@@ -62,7 +67,7 @@ export function CartAddedToast({ toast, onDismiss }: CartAddedToastProps) {
               <div className="min-w-0 flex-1 pt-0.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-1.5">
-                    <span className="flex size-5 items-center justify-center rounded-full bg-eyoliz-gold text-eyoliz-black">
+                    <span className="flex size-5 items-center justify-center rounded-full bg-eyoliz-gold text-white">
                       <Check className="size-3" strokeWidth={2.5} />
                     </span>
                     <p className="text-[10px] font-semibold tracking-[0.16em] text-eyoliz-gold-dark uppercase">

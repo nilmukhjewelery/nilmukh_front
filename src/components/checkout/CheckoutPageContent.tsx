@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
-import { Loader2, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { CheckoutAddressSelector } from "@/components/checkout/CheckoutAddressSelector";
 import { CheckoutSummaryPanel } from "@/components/checkout/CheckoutSummaryPanel";
 import { CartCouponSection } from "@/components/cart/CartCouponSection";
@@ -288,7 +289,7 @@ export function CheckoutPageContent() {
               >
                 {addressesLoading ? (
                   <div className="flex justify-center py-6 sm:py-4">
-                    <Loader2 className="size-6 animate-spin text-eyoliz-gold-dark" />
+                    <NilmukhLoader className="size-6 text-eyoliz-gold-dark"/>
                   </div>
                 ) : (
                   <CheckoutAddressSelector
@@ -448,7 +449,7 @@ export function CheckoutPageContent() {
           >
             {isPaymentBusy ? (
               <>
-                <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+                <NilmukhLoader className="mr-1.5 size-3.5"/>
                 Processing…
               </>
             ) : needsAddress ? (

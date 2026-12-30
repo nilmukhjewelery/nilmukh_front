@@ -2,15 +2,13 @@
 
 import Link from "next/link";
 import {
-  CheckCircle2,
-  ExternalLink,
-  Gem,
-  MapPin,
-  Navigation,
-  Phone,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+  NilmukhGemIcon as Gem,
+  NilmukhPinIcon as MapPin,
+  NilmukhPhoneIcon as Phone,
+  NilmukhShieldIcon as ShieldCheck,
+  NilmukhGemIcon as Sparkles,
+} from "@/components/shared/NilmukhIcons";
+import { CheckCircle2, ExternalLink, Navigation } from "lucide-react";
 import { InstagramIcon } from "@/components/shared/SocialIcons";
 import { AboutFadeIn } from "@/components/about/AboutFadeIn";
 import { ABOUT_PILLARS, ABOUT_STATS, ABOUT_VALUES } from "@/components/about/aboutData";
@@ -21,9 +19,9 @@ import {
 } from "@/lib/storeContact";
 
 const GST_NUMBER = "24AFZPG3924K1Z0";
-const BRAND_NAME = "Nilmukh Fine Jewellery";
-const INSTAGRAM_URL = "https://www.instagram.com/nilmukh.jewels";
-const INSTAGRAM_HANDLE = "@nilmukh.jewels";
+const BRAND_NAME = "Nilmukh Jewels";
+const INSTAGRAM_URL = "https://www.instagram.com/nilmukh.jewellery?bqrl=MWNiNjJzdzd1cmE2eA==";
+const INSTAGRAM_HANDLE = "@nilmukh.jewellery";
 const STORE_ADDRESS =
   "Imitation Market, Sant Kabir Road, Rajkot, Gujarat - 360003, India";
 

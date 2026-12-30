@@ -1,5 +1,6 @@
 "use client";
 
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import {
   Fragment,
   useCallback,
@@ -10,7 +11,7 @@ import {
   useState,
 } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Columns2, Columns3, Columns4, List, Loader2 } from "lucide-react";
+import { Columns2, Columns3, Columns4, List } from "lucide-react";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ShopSidebar } from "@/components/shop/ShopSidebar";
 import { useHeaderScroll } from "@/hooks/useHeaderScroll";
@@ -491,7 +492,7 @@ export function ShopPageContent() {
           <div className="w-full min-w-0">
             {productsLoading ? (
               <div className="flex justify-center py-16">
-                <Loader2 className="size-6 animate-spin text-[#8C6830]" />
+                <NilmukhLoader className="size-6 text-[#8C6830]"/>
               </div>
             ) : productsError ? (
               <div className="rounded-xl border border-[#EFE9DF] bg-[#FAF9F6] px-6 py-12 text-center">
@@ -559,7 +560,7 @@ export function ShopPageContent() {
 
                 {hasNextPage && isFetchingNextPage ? (
                   <div className="mt-6 flex h-12 items-center justify-center">
-                    <Loader2 className="size-5 animate-spin text-[#8C6830]" />
+                    <NilmukhLoader className="size-5 text-[#8C6830]"/>
                   </div>
                 ) : null}
               </>

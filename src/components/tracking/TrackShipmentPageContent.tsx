@@ -1,8 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import {
+  NilmukhCheckIcon as Check,
+  NilmukhChevronDownIcon as ChevronDown,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import Link from "next/link";
-import { ArrowLeft, Check, ChevronDown, Copy, Loader2 } from "lucide-react";
+import { ArrowLeft, Copy } from "lucide-react";
 import {
   parseDtdcRemarks,
   type DtdcHistoryItem,
@@ -450,7 +455,7 @@ export function TrackShipmentPageContent({
         {loading ? (
           <CardShell>
             <div className="flex flex-col items-center justify-center gap-3 py-20">
-              <Loader2 className="size-7 animate-spin text-eyoliz-gold-dark" />
+              <NilmukhLoader className="size-7 text-eyoliz-gold-dark"/>
               <p className="text-sm text-eyoliz-black/45">Fetching shipment updates…</p>
             </div>
           </CardShell>

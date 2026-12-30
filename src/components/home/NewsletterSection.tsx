@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Mail, Sparkles } from "lucide-react";
+import {
+  NilmukhCheckIcon as Check,
+  NilmukhMailIcon as Mail,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { toast } from "sonner";
 
 export function NewsletterSection() {
@@ -29,20 +33,22 @@ export function NewsletterSection() {
     <section className="site-section border-t border-[#EFE9DF] bg-[#FAF7F2]" aria-labelledby="newsletter-heading">
       <div className="site-container">
         <div className="mx-auto max-w-xl text-center">
-          <div className="site-eyebrow inline-flex items-center gap-1.5">
+          {/* <div className="site-eyebrow inline-flex items-center gap-1.5">
             <Sparkles className="size-3" />
             <span>Join The Circle</span>
-          </div>
+          </div> */}
 
           <h2
             id="newsletter-heading"
-            className="site-heading mt-2"
+            className="site-heading"
           >
-            Stay in the Glow
+            {/* Stay in the Glow */}
+            Stay Updated
           </h2>
 
-          <p className="site-subheading mt-2">
-            Discover new collections, exclusive offers, and jewellery inspiration.
+          <p className="site-subheading mt-1.5">
+            {/* Discover new collections, exclusive offers, and jewellery inspiration. */}
+            New arrivals and restocks, straight to your inbox.
           </p>
 
           {subscribed ? (
@@ -66,9 +72,9 @@ export function NewsletterSection() {
               <button
                 type="submit"
                 disabled={loading}
-                className="h-11 shrink-0 rounded-full bg-[#161616] px-6 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#8C6830]"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#161616] px-6 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#8C6830] disabled:opacity-75"
               >
-                {loading ? "Subscribing..." : "Subscribe"}
+                {loading ? <NilmukhLoader size="xs" className="text-white" /> : "Subscribe"}
               </button>
             </form>
           )}

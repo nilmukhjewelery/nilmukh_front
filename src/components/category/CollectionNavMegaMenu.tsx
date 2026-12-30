@@ -1,8 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import {
+  NilmukhChevronRightIcon as ChevronRight,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, ChevronRight, Loader2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import type { CollectionNavItem } from "@/types/ProductCategory";
 import {
@@ -164,7 +168,7 @@ prefetch={false}
 
         {isLoading ? (
           <div className="flex items-center gap-2 py-5 text-sm text-eyoliz-black/50">
-            <Loader2 className="size-4 animate-spin text-eyoliz-gold-dark" />
+            <NilmukhLoader className="size-4 text-eyoliz-gold-dark"/>
             Loading collections…
           </div>
         ) : menuCollections.length === 0 ? (

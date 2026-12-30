@@ -1,7 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowLeft, LayoutGrid, Loader2, X } from "lucide-react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
+import { ArrowLeft } from "lucide-react";
+import {
+  NilmukhGridIcon as LayoutGrid,
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
 import type { ReactNode } from "react";
 import { ShopToolbar } from "@/components/shop/ShopToolbar";
 import { getCategoryPrimaryImage } from "@/lib/categoryImage";
@@ -97,6 +102,13 @@ function RailTile({
   );
 }
 
+const QUICK_PRICE_RANGES = [
+  { label: "Under ₹299", min: "", max: "299" },
+  { label: "Under ₹499", min: "", max: "499" },
+  { label: "Under ₹999", min: "", max: "999" },
+  { label: "₹1,000+", min: "1000", max: "" },
+] as const;
+
 const railScrollClass = cn(
   "flex w-full min-w-0 gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain eyoliz-scrollbar-hide",
   "[-webkit-overflow-scrolling:touch] [scrollbar-width:none] px-0 py-0",
@@ -176,10 +188,37 @@ export function ShopSidebar({
         stacked="lg"
       />
 
+      {/* Quick Price Chips */}
+      <div className="flex flex-wrap gap-1.5">
+        {QUICK_PRICE_RANGES.map((range) => {
+          const isActive = minPrice === range.min && maxPrice === range.max;
+          return (
+            <button
+              key={range.label}
+              type="button"
+              aria-pressed={isActive}
+              onClick={() =>
+                isActive
+                  ? onPriceChange("", "")
+                  : onPriceChange(range.min, range.max)
+              }
+              className={cn(
+                "rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors",
+                isActive
+                  ? "border-[#161616] bg-[#161616] text-white"
+                  : "border-[#EFE9DF] bg-[#FAF7F2] text-[#161616] hover:border-[#8C6830]/60",
+              )}
+            >
+              {range.label}
+            </button>
+          );
+        })}
+      </div>
+
       <div className="min-w-0 border-t border-[#EFE9DF] pt-1.5">
         {isLoading ? (
           <div className="flex justify-center py-4">
-            <Loader2 className="size-4 animate-spin text-eyoliz-gold-dark" />
+            <NilmukhLoader className="size-4 text-eyoliz-gold-dark"/>
           </div>
         ) : inCategoryPanel ? (
           <div className={railScrollClass}>

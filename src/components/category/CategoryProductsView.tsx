@@ -1,7 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, Loader2, Package, X } from "lucide-react";
+import {
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
+import { ChevronRight, Package } from "lucide-react";
 import { PageImageHero } from "@/components/shared/PageImageHero";
 import { HeadingHighlight } from "@/components/shared/HeadingHighlight";
 import { ProductCard } from "@/components/products/ProductCard";
@@ -358,7 +362,7 @@ prefetch={false}
             <>
               {isLoading ? (
                 <div className="flex justify-center py-12">
-                  <Loader2 className="size-7 animate-spin text-eyoliz-gold-dark" />
+                  <NilmukhLoader className="size-7 text-eyoliz-gold-dark"/>
                 </div>
               ) : products.length > 0 ? (
                 <div className="space-y-4">
@@ -374,7 +378,7 @@ prefetch={false}
                   </div>
                   {isLoadingMore ? (
                     <div className="flex justify-center py-4">
-                      <Loader2 className="size-6 animate-spin text-eyoliz-gold-dark" />
+                      <NilmukhLoader className="size-6 text-eyoliz-gold-dark"/>
                     </div>
                   ) : null}
                 </div>

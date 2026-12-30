@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef } from "react";
-import { Loader2 } from "lucide-react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { SimilarProductsSection } from "@/components/products/SimilarProductsSection";
 import { useGetCartSimilarProducts } from "@/hooks/useProduct";
 import { cn } from "@/lib/utils";
@@ -54,7 +54,7 @@ export function CartSimilarProductsSection({
   if (isPending && !data) {
     return (
       <div className={cn("flex items-center justify-center py-12", className)}>
-        <Loader2 className="size-7 animate-spin text-eyoliz-gold-dark" />
+        <NilmukhLoader className="size-7 text-eyoliz-gold-dark"/>
       </div>
     );
   }

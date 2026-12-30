@@ -1,8 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import {
+  NilmukhArrowRightIcon as ArrowRight,
+  NilmukhGemIcon as Sparkles,
+} from "@/components/shared/NilmukhIcons";
 import Link from "next/link";
-import { ArrowRight, Gift, Sparkles } from "lucide-react";
+import { Gift } from "lucide-react";
 
 type GiftCategory = {
   id: string;

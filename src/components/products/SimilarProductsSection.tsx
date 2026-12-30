@@ -1,7 +1,11 @@
 "use client";
 
 import { useMemo, useRef } from "react";
-import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import {
+  NilmukhChevronRightIcon as ChevronRight,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
+import { ChevronLeft } from "lucide-react";
 import { ProductCard } from "@/components/products/ProductCard";
 import { useGetSimilarProducts } from "@/hooks/useProduct";
 import type { Product } from "@/types/Product";
@@ -62,7 +66,7 @@ export function SimilarProductsSection({
     return (
       <section className={cn("relative mt-6 sm:mt-8", className)}>
         <div className="flex items-center justify-center py-12">
-          <Loader2 className="size-7 animate-spin text-eyoliz-gold-dark" />
+          <NilmukhLoader className="size-7 text-eyoliz-gold-dark"/>
         </div>
       </section>
     );

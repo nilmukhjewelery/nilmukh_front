@@ -1,7 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { Loader2, Package, ShoppingBag } from "lucide-react";
+import {
+  NilmukhBagIcon as ShoppingBag,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
+import { Package } from "lucide-react";
 import { AccountPageLayout } from "@/components/account/AccountPageLayout";
 import { CustomerOrderList } from "@/components/account/CustomerOrderList";
 import {
@@ -42,7 +46,7 @@ export function OrdersPageContent() {
                 PRODUCT_JEWEL_SHAPE,
               )}
             >
-              <Loader2 className="size-7 animate-spin text-eyoliz-gold-dark" />
+              <NilmukhLoader className="size-7 text-eyoliz-gold-dark"/>
               <p className="mt-3 text-sm text-eyoliz-black/45">Loading orders…</p>
             </div>
           </div>

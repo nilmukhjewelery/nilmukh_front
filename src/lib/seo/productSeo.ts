@@ -27,7 +27,8 @@ export function buildProductDetailMetadata(
       .replace(/[-_]/g, " ")
       .replace(/\b\w/g, (c) => c.toUpperCase());
     const fallbackTitle = `${formatted} | ${SITE_NAME}`;
-    const fallbackDesc = `Explore ${formatted} imitation jewellery at ${SITE_NAME}. Handcrafted luxury pieces.`;
+    /* const fallbackDesc = `Explore ${formatted} imitation jewellery at ${SITE_NAME}. Handcrafted luxury pieces.`; */
+    const fallbackDesc = `Shop ${formatted} at ${SITE_NAME}. Skin-safe, anti-tarnish stainless steel imitation jewellery made for everyday wear.`;
 
     return {
       title: fallbackTitle,
@@ -50,7 +51,8 @@ export function buildProductDetailMetadata(
   const description =
     product.seo_description ||
     product.short_description ||
-    `Shop ${name}${priceFormatted ? ` priced at ${priceFormatted}` : ""} at ${SITE_NAME}. Certified authentic craftsmanship and timeless imitation jewellery designs.`;
+    /* `Shop ${name}${priceFormatted ? ` priced at ${priceFormatted}` : ""} at ${SITE_NAME}. Certified authentic craftsmanship and timeless imitation jewellery designs.`; */
+    `Buy ${name}${priceFormatted ? ` for ${priceFormatted}` : ""} at ${SITE_NAME}. Skin-safe, anti-tarnish stainless steel jewellery with free India shipping above ₹1,000.`;
 
   const rawImage =
     Array.isArray(product.images) && product.images.length > 0

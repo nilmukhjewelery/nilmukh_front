@@ -341,14 +341,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const maxStock = product.availableStock ?? 0;
 
       const resolveNextQuantity = (currentQuantity: number) => {
-        let nextQuantity =
+        const nextQuantity =
           mode === "replace" ? quantity : currentQuantity + quantity;
         if (nextQuantity < 1) {
           return { nextQuantity: 0, hitStockLimit: false };
         }
         // e.g. stock 24, cart 20, add 20 → error + set cart to 24
         if (maxStock > 0 && nextQuantity > maxStock) {
-          toast.error(`Only ${maxStock} box(es) available in stock.`);
+          /* toast.error(`Only ${maxStock} box(es) available in stock.`); */
+          toast.error(`Only ${maxStock} item(s) available in stock.`);
           if (currentQuantity >= maxStock) {
             return { nextQuantity: currentQuantity, hitStockLimit: true, alreadyMax: true };
           }
@@ -529,7 +530,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const maxStock = line?.availableStock ?? 0;
       if (maxStock > 0 && nextQty > maxStock) {
         nextQty = maxStock;
-        toast.error(`Only ${maxStock} box(es) available in stock.`);
+        /* toast.error(`Only ${maxStock} box(es) available in stock.`); */
+        toast.error(`Only ${maxStock} item(s) available in stock.`);
       }
 
       if (!isAuthenticated) {

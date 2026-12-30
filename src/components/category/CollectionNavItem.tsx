@@ -1,7 +1,9 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
 import type { CollectionNavItem } from "@/types/ProductCategory";
+import {
+  NilmukhChevronDownIcon as ChevronDown,
+} from "@/components/shared/NilmukhIcons";
 import { cn } from "@/lib/utils";
 
 type CollectionNavItemProps = {

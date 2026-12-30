@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import {
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
 import { usePathname } from "next/navigation";
-import { MessageCircle, X } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/shared/SocialIcons";
 import {
   isProductDetailPath,

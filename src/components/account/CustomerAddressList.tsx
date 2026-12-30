@@ -1,6 +1,9 @@
 "use client";
 
-import { MapPin, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
+import {
+  NilmukhPinIcon as MapPin,
+} from "@/components/shared/NilmukhIcons";
 import {
   Accordion,
   AccordionContent,

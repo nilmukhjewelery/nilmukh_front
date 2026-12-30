@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import {
+  NilmukhArrowRightIcon as ArrowRight,
+} from "@/components/shared/NilmukhIcons";
 import hero4 from "@/assets/Hero/Hero_4.webp";
 
 export function PromotionalBannerSection() {
@@ -24,28 +26,29 @@ export function PromotionalBannerSection() {
 
           {/* Banner Content */}
           <div className="relative z-10 px-5 py-8 sm:px-10 sm:py-12 lg:px-14 lg:py-14 max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF67]/30 bg-[#D4AF67]/10 px-3.5 py-1 backdrop-blur-xs">
+            {/* <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF67]/30 bg-[#D4AF67]/10 px-3.5 py-1 backdrop-blur-xs">
               <Sparkles className="size-3 text-[#D4AF67]" />
               <span className="text-[10px] font-semibold tracking-[0.22em] text-[#D4AF67] uppercase">
-                Limited Seasonal Edit
+                Anti-Tarnish Stainless Steel Edit
               </span>
-            </div>
+            </div> */}
 
-            <h2 className="mt-4 font-serif text-2xl font-light leading-tight sm:text-3xl md:text-4xl lg:text-5xl">
-              Glow In Timeless Brilliance
+            <h2 className="font-sans text-2xl font-semibold leading-tight sm:text-3xl md:text-4xl lg:text-[42px]">
+              {/* Shower, Sweat &amp; Shine Every Day */}
+              Anti-Tarnish Stainless Steel
             </h2>
 
-            <p className="mt-3 text-xs sm:text-sm text-white/80 leading-relaxed max-w-md">
-              Discover our signature 18k gold plated collection. Designed for effortless daily wear,
-              guaranteed anti-tarnish, with complimentary luxury gift packaging.
-            </p>
+            {/* <p className="mt-3 text-xs sm:text-sm text-white/85 leading-relaxed max-w-md">
+              Explore Korean &amp; daily-wear jewellery crafted in anti-tarnish stainless steel
+              — zero green skin, zero fuss.
+            </p> */}
 
-            <div className="mt-6 sm:mt-8">
+            <div className="mt-5 sm:mt-6">
               <Link
                 href="/shop"
                 className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-[#FAF7F2] px-6 text-xs font-semibold tracking-[0.14em] text-[#161616] uppercase shadow-lg transition-all duration-300 hover:bg-[#D4AF67] hover:text-[#161616]"
               >
-                <span>Explore Promotion</span>
+                <span>Shop Now</span>
                 <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             </div>

@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  NilmukhArrowRightIcon as ArrowRight,
+} from "@/components/shared/NilmukhIcons";
 import { AboutFadeIn } from "@/components/about/AboutFadeIn";
 import { cn } from "@/lib/utils";
 

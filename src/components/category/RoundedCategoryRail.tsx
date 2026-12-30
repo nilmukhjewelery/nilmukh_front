@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { LayoutGrid, Loader2 } from "lucide-react";
+import { LayoutGrid } from "lucide-react";
 import { getCategoryPrimaryImage } from "@/lib/categoryImage";
 import type { EcommerceProductCategory } from "@/types/ProductCategory";
 import { cn } from "@/lib/utils";
@@ -233,7 +234,7 @@ export function RoundedCategoryRail({
           className,
         )}
       >
-        <Loader2 className="size-5 animate-spin text-eyoliz-gold-dark" />
+        <NilmukhLoader className="size-5 text-eyoliz-gold-dark"/>
       </div>
     );
   }

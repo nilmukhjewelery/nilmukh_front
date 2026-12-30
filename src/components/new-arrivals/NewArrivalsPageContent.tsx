@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ChevronRight, Loader2 } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { PageImageHero } from "@/components/shared/PageImageHero";
 import { ProductCard } from "@/components/products/ProductCard";
 import {
@@ -174,7 +175,7 @@ prefetch={false}
 
           {isLoading ? (
             <div className="flex justify-center py-6 sm:py-20">
-              <Loader2 className="size-8 animate-spin text-eyoliz-gold-dark" />
+              <NilmukhLoader className="size-8 text-eyoliz-gold-dark"/>
             </div>
           ) : isError ? (
             <div className="rounded-2xl border border-eyoliz-beige/80 bg-eyoliz-white px-6 py-6 text-center shadow-sm sm:px-8 sm:py-6">

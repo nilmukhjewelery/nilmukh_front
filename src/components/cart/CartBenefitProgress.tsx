@@ -1,6 +1,9 @@
 "use client";
 
-import { Check, Tag } from "lucide-react";
+import { Tag } from "lucide-react";
+import {
+  NilmukhCheckIcon as Check,
+} from "@/components/shared/NilmukhIcons";
 import {
   CART_BENEFIT_TIERS,
   getCartBenefitHeadline,

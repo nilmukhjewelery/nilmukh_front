@@ -1,8 +1,8 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useRef } from "react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { notFound, usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Loader2 } from "lucide-react";
 import { CategoryProductsView } from "@/components/category/CategoryProductsView";
 import {
   getCategoryConfig,
@@ -40,7 +40,7 @@ export function CategoryProductsPage(props: CategoryProductsPageProps) {
     <Suspense
       fallback={
         <div className="flex min-h-[40vh] items-center justify-center bg-eyoliz-ivory">
-          <Loader2 className="size-8 animate-spin text-eyoliz-gold-dark" />
+          <NilmukhLoader className="size-8 text-eyoliz-gold-dark"/>
         </div>
       }
     >

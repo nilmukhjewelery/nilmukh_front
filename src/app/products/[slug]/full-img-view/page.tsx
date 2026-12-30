@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { Suspense } from "react";
-import { Loader2 } from "lucide-react";
 import { ProductFullImageViewPage } from "@/views/ProductFullImageViewPage";
 import { SITE_URL } from "@/lib/seo/constants";
 
@@ -32,7 +32,7 @@ export default async function FullImageViewPage({ params }: FullImageViewPagePro
     <Suspense
       fallback={
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-eyoliz-white">
-          <Loader2 className="size-8 animate-spin text-eyoliz-gold-dark" />
+          <NilmukhLoader className="size-8 text-eyoliz-gold-dark"/>
         </div>
       }
     >

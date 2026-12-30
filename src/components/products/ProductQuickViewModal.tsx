@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import {
   Dialog,
   DialogContent,
@@ -38,7 +38,7 @@ export function ProductQuickViewModal({
         <div className="relative grid max-h-[min(92vh,720px)] grid-cols-1 overflow-hidden md:grid-cols-2">
           {isLoading ? (
             <div className="absolute inset-0 z-10 flex items-center justify-center bg-eyoliz-white/70 backdrop-blur-[1px]">
-              <Loader2 className="size-8 animate-spin text-eyoliz-gold-dark" />
+              <NilmukhLoader className="size-8 text-eyoliz-gold-dark"/>
             </div>
           ) : null}
 

@@ -1,7 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import {
+  NilmukhChevronLeftIcon as ChevronLeft,
+  NilmukhChevronRightIcon as ChevronRight,
+} from "@/components/shared/NilmukhIcons";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
+import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import { ProductCard } from "@/components/products/ProductCard";
 import type { Product } from "@/types/Product";
@@ -98,7 +103,7 @@ export function ProductCollectionSection({
         {/* Content */}
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="size-6 animate-spin text-[#8C6830]" />
+            <NilmukhLoader className="size-6 text-[#8C6830]"/>
           </div>
         ) : products.length > 0 ? (
           layoutMode === "carousel" ? (

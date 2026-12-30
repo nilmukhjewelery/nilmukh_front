@@ -5,7 +5,7 @@ import { AboutFadeIn } from "@/components/about/AboutFadeIn";
 import { AboutEyebrow, AboutSectionShell } from "@/components/about/AboutPrimitives";
 import { cn } from "@/lib/utils";
 
-const CARDS = [
+/* const CARDS = [
   {
     icon: Target,
     label: "Mission",
@@ -19,6 +19,25 @@ const CARDS = [
     label: "Vision",
     title: "India's Trusted Jewellery House",
     text: "To become the destination for discerning customers and wholesale partners — known for signature 18k gold-plated collections, certified quality, and service that builds lasting relationships.",
+    dark: false,
+    delay: 0.14,
+  },
+] as const; */
+
+const CARDS = [
+  {
+    icon: Target,
+    label: "Mission",
+    title: "Effortless Everyday Jewellery",
+    text: "To make minimalist, Korean-inspired daily wear jewellery accessible — through anti-tarnish stainless steel finishes, skin-safe comfort, and an effortless shopping experience.",
+    dark: true,
+    delay: 0.08,
+  },
+  {
+    icon: Telescope,
+    label: "Vision",
+    title: "India's Go-To Daily Wear Brand",
+    text: "To be the first choice for modern jewellery lovers across India — known for clean minimalist aesthetics, reliable quality checks, and pieces you can style every single day.",
     dark: false,
     delay: 0.14,
   },

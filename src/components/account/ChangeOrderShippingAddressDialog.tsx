@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import Link from "next/link";
-import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { CheckoutAddressSelector } from "@/components/checkout/CheckoutAddressSelector";
 import { Button } from "@/components/ui/button";
@@ -93,7 +93,7 @@ export function ChangeOrderShippingAddressDialog({
         <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
           {isLoading ? (
             <div className="flex min-h-[220px] items-center justify-center gap-2 text-sm text-eyoliz-black/45">
-              <Loader2 className="size-4 animate-spin text-eyoliz-gold-dark" />
+              <NilmukhLoader className="size-4 text-eyoliz-gold-dark"/>
               Loading addresses…
             </div>
           ) : isError ? (
@@ -159,7 +159,7 @@ export function ChangeOrderShippingAddressDialog({
             )}
           >
             {updateAddress.isPending ? (
-              <Loader2 className="size-3.5 animate-spin" />
+              <NilmukhLoader className="size-3.5"/>
             ) : null}
             Save address
           </Button>

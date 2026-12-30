@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ChevronUp } from "lucide-react";
+import { NilmukhChevronUpIcon as ChevronUp } from "@/components/shared/NilmukhIcons";
 import {
   isProductDetailPath,
   usePdpFixedCartBarVisible,

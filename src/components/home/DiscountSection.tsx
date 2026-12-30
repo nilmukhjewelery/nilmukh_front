@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import {
+  NilmukhGemIcon as Sparkles,
+} from "@/components/shared/NilmukhIcons";
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
 import { discountBanners, discountMarqueeItems } from "@/data/discountContent";
 
 /** Banner footprint matching hero / artboard size. */

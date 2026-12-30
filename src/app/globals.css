@@ -8,10 +8,19 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-header-sans);
+  /* --font-sans: var(--font-header-sans);
   --font-serif: var(--font-header-sans);
   --font-mono: var(--font-header-sans);
-  --font-heading: var(--font-header-sans);
+  --font-heading: var(--font-header-sans); */
+  /* --font-sans: var(--font-body-sans), var(--font-header-sans), sans-serif;
+  --font-serif: var(--font-display-serif), Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-heading: var(--font-display-serif), Georgia, serif; */
+  /* Unified Option 1 Typography: single clean sans-serif across the entire project */
+  --font-sans: var(--font-body-sans), var(--font-header-sans), sans-serif;
+  --font-serif: var(--font-body-sans), var(--font-header-sans), sans-serif;
+  --font-mono: var(--font-body-sans), var(--font-header-sans), sans-serif;
+  --font-heading: var(--font-body-sans), var(--font-header-sans), sans-serif;
   --font-header: var(--font-header-sans);
   --color-eyoliz-champagne: var(--eyoliz-champagne);
   --color-eyoliz-ivory: var(--eyoliz-ivory);
@@ -68,27 +77,18 @@
 }
 
 :root {
-  /* nilmukh — Clean White & Black theme.
-     Token names are kept (eyoliz-*) so existing components keep working;
-     the old "gold" tokens now map to black / greys. */
+  /* nilmukh — Clean White & Black theme (commented out for Warm Minimal theme).
   --eyoliz-champagne: #F5F5F5;
-  /* light grey surface */
   --eyoliz-ivory: #FFFFFF;
-  /* white surface */
   --eyoliz-beige: #E5E5E5;
-  /* soft grey border/fill */
   --eyoliz-gold: #111111;
-  /* primary accent = black */
   --eyoliz-gold-light: #525252;
-  /* mid grey highlight */
   --eyoliz-gold-dark: #000000;
-  /* pure black */
   --eyoliz-black: #111111;
   --eyoliz-charcoal: #262626;
   --eyoliz-white: #ffffff;
   --eyoliz-text-light: #FFFFFF;
   --eyoliz-text-muted: #6B6B6B;
-  /* neutral grey text */
   --eyoliz-pink: #F5F5F5;
   --eyoliz-pink-deep: #111111;
   --eyoliz-cream: #FAFAFA;
@@ -100,6 +100,31 @@
   --eyoliz-header-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   --eyoliz-announcement: #111111;
   --eyoliz-grid-border: #E8E8E8;
+  */
+
+  /* nilmukh — Warm Minimal theme (Palmonas-inspired: Crisp White, Warm Ivory, Charcoal & Champagne Gold) */
+  --eyoliz-champagne: #FAF7F2;
+  --eyoliz-ivory: #FFFFFF;
+  --eyoliz-beige: #EFE9DF;
+  --eyoliz-gold: #8C6830;
+  --eyoliz-gold-light: #D4AF67;
+  --eyoliz-gold-dark: #6E5023;
+  --eyoliz-black: #161616;
+  --eyoliz-charcoal: #262626;
+  --eyoliz-white: #ffffff;
+  --eyoliz-text-light: #FFFFFF;
+  --eyoliz-text-muted: #6B655E;
+  --eyoliz-pink: #FAF7F2;
+  --eyoliz-pink-deep: #161616;
+  --eyoliz-cream: #FDFBF7;
+  --eyoliz-mauve: #6B655E;
+  --eyoliz-glass: rgba(255, 255, 255, 0.94);
+  --eyoliz-glass-border: rgba(140, 104, 48, 0.14);
+  --eyoliz-glass-dark: rgba(22, 22, 22, 0.94);
+  --eyoliz-gold-glow: rgba(140, 104, 48, 0.18);
+  --eyoliz-header-shadow: 0 4px 16px rgba(22, 22, 22, 0.06);
+  --eyoliz-announcement: #161616;
+  --eyoliz-grid-border: #EFE9DF;
 
   --background: #ffffff;
   --foreground: #111111;
@@ -214,6 +239,8 @@
   }
 
   .site-heading {
+    /* @apply font-sans text-2xl font-semibold tracking-tight text-[#161616] sm:text-3xl lg:text-[32px] lg:leading-[1.2]; */
+    /* @apply font-serif text-2xl font-medium tracking-tight text-[#161616] sm:text-3xl lg:text-[34px] lg:leading-[1.18]; */
     @apply font-sans text-2xl font-semibold tracking-tight text-[#161616] sm:text-3xl lg:text-[32px] lg:leading-[1.2];
   }
 

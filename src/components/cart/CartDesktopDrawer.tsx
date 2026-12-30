@@ -3,7 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ShoppingBag, X } from "lucide-react";
+import {
+  NilmukhBagIcon as ShoppingBag,
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
 import { CartItemRow } from "@/components/cart/CartItemRow";
 import { CartStockConflictDialog } from "@/components/cart/CartStockConflictDialog";
 import { ProductCard } from "@/components/products/ProductCard";

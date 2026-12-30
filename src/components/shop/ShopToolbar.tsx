@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, X } from "lucide-react";
+import {
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
+import { ChevronDown } from "lucide-react";
 import type { ShopSortBy } from "@/lib/collectionRoutes";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";

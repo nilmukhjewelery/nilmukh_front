@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { AccountPageLayout } from "@/components/account/AccountPageLayout";
 import { CustomerAddressForm } from "@/components/account/CustomerAddressForm";
 import { useGetCustomerAddresses } from "@/hooks/useCustomerAddress";
@@ -72,7 +73,7 @@ prefetch={false}
         >
           {isLoading ? (
             <div className="flex justify-center py-12">
-              <Loader2 className="size-6 animate-spin text-eyoliz-gold-dark" />
+              <NilmukhLoader className="size-6 text-eyoliz-gold-dark"/>
             </div>
           ) : mode === "edit" && !editing ? (
             <p className="py-8 text-center text-sm text-eyoliz-black/50">

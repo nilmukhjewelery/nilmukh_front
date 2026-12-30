@@ -1,10 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useHeaderScroll } from "@/hooks/useHeaderScroll";
-import { ChevronDown, ChevronRight, Loader2, Menu, Search, X } from "lucide-react";
+import {
+  NilmukhChevronDownIcon as ChevronDown,
+  NilmukhChevronRightIcon as ChevronRight,
+  NilmukhMenuIcon as Menu,
+  NilmukhCloseIcon as X,
+} from "@/components/shared/NilmukhIcons";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -32,7 +38,7 @@ type NavItem = {
   hasChevron?: boolean;
 };
 
-const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
+/* const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
   { label: "New Arrivals", href: "/new-arrivals" },
   { label: "Best Sellers", href: "/shop?sort_by=best_seller" },
   { label: "Earrings", href: "/shop?category=earrings" },
@@ -41,10 +47,21 @@ const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
   { label: "Bracelets", href: "/shop?category=bracelets" },
   { label: "Gifting", href: "/shop?collection=gifting" },
   { label: "About Us", href: "/about" },
+]; */
+
+const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
+  { label: "New Arrivals", href: "/new-arrivals" },
+  { label: "Best Sellers", href: "/shop?sort_by=best_seller" },
+  { label: "Earrings", href: "/shop?category=earrings" },
+  { label: "Necklaces", href: "/shop?category=necklaces" },
+  { label: "Pendants", href: "/shop?category=pendants" },
+  { label: "Handwear / Bracelets", href: "/shop?category=bracelets" },
+  { label: "Gifting", href: "/shop?collection=gifting" },
+  { label: "About Us", href: "/about" },
 ];
 
 const SOCIAL_LINKS = [
-  { href: "https://www.instagram.com/nilmukh.jewels", label: "Instagram", icon: InstagramIcon },
+  { href: "https://www.instagram.com/nilmukh.jewellery?bqrl=MWNiNjJzdzd1cmE2eA==", label: "Instagram", icon: InstagramIcon },
   { href: "https://www.facebook.com/share/1VRMDfhWPv/?mibextid=wwXIfr", label: "Facebook", icon: FacebookIcon },
 ] as const;
 
@@ -155,7 +172,7 @@ function DesktopNav({ openType, onOpenType, onCloseType }: DesktopNavProps) {
           onClose={onCloseType}
         />
       ) : typesLoading ? (
-        <Loader2 className="mx-2 size-4 animate-spin text-neutral-400" />
+        <NilmukhLoader className="mx-2 size-4 text-neutral-400"/>
       ) : null}
     </nav>
   );
@@ -232,9 +249,14 @@ export function Header() {
       >
         {/* Top announcement strip */}
         <div className="bg-[#161616] px-4 py-1.5 text-center text-[11px] font-medium tracking-[0.08em] text-[#FAF7F2]">
-          <span>18k Gold Plated &amp; Anti-Tarnish Jewellery</span>
+          {/* <span>18k Gold Plated &amp; Anti-Tarnish Jewellery</span>
           <span className="mx-2 hidden text-[#D4AF67] sm:inline">•</span>
-          <span className="hidden sm:inline">Complimentary Insured Shipping Above ₹1,000</span>
+          <span className="hidden sm:inline">Complimentary Insured Shipping Above ₹1,000</span> */}
+          <span>Anti-Tarnish Stainless Steel</span>
+          <span className="mx-2 hidden text-[#D4AF67] sm:inline">•</span>
+          <span className="hidden sm:inline">Free Shipping Above ₹1,000</span>
+          <span className="mx-2 hidden text-[#D4AF67] md:inline">•</span>
+          <span className="hidden md:inline">Prepaid Orders Only</span>
         </div>
 
         <div className="border-b border-[#EFE9DF] bg-white">
@@ -255,20 +277,11 @@ export function Header() {
               </Link>
 
               {/* Wide search, left-aligned beside the logo */}
-              <div
-                className={cn(
-                  "w-full max-w-[660px] flex-1",
-                  "[&_*]:shadow-none",
-                  "[&_input]:h-11 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-[#E5E0D8]",
-                  "[&_input]:bg-[#FAF9F6] [&_input]:px-4 [&_input]:text-[14px] [&_input]:text-[#161616]",
-                  "[&_input]:outline-none [&_input]:placeholder:text-neutral-400",
-                  "[&_input:focus]:border-[#161616] [&_input:focus]:bg-white [&_input:focus]:ring-2 [&_input:focus]:ring-[#8C6830]/15",
-                )}
-              >
-                <HeaderSearchBar />
+              <div className="w-full max-w-[640px] flex-1">
+                <HeaderSearchBar inputClassName="h-10.5 text-[13.5px]" />
               </div>
 
-              <div className="ml-auto flex shrink-0 items-center gap-2.5 xl:gap-3.5">
+              <div className="ml-auto flex shrink-0 items-center gap-2 xl:gap-2.5">
                 <WishlistNavLink />
                 <AccountNavLink layout="icon" />
                 <CartNavLink />
@@ -314,7 +327,7 @@ export function Header() {
               <Suspense
                 fallback={
                   <div className="flex w-full items-center justify-center py-3">
-                    <Loader2 className="size-4 animate-spin text-neutral-400" />
+                    <NilmukhLoader className="size-4 text-neutral-400"/>
                   </div>
                 }
               >
@@ -400,8 +413,11 @@ export function Header() {
 
             <div className="space-y-3 border-t border-neutral-100 p-4 text-center">
               <SocialIcons />
-              <p className="text-[11px] text-neutral-500">
+              {/* <p className="text-[11px] text-neutral-500">
                 Min Order Amount ₹1,000 | All India Shipping
+              </p> */}
+              <p className="text-[11px] text-neutral-500">
+                Free Shipping Above ₹1,000 | Prepaid Orders Across India
               </p>
             </div>
           </div>

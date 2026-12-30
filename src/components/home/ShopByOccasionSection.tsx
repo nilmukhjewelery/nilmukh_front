@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import {
+  NilmukhArrowRightIcon as ArrowRight,
+} from "@/components/shared/NilmukhIcons";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 type OccasionItem = {
   id: string;

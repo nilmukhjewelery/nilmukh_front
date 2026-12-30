@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { NilmukhLoader } from "@/components/shared/NilmukhLoader";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, ExternalLink, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   PRODUCT_JEWEL_SHAPE,
@@ -113,7 +114,7 @@ export function OrderSuccessPageContent({ orderId }: OrderSuccessPageContentProp
   if (!hydrated || !isAuthenticated || isLoading) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center bg-eyoliz-ivory">
-        <Loader2 className="size-7 animate-spin text-eyoliz-gold-dark" />
+        <NilmukhLoader className="size-7 text-eyoliz-gold-dark"/>
       </div>
     );
   }
@@ -274,7 +275,7 @@ export function OrderSuccessPageContent({ orderId }: OrderSuccessPageContentProp
               )}
             >
               {openingReceipt ? (
-                <Loader2 className="size-3.5 animate-spin" />
+                <NilmukhLoader className="size-3.5"/>
               ) : (
                 <ExternalLink className="size-3.5" />
               )}
