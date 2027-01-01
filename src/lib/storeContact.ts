@@ -1,8 +1,8 @@
-export const STORE_PHONE_DISPLAY = "+91 63564 96735";
-export const STORE_PHONE_E164 = "916356496735";
+export const STORE_PHONE_DISPLAY = "+91 12345 67890";
+export const STORE_PHONE_E164 = "911234567890";
 
-export const STORE_PHONE_2_DISPLAY = "+91 70961 06918";
-export const STORE_PHONE_2_E164 = "917096106918";
+export const STORE_PHONE_2_DISPLAY = "+91 12345 67890";
+export const STORE_PHONE_2_E164 = "911234567890";
 
 export function buildWhatsAppSendUrl(options?: { text?: string }): string {
   const params = new URLSearchParams({ phone: STORE_PHONE_2_E164 });

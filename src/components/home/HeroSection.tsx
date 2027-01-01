@@ -11,7 +11,6 @@ import {
 import hero1 from "@/assets/Hero/Hero_1.webp";
 import hero2 from "@/assets/Hero/Hero_2.webp";
 import hero3 from "@/assets/Hero/Hero_3.webp";
-import hero4 from "@/assets/Hero/Hero_4.webp";
 import { cn } from "@/lib/utils";
 
 type HeroSlide = {
@@ -101,16 +100,6 @@ const SLIDES: HeroSlide[] = [
     primaryCtaHref: "/shop?category=necklaces",
     secondaryCtaText: "Shop Pendants",
     secondaryCtaHref: "/shop?category=pendants",
-  },
-  {
-    image: hero4,
-    eyebrow: "Just Arrived",
-    title: "New Season Icons",
-    subtitle: "Fresh imitation and Korean pieces crafted to stay tarnish-free.",
-    primaryCtaText: "Shop New Arrivals",
-    primaryCtaHref: "/new-arrivals",
-    secondaryCtaText: "View All",
-    secondaryCtaHref: "/shop",
   },
 ];
 

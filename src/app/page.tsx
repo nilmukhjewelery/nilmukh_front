@@ -49,7 +49,7 @@ export default function Home() {
       <TestimonialSection />
 
       {/* 9. Newsletter Signup */}
-      <NewsletterSection />
+      {/* <NewsletterSection /> */}
     </div>
   );
 }

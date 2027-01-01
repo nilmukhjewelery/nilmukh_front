@@ -20,7 +20,7 @@ export const DEFAULT_TITLE =
   "Nilmukh | Anti-Tarnish Stainless Steel & Korean Jewellery Online";
 
 export const DEFAULT_DESCRIPTION =
-  "Shop anti-tarnish stainless steel pendants, necklaces, Korean earrings, and everyday bracelets at Nilmukh. Skin-safe daily wear jewellery with free shipping above ₹1,000 across India.";
+  "Shop anti-tarnish stainless steel pendants, necklaces, Korean earrings, and everyday bracelets at Nilmukh. Skin-safe daily wear jewellery across India.";
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/logo.png`;
 

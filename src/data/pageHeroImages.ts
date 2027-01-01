@@ -2,7 +2,7 @@ import type { StaticImageData } from "next/image";
 import hero1 from "@/assets/Hero/Hero_1.webp";
 import hero2 from "@/assets/Hero/Hero_2.webp";
 import hero3 from "@/assets/Hero/Hero_3.webp";
-import hero4 from "@/assets/Hero/Hero_4.webp";
+import hero5 from "@/assets/Hero/Hero_5.webp";
 import type { CategorySlug } from "@/data/categoryPages";
 import { SUBCATEGORY_LABELS } from "@/data/categoryPages";
 
@@ -14,7 +14,7 @@ export type PageHeroConfig = {
 
 const CATEGORY_HEROES: Record<CategorySlug, PageHeroConfig> = {
   men: {
-    images: [hero4, hero3],
+    images: [hero5, hero3],
     alt: "Men's jewellery collection",
     ariaLabel: "Men's collection banner",
   },
@@ -24,7 +24,7 @@ const CATEGORY_HEROES: Record<CategorySlug, PageHeroConfig> = {
     ariaLabel: "Women's collection banner",
   },
   kids: {
-    images: [hero3, hero4],
+    images: [hero3, hero5],
     alt: "Kids jewellery collection",
     ariaLabel: "Kids collection banner",
   },
@@ -32,7 +32,7 @@ const CATEGORY_HEROES: Record<CategorySlug, PageHeroConfig> = {
 
 const SUBCATEGORY_HEROES: Partial<Record<string, PageHeroConfig>> = {
   "men/chains": {
-    images: [hero4],
+    images: [hero5],
     alt: "Men's chains collection",
     ariaLabel: "Men's chains banner",
   },
@@ -42,7 +42,7 @@ const SUBCATEGORY_HEROES: Partial<Record<string, PageHeroConfig>> = {
     ariaLabel: "Men's bracelets banner",
   },
   "men/rings": {
-    images: [hero4],
+    images: [hero5],
     alt: "Men's rings collection",
     ariaLabel: "Men's rings banner",
   },
@@ -62,14 +62,14 @@ const SUBCATEGORY_HEROES: Partial<Record<string, PageHeroConfig>> = {
     ariaLabel: "Women's earrings banner",
   },
   "kids/bracelets": {
-    images: [hero4],
+    images: [hero5],
     alt: "Kids bracelets collection",
     ariaLabel: "Kids bracelets banner",
   },
 };
 
 export const NEW_ARRIVALS_HERO: PageHeroConfig = {
-  images: [hero2, hero4, hero1],
+  images: [hero2, hero5, hero1],
   alt: "New arrivals jewellery collection",
   ariaLabel: "New arrivals banner",
 };

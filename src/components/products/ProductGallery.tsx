@@ -17,12 +17,14 @@ type ProductGalleryProps = {
   product: ProductDetail;
   className?: string;
   imageClassName?: string;
+  layout?: "carousel" | "editorial-grid";
 };
 
 export function ProductGallery({
   product,
   className,
   imageClassName,
+  layout = "carousel",
 }: ProductGalleryProps) {
   const router = useRouter();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -85,11 +87,13 @@ export function ProductGallery({
     );
   }, [product.images.length]);
 
+  const isEditorialGrid = layout === "editorial-grid";
+
   return (
     <div
       className={cn(
         "flex min-w-0 flex-col gap-3",
-        hasMultiple && "lg:flex-row lg:items-stretch lg:gap-3",
+        !isEditorialGrid && hasMultiple && "lg:flex-row lg:items-stretch lg:gap-3",
         className,
       )}
     >
@@ -146,9 +150,14 @@ export function ProductGallery({
             })}
           </div>
 
-          <span className="pointer-events-none absolute right-3 bottom-3 z-10 flex size-9 items-center justify-center rounded-full border border-eyoliz-beige/80 bg-eyoliz-white/90 text-eyoliz-black/55 shadow-sm">
-            <ZoomIn className="size-4" strokeWidth={1.5} />
+          <span className="pointer-events-none absolute right-3 bottom-3 z-10 flex size-8 items-center justify-center rounded-full border border-eyoliz-beige/80 bg-eyoliz-white/90 text-eyoliz-black/65 shadow-sm backdrop-blur-xs">
+            <ZoomIn className="size-3.5" strokeWidth={1.5} />
           </span>
+          {hasMultiple ? (
+            <span className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-full bg-eyoliz-black/70 px-2.5 py-1 text-[10px] font-medium tracking-[0.12em] text-eyoliz-white backdrop-blur-xs">
+              {activeIndex + 1} / {product.images.length}
+            </span>
+          ) : null}
         </div>
 
         {hasMultiple ? (
@@ -171,86 +180,130 @@ export function ProductGallery({
       </div>
 
       {/* Desktop */}
-      <Link 
-        prefetch={false} 
-        href={getProductFullImageViewHref(product.slug, activeIndex)}
-        aria-label="Open full screen image view"
-        className={cn(
-          "group relative order-1 hidden aspect-square w-full lg:max-h-[540px] overflow-hidden rounded-xl bg-[#FAF9F6] lg:order-2 lg:block",
-          "ring-1 ring-[#EFE9DF]",
-          imageClassName,
-        )}
-      >
-        <Image
-          src={activeImageSrc}
-          alt={imageAlt}
-          fill
-          sizes="(min-width: 1024px) 55vw, 100vw"
-          className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-          priority
-        />
-        <span className="absolute right-3 bottom-3 flex size-9 items-center justify-center rounded-full border border-eyoliz-beige/80 bg-eyoliz-white/90 text-eyoliz-black/55 shadow-sm transition-colors group-hover:border-eyoliz-gold/45 group-hover:text-eyoliz-gold-dark sm:right-4 sm:bottom-4">
-          <ZoomIn className="size-4" strokeWidth={1.5} />
-        </span>
-      </Link>
-
-      {hasMultiple ? (
+      {isEditorialGrid ? (
         <div
-          ref={thumbRailRef}
           className={cn(
-            "order-2 min-w-0 overflow-x-auto overscroll-x-none scroll-smooth eyoliz-scrollbar-hide pb-0.5 [-webkit-overflow-scrolling:touch]",
-            "lg:order-1 lg:w-[4.25rem] lg:shrink-0 lg:self-stretch lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain lg:pb-0 lg:pr-0.5",
+            "hidden lg:grid gap-2.5 xl:gap-3.5",
+            product.images.length === 1 ? "grid-cols-1" : "grid-cols-2",
           )}
-          aria-label="Product image thumbnails"
+          aria-label="Product gallery"
         >
-          <div
+          {product.images.map((img, i) => {
+            const src = resolveProductImageSrc(img);
+            return (
+              <Link
+                key={`${product.id}-editorial-${i}`}
+                prefetch={false}
+                href={getProductFullImageViewHref(product.slug, i)}
+                aria-label={`Open full screen image ${i + 1}`}
+                className={cn(
+                  "group relative block w-full overflow-hidden rounded-sm bg-[#FAF9F6] ring-1 ring-[#EFE9DF]/70 transition-colors duration-300 hover:ring-eyoliz-black/25",
+                  product.images.length === 1
+                    ? "mx-auto max-w-2xl aspect-[4/5]"
+                    : "aspect-[4/5]",
+                  imageClassName,
+                )}
+              >
+                <Image
+                  src={src}
+                  alt={`${imageAlt} — view ${i + 1}`}
+                  fill
+                  sizes={product.images.length === 1 ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1280px) 32vw, (min-width: 1024px) 30vw, 100vw"}
+                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  priority={i < 2}
+                  loading={i < 2 ? "eager" : "lazy"}
+                />
+                <span className="pointer-events-none absolute right-3 bottom-3 flex size-8 items-center justify-center rounded-full border border-eyoliz-beige/80 bg-eyoliz-white/95 text-eyoliz-black/70 opacity-0 shadow-sm transition-all duration-300 group-hover:opacity-100">
+                  <ZoomIn className="size-3.5" strokeWidth={1.5} />
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      ) : (
+        <>
+          <Link
+            prefetch={false}
+            href={getProductFullImageViewHref(product.slug, activeIndex)}
+            aria-label="Open full screen image view"
             className={cn(
-              "flex w-max min-w-full gap-2 px-0.5",
-              "lg:h-full lg:w-auto lg:min-w-0 lg:flex-col lg:gap-2 lg:px-0",
+              "group relative order-1 hidden aspect-square w-full lg:max-h-[540px] overflow-hidden rounded-xl bg-[#FAF9F6] lg:order-2 lg:block",
+              "ring-1 ring-[#EFE9DF]",
+              imageClassName,
             )}
           >
-            {product.images.map((img, i) => {
-              const imageSrc = resolveProductImageSrc(img);
-              const isActive = i === activeIndex;
+            <Image
+              src={activeImageSrc}
+              alt={imageAlt}
+              fill
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+              priority
+            />
+            <span className="absolute right-3 bottom-3 flex size-9 items-center justify-center rounded-full border border-eyoliz-beige/80 bg-eyoliz-white/90 text-eyoliz-black/55 shadow-sm transition-colors group-hover:border-eyoliz-gold/45 group-hover:text-eyoliz-gold-dark sm:right-4 sm:bottom-4">
+              <ZoomIn className="size-4" strokeWidth={1.5} />
+            </span>
+          </Link>
 
-              return (
-                <button
-                  key={i}
-                  ref={(el) => {
-                    thumbRefs.current[i] = el;
-                  }}
-                  type="button"
-                  onClick={() => scrollMainTo(i)}
-                  onMouseEnter={() => {
-                    if (window.matchMedia("(min-width: 1024px)").matches) {
-                      setActiveIndex(i);
-                    }
-                  }}
-                  aria-label={`View image ${i + 1}`}
-                  aria-current={isActive ? "true" : undefined}
-                  className={cn(
-                    "relative shrink-0 overflow-hidden rounded-lg bg-[#FAF9F6] transition-all duration-300",
-                    "size-16 sm:size-[4.5rem] lg:size-[3.75rem] xl:size-16",
-                    isActive
-                      ? "ring-2 ring-[#161616] shadow-sm"
-                      : "ring-1 ring-[#EFE9DF] opacity-75 hover:ring-[#8C6830]/50 hover:opacity-100",
-                  )}
-                >
-                  <Image
-                    src={imageSrc}
-                    alt={`${imageAlt} — view ${i + 1}`}
-                    fill
-                    sizes="72px"
-                    className="pointer-events-none object-cover object-center"
-                    loading="lazy"
-                    draggable={false}
-                  />
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      ) : null}
+          {hasMultiple ? (
+            <div
+              ref={thumbRailRef}
+              className={cn(
+                "order-2 min-w-0 overflow-x-auto overscroll-x-none scroll-smooth eyoliz-scrollbar-hide pb-0.5 [-webkit-overflow-scrolling:touch]",
+                "lg:order-1 lg:w-[4.25rem] lg:shrink-0 lg:self-stretch lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-y-contain lg:pb-0 lg:pr-0.5",
+              )}
+              aria-label="Product image thumbnails"
+            >
+              <div
+                className={cn(
+                  "flex w-max min-w-full gap-2 px-0.5",
+                  "lg:h-full lg:w-auto lg:min-w-0 lg:flex-col lg:gap-2 lg:px-0",
+                )}
+              >
+                {product.images.map((img, i) => {
+                  const imageSrc = resolveProductImageSrc(img);
+                  const isActive = i === activeIndex;
+
+                  return (
+                    <button
+                      key={i}
+                      ref={(el) => {
+                        thumbRefs.current[i] = el;
+                      }}
+                      type="button"
+                      onClick={() => scrollMainTo(i)}
+                      onMouseEnter={() => {
+                        if (window.matchMedia("(min-width: 1024px)").matches) {
+                          setActiveIndex(i);
+                        }
+                      }}
+                      aria-label={`View image ${i + 1}`}
+                      aria-current={isActive ? "true" : undefined}
+                      className={cn(
+                        "relative shrink-0 overflow-hidden rounded-lg bg-[#FAF9F6] transition-all duration-300",
+                        "size-16 sm:size-[4.5rem] lg:size-[3.75rem] xl:size-16",
+                        isActive
+                          ? "ring-2 ring-[#161616] shadow-sm"
+                          : "ring-1 ring-[#EFE9DF] opacity-75 hover:ring-[#8C6830]/50 hover:opacity-100",
+                      )}
+                    >
+                      <Image
+                        src={imageSrc}
+                        alt={`${imageAlt} — view ${i + 1}`}
+                        fill
+                        sizes="72px"
+                        className="pointer-events-none object-cover object-center"
+                        loading="lazy"
+                        draggable={false}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+        </>
+      )}
     </div>
   );
 }

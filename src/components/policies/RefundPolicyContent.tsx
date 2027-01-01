@@ -228,9 +228,6 @@ export function RefundPolicyContent() {
                 viralimitation@gmail.com
               </Link>
             </p> */}
-            <p className="text-xs leading-relaxed text-eyoliz-black/60">
-              Address: Imitation Market, Sant Kabir Road, Rajkot - 360003, Gujarat, India
-            </p>
           </PolicyContactCard>
         </PolicyAccordionItem>
       </Accordion>

@@ -6,9 +6,7 @@ import { NilmukhStarIcon as Star } from "@/components/shared/NilmukhIcons";
 import hero1 from "@/assets/Hero/Hero_1.webp";
 import hero2 from "@/assets/Hero/Hero_2.webp";
 import hero3 from "@/assets/Hero/Hero_3.webp";
-import hero4 from "@/assets/Hero/Hero_4.webp";
-import womenNecklace from "@/assets/products/women/women_necklace_1.webp";
-import menBracelet from "@/assets/products/men/men_bracelet_1.jpg";
+import hero5 from "@/assets/Hero/Hero_5.webp";
 import { InstagramIcon } from "@/components/shared/SocialIcons";
 
 type Testimonial = {
@@ -109,11 +107,9 @@ const TESTIMONIALS: Testimonial[] = [
 
 const INSTAGRAM_SHOTS = [
   { id: "1", image: hero2, handle: "@priya_sharma", tag: "Korean Edit" },
-  { id: "2", image: womenNecklace, handle: "@ananya.r", tag: "Daily Layer" },
+  { id: "2", image: hero5, handle: "@ananya.r", tag: "Daily Layer" },
   { id: "3", image: hero3, handle: "@sneha_k", tag: "Minimalist Gold" },
   { id: "4", image: hero1, handle: "@meera.style", tag: "Everyday Stack" },
-  { id: "5", image: menBracelet, handle: "@kavya.n", tag: "Handwear" },
-  { id: "6", image: hero4, handle: "@nilmukh.jewellery", tag: "New Arrivals" },
 ];
 
 export function TestimonialSection() {
@@ -170,57 +166,6 @@ export function TestimonialSection() {
           ))}
         </div>
 
-        {/* As Seen on You / Social Proof Grid */}
-        <div className="mt-7 sm:mt-9">
-          <div className="mb-5 flex flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
-            <div>
-              {/* <p className="site-eyebrow">
-                #NilmukhJewels
-              </p> */}
-              <h3 className="font-serif text-xl sm:text-2xl text-[#161616]">
-                {/* As Seen on You */}
-                Styled by You
-              </h3>
-            </div>
-            <a
-              href="https://www.instagram.com/nilmukh.jewellery?bqrl=MWNiNjJzdzd1cmE2eA=="
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#161616] uppercase transition-colors hover:text-[#8C6830]"
-            >
-              <InstagramIcon className="size-3.5" />
-              <span>Follow @nilmukh.jewellery</span>
-            </a>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 sm:gap-3.5">
-            {INSTAGRAM_SHOTS.map((shot) => (
-              <a
-                key={shot.id}
-                href="https://www.instagram.com/nilmukh.jewellery?bqrl=MWNiNjJzdzd1cmE2eA=="
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative aspect-square overflow-hidden rounded-md bg-[#EDE5D8]"
-              >
-                <Image
-                  src={shot.image}
-                  alt={shot.tag}
-                  fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
-                  className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-2.5 text-white">
-                  <span className="text-[9px] font-medium tracking-wide text-[#D4AF67]">
-                    {shot.tag}
-                  </span>
-                  <span className="text-[11px] font-semibold truncate">
-                    {shot.handle}
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

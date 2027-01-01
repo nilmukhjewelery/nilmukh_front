@@ -3,11 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { createPortal } from "react-dom";
+import { Minus, Plus } from "lucide-react";
 import {
   NilmukhEyeIcon as Eye,
   NilmukhHeartIcon as Heart,
-  NilmukhBagIcon as ShoppingBag,
   NilmukhStarIcon as Star,
 } from "@/components/shared/NilmukhIcons";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
@@ -40,12 +39,7 @@ const ProductQuickViewModal = dynamic(
   { ssr: false },
 );
 
-const TOAST_HALF_WIDTH = 76;
-const VIEWPORT_EDGE_MARGIN = 12;
-const TOAST_MS = 1450;
 const ADD_DEBOUNCE_MS = 450;
-
-type CartToast = { id: number; x: number; y: number };
 
 type ProductCardProps = {
   product: Product;
@@ -59,17 +53,18 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
   const [isHovering, setIsHovering] = useState(false);
   const [canHoverSwap, setCanHoverSwap] = useState(false);
   const [quickViewOpen, setQuickViewOpen] = useState(false);
-  const [pendingAdds, setPendingAdds] = useState(0);
-  const [cartToasts, setCartToasts] = useState<CartToast[]>([]);
-  const toastIdRef = useRef(0);
-  const addButtonRef = useRef<HTMLButtonElement>(null);
-  const pendingAddsRef = useRef(0);
+  const [pendingDelta, setPendingDelta] = useState(0);
+  const addControlRef = useRef<HTMLDivElement>(null);
+  const imageFrameRef = useRef<HTMLDivElement>(null);
+  const pendingDeltaRef = useRef(0);
+  const cartQtyRef = useRef(0);
   const addDebounceRef = useRef<number | null>(null);
 
-  const { addToCart, getQuantity } = useCart();
+  const { addToCart, updateQuantity, getQuantity } = useCart();
   const { isWishlisted, toggleWishlist } = useWishlist();
   const wishlisted = isWishlisted(product.id);
   const cartQty = getQuantity(product.id);
+  cartQtyRef.current = cartQty;
 
   // Image swap on hover is desktop only.
   useEffect(() => {
@@ -87,8 +82,8 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
   }, []);
 
   useEffect(() => {
-    setPendingAdds(0);
-    pendingAddsRef.current = 0;
+    setPendingDelta(0);
+    pendingDeltaRef.current = 0;
   }, [cartQty]);
 
   useEffect(() => {
@@ -106,8 +101,11 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
   const isCarousel = layout === "carousel";
   const isList = layout === "list";
   const isOutOfStock = !product.inStock;
-  const displayQty = cartQty + pendingAdds;
-  const tag = isOutOfStock ? "Sold out" : product.badge;
+  const displayQty = Math.max(0, cartQty + pendingDelta);
+  const isAtMaxStock =
+    typeof product.availableStock === "number" &&
+    product.availableStock > 0 &&
+    displayQty >= product.availableStock;
 
   const discount =
     product.originalPrice > product.price
@@ -129,78 +127,85 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
   };
 
   const spawnAddEffect = () => {
-    const rect = addButtonRef.current?.getBoundingClientRect();
-    if (!rect) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return;
 
-    const min = VIEWPORT_EDGE_MARGIN + TOAST_HALF_WIDTH;
-    const x = Math.min(Math.max(rect.left + rect.width / 2, min), window.innerWidth - min);
-    const y = rect.top + rect.height / 2;
+    // 1. Subtle tactile "pick-up" settle on the product image
+    imageFrameRef.current?.animate(
+      [
+        { transform: "scale(1)" },
+        { transform: "scale(0.98)", offset: 0.45 },
+        { transform: "scale(1)" },
+      ],
+      { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
 
-    // Fly-to-cart thumbnail: pick the first actually visible cart icon (fixes mobile hitting hidden desktop header)
-    /* const cartEl =
-      document.querySelector('[aria-label*="cart" i]') ?? document.querySelector('a[href="/cart"]'); */
+    // 2. Crisp spring-pop on the + / quantity stepper pill
+    addControlRef.current?.animate(
+      [
+        { transform: "scale(0.92)" },
+        { transform: "scale(1.06)", offset: 0.55 },
+        { transform: "scale(1)" },
+      ],
+      { duration: 260, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" },
+    );
+
+    // 3. Clean, snappy bounce on the visible cart icon
     const cartEl = Array.from(
       document.querySelectorAll('[aria-label*="cart" i], a[href="/cart"]'),
     ).find((el) => {
       const r = el.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
     });
-    const cartRect = cartEl?.getBoundingClientRect();
-    if (cartRect) {
-      const flyer = document.createElement("div");
-      const size = 56;
-      const startX = rect.left + rect.width / 2 - size / 2;
-      const startY = y - size / 2;
-      const endX = cartRect.left + cartRect.width / 2 - size / 2;
-      const endY = cartRect.top + cartRect.height / 2 - size / 2;
-      Object.assign(flyer.style, {
-        position: "fixed",
-        left: `${startX}px`,
-        top: `${startY}px`,
-        width: `${size}px`,
-        height: `${size}px`,
-        borderRadius: "10px",
-        background: `#FAF7F2 url("${resolveProductImageSrc(product.images[0])}") center / cover`,
-        border: "1.5px solid #D4AF67",
-        boxShadow: "0 10px 28px rgba(22,22,22,0.28)",
-        zIndex: "9999",
-        pointerEvents: "none",
-        transition: "transform 950ms cubic-bezier(0.22, 1, 0.36, 1), opacity 950ms ease",
-      });
-      document.body.appendChild(flyer);
-      requestAnimationFrame(() => {
-        flyer.style.transform = `translate3d(${endX - startX}px, ${endY - startY}px, 0) scale(0.25)`;
-        flyer.style.opacity = "0.25";
-      });
-      window.setTimeout(() => flyer.remove(), 1000);
-    }
-
-    const id = ++toastIdRef.current;
-    setCartToasts((prev) => [...prev, { id, x, y }]);
-    window.setTimeout(() => setCartToasts((prev) => prev.filter((t) => t.id !== id)), TOAST_MS);
+    cartEl?.animate(
+      [
+        { transform: "scale(1)" },
+        { transform: "scale(1.18)", offset: 0.45 },
+        { transform: "scale(1)" },
+      ],
+      { duration: 280, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" },
+    );
   };
 
-  const flushPendingAdds = useCallback(async () => {
-    const qty = pendingAddsRef.current;
-    if (qty < 1) return;
+  const flushPendingDelta = useCallback(async () => {
+    const delta = pendingDeltaRef.current;
+    if (delta === 0) return;
     const boxQty = product.defaultBoxQty;
-    const added = await addToCart(product, qty, boxQty ? { boxQuantity: boxQty } : undefined);
-    if (!added) {
-      pendingAddsRef.current = 0;
-      setPendingAdds(0);
+    if (delta > 0) {
+      const added = await addToCart(product, delta, boxQty ? { boxQuantity: boxQty } : undefined);
+      if (!added) {
+        pendingDeltaRef.current = 0;
+        setPendingDelta(0);
+      }
+      return;
     }
-  }, [addToCart, product]);
+    const targetQty = Math.max(0, cartQtyRef.current + delta);
+    await updateQuantity(product.id, targetQty, boxQty ? boxQty : undefined);
+    pendingDeltaRef.current = 0;
+    setPendingDelta(0);
+  }, [addToCart, product, updateQuantity]);
 
-  const handleAddToCart = () => {
-    if (isOutOfStock) return;
-    pendingAddsRef.current += 1;
-    setPendingAdds(pendingAddsRef.current);
-    spawnAddEffect();
+  const scheduleFlush = () => {
     if (addDebounceRef.current != null) window.clearTimeout(addDebounceRef.current);
     addDebounceRef.current = window.setTimeout(() => {
       addDebounceRef.current = null;
-      void flushPendingAdds();
+      void flushPendingDelta();
     }, ADD_DEBOUNCE_MS);
+  };
+
+  const handleIncrement = () => {
+    if (isOutOfStock || isAtMaxStock) return;
+    pendingDeltaRef.current += 1;
+    setPendingDelta(pendingDeltaRef.current);
+    spawnAddEffect();
+    scheduleFlush();
+  };
+
+  const handleDecrement = () => {
+    if (displayQty <= 0) return;
+    pendingDeltaRef.current -= 1;
+    setPendingDelta(pendingDeltaRef.current);
+    scheduleFlush();
   };
 
   const renderImage = (imageStyle?: CSSProperties, shouldSuppressClick?: () => boolean) => (
@@ -264,27 +269,24 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
   );
 
   const details = (
-    <Link {...linkProps} className="block min-w-0">
-      {/* <h3 className="line-clamp-2 min-h-[2.7em] text-[13.5px] leading-[1.35] text-[#161616] hover:text-[#8C6830] sm:text-[15px]">
-        {product.name}
-      </h3> */}
-      <h3 className="line-clamp-2 text-[13.5px] font-medium leading-[1.3] text-[#161616] transition-colors hover:text-[#8C6830] sm:text-[14.5px]">
+    <Link {...linkProps} className="block min-w-0 flex-1">
+      <h3 className="line-clamp-2 text-[13px] font-medium leading-[1.3] text-[#161616] transition-colors hover:text-[#8C6830] sm:text-[14.5px]">
         {product.name}
       </h3>
-      <div className="mt-1 flex items-center justify-between gap-2">
-        <div className="flex flex-wrap items-baseline gap-x-1.5">
-          <span className="text-[15px] font-semibold text-[#161616] sm:text-[16px]">
-            {formatPrice(product.price)}
-          </span>
-          {discount > 0 ? (
-            <>
-              <span className="text-[11.5px] text-[#9A9288] line-through">
-                {formatPrice(product.originalPrice)}
-              </span>
-              <span className="text-[11.5px] font-semibold text-[#8C6830]">{discount}% off</span>
-            </>
-          ) : null}
-        </div>
+      <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+        <span className="text-[14px] font-semibold text-[#161616] sm:text-[15.5px]">
+          {formatPrice(product.price)}
+        </span>
+        {discount > 0 ? (
+          <>
+            <span className="text-[11px] text-[#9A9288] line-through sm:text-[11.5px]">
+              {formatPrice(product.originalPrice)}
+            </span>
+            <span className="text-[11px] font-semibold text-[#8C6830] sm:text-[11.5px]">
+              {discount}% off
+            </span>
+          </>
+        ) : null}
         {product.rating > 0 ? (
           <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-medium text-[#6B655E]">
             <Star className="size-3 fill-[#D4AF67] text-[#D4AF67]" />
@@ -292,37 +294,65 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
           </span>
         ) : null}
       </div>
-      {/* <p className="mt-0.5 truncate text-[11px] text-[#6B655E]">
-        Waterproof • Free Size
-      </p> */}
     </Link>
   );
 
   const addButton = (
-    <button
-      ref={addButtonRef}
-      type="button"
-      onClick={handleAddToCart}
-      disabled={isOutOfStock}
-      className={cn(
-        /* "mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-full border text-[12.5px] font-medium transition-colors sm:h-11", */
-        "mt-2.5 flex h-9 w-full items-center justify-center gap-2 rounded-full border text-[12px] font-medium transition-colors sm:h-10",
-        isOutOfStock
-          ? "cursor-not-allowed border-[#E5DED0] bg-[#F5F1E8] text-[#9A9288]"
-          : "border-[#161616] text-[#161616] hover:bg-[#161616] hover:text-white active:scale-[0.98]",
-      )}
-    >
-      <ShoppingBag className="size-4" strokeWidth={1.75} />
-      {isOutOfStock ? "Sold out" : "Add to bag"}
-      {!isOutOfStock && displayQty > 0 ? (
+    <div ref={addControlRef} className="shrink-0">
+      {isOutOfStock ? (
         <span
-          key={displayQty}
-          className="inline-flex size-5 items-center justify-center rounded-full bg-[#D4AF67] text-[10px] font-bold text-[#161616] animate-in zoom-in-50"
+          aria-disabled="true"
+          className="inline-flex h-8 cursor-not-allowed items-center justify-center rounded-full border border-[#E5DED0] bg-[#F5F1E8] px-2.5 text-[11px] font-medium text-[#9A9288] sm:h-9 sm:px-3 sm:text-[12px]"
         >
-          {displayQty}
+          Sold out
         </span>
-      ) : null}
-    </button>
+      ) : displayQty > 0 ? (
+        <div
+          role="group"
+          aria-label={`${product.name} quantity`}
+          className="inline-flex h-8 items-center rounded-full border border-[#161616] bg-white text-[#161616] sm:h-9"
+        >
+          <button
+            type="button"
+            onClick={handleDecrement}
+            aria-label={`Decrease ${product.name} quantity`}
+            className="flex h-full w-7 items-center justify-center text-[#161616]/75 transition-colors hover:text-[#8C6830] active:scale-90 sm:w-8"
+          >
+            <Minus className="size-3 sm:size-3.5" strokeWidth={2} />
+          </button>
+          <span
+            key={displayQty}
+            aria-live="polite"
+            className="min-w-[18px] text-center text-[12px] font-semibold tabular-nums text-[#161616] sm:min-w-[22px] sm:text-[12.5px]"
+          >
+            {displayQty}
+          </span>
+          <button
+            type="button"
+            onClick={handleIncrement}
+            disabled={isAtMaxStock}
+            aria-label={`Increase ${product.name} quantity`}
+            className={cn(
+              "flex h-full w-7 items-center justify-center transition-colors sm:w-8",
+              isAtMaxStock
+                ? "cursor-not-allowed text-[#9A9288]"
+                : "text-[#161616]/75 hover:text-[#8C6830] active:scale-90",
+            )}
+          >
+            <Plus className="size-3 sm:size-3.5" strokeWidth={2} />
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={handleIncrement}
+          aria-label={`Add ${product.name} to bag`}
+          className="inline-flex size-8 items-center justify-center rounded-full bg-[#161616] text-white shadow-sm transition-all hover:bg-[#8C6830] active:scale-90 sm:size-9"
+        >
+          <Plus className="size-4" strokeWidth={2.1} />
+        </button>
+      )}
+    </div>
   );
 
   return (
@@ -337,6 +367,7 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
         )}
       >
         <div
+          ref={imageFrameRef}
           className={cn(
             "relative aspect-[4/5] shrink-0 overflow-hidden rounded-2xl bg-[#FAF7F2]",
             isList ? "w-32 self-start sm:w-48" : "w-full",
@@ -355,12 +386,6 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
           ) : (
             renderImage()
           )}
-
-          {tag ? (
-            <span className="pointer-events-none absolute left-2 top-2 z-20 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-medium text-[#161616]">
-              {tag}
-            </span>
-          ) : null}
 
           {!isList && wishlistButton("absolute right-3 top-3 z-20")}
 
@@ -395,15 +420,23 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
         <div
           className={cn(
             "flex min-w-0 flex-1 flex-col justify-between",
-            /* isList ? "py-1" : "px-1 pt-3", */
             isList ? "py-1" : "px-1 pt-2.5",
           )}
         >
-          <div className="flex items-start justify-between gap-3">
-            {details}
-            {isList && wishlistButton("border border-[#EDE6D8]")}
-          </div>
-          <div className={cn(isList && "max-w-xs")}>{addButton}</div>
+          {isList ? (
+            <>
+              <div className="flex items-start justify-between gap-3">
+                {details}
+                {wishlistButton("border border-[#EDE6D8]")}
+              </div>
+              <div className="mt-2.5 flex items-center justify-end">{addButton}</div>
+            </>
+          ) : (
+            <div className="flex items-center justify-between gap-2 sm:gap-3">
+              {details}
+              {addButton}
+            </div>
+          )}
         </div>
       </article>
 
@@ -414,23 +447,6 @@ export function ProductCard({ product, index = 0, layout = "carousel" }: Product
           onOpenChange={setQuickViewOpen}
         />
       )}
-
-      {cartToasts.length > 0 &&
-        createPortal(
-          <div className="pointer-events-none fixed inset-0 z-[150]">
-            {cartToasts.map((toast) => (
-              <div
-                key={toast.id}
-                style={{ top: toast.y - 20, left: toast.x - TOAST_HALF_WIDTH }}
-                className="absolute flex items-center gap-1.5 rounded-full bg-[#161616] px-3.5 py-1.5 text-xs font-medium text-white shadow-xl animate-in fade-in slide-in-from-bottom-2"
-              >
-                <ShoppingBag className="size-3.5 text-[#D4AF67]" />
-                <span>Added to bag</span>
-              </div>
-            ))}
-          </div>,
-          document.body,
-        )}
     </>
   );
 }   

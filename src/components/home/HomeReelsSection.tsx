@@ -9,9 +9,7 @@ import { ChevronLeft, Play } from "lucide-react";
 import hero1 from "@/assets/Hero/Hero_1.webp";
 import hero2 from "@/assets/Hero/Hero_2.webp";
 import hero3 from "@/assets/Hero/Hero_3.webp";
-import hero4 from "@/assets/Hero/Hero_4.webp";
-import womenNecklace from "@/assets/products/women/women_necklace_1.webp";
-import menBracelet from "@/assets/products/men/men_bracelet_1.jpg";
+import hero5 from "@/assets/Hero/Hero_5.webp";
 import { InstagramIcon } from "@/components/shared/SocialIcons";
 import { ReelViewerModal } from "@/components/home/ReelViewerModal";
 import { cn } from "@/lib/utils";
@@ -28,11 +26,9 @@ type ReelItem = {
 
 const REELS: ReelItem[] = [
   { id: "1", title: "Bridal glow edit", tag: "Bridal", views: "24.8K", image: hero2 },
-  { id: "2", title: "Everyday sparkle", tag: "Daily Wear", views: "18.2K", image: womenNecklace },
+  { id: "2", title: "Everyday sparkle", tag: "Daily Wear", views: "18.2K", image: hero5 },
   { id: "3", title: "Temple classics", tag: "Temple", views: "31.5K", image: hero3 },
   { id: "4", title: "Festive stacks", tag: "Festive", views: "22.1K", image: hero1 },
-  { id: "5", title: "Men's statement", tag: "Men", views: "12.4K", image: menBracelet },
-  { id: "6", title: "New drop styling", tag: "New In", views: "27.9K", image: hero4 },
 ];
 
 export function HomeReelsSection() {

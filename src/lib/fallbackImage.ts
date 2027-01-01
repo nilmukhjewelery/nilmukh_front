@@ -1,4 +1,4 @@
-import notFoundImage from "@/assets/notfound/not_found.webp";
+import notFoundImage from "@/assets/notfound/not_found.jpg";
 
 export const FALLBACK_PRODUCT_IMAGE_SRC = notFoundImage.src;
 

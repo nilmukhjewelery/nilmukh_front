@@ -436,20 +436,21 @@ prefetch={false}
        
         </nav>
 
-        {/* Hero — gallery sticky on tablet+ while purchase column scrolls */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8 lg:gap-12 md:items-start">
-          <div className="min-w-0 -mx-4 sm:mx-0 md:col-span-7 md:sticky md:top-24 md:self-start md:z-10">
+        {/* Editorial 2-col gallery on desktop + sticky purchase column; swipeable carousel on mobile/tablet */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-10 xl:gap-12">
+          <div className="min-w-0 -mx-4 sm:mx-0 lg:col-span-7 xl:col-span-8">
             <ProductGallery
               product={product}
-              imageClassName="bg-eyoliz-ivory shadow-none sm:bg-eyoliz-white sm:shadow-[0_12px_40px_rgba(22,22,22,0.08)] sm:ring-eyoliz-beige/60"
+              layout="editorial-grid"
+              imageClassName="bg-eyoliz-ivory shadow-none sm:bg-[#FAF9F6]"
             />
           </div>
 
-          <div className="min-w-0 md:col-span-5">
-            <div className="mb-3 flex items-start justify-between gap-3 lg:hidden">
+          <div className="min-w-0 lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto eyoliz-scrollbar-hide lg:pr-1">
+            <div className="mb-2 flex items-start justify-between gap-3 lg:hidden">
               <div className="min-w-0 flex-1">
                 {product.category ? (
-                  <p className="mb-1 text-[10px] font-semibold tracking-[0.2em] text-eyoliz-pink-deep uppercase sm:text-[11px]">
+                  <p className="mb-1 text-[10px] font-medium tracking-[0.22em] text-eyoliz-black/55 uppercase sm:text-[11px]">
                     {product.category}
                   </p>
                 ) : null}
@@ -464,65 +465,67 @@ prefetch={false}
               />
             </div>
             {product.category ? (
-              <p className="hidden text-[10px] font-semibold tracking-[0.2em] text-eyoliz-pink-deep uppercase lg:mt-3 lg:block sm:text-[11px]">
+              <p className="hidden text-[10px] font-medium tracking-[0.22em] text-eyoliz-black/55 uppercase lg:block sm:text-[11px]">
                 {product.category}
               </p>
             ) : null}
 
             <div className="mt-1 hidden items-start justify-between gap-3 lg:mt-1.5 lg:flex">
-              <h1 className="min-w-0 flex-1 font-sans text-2xl font-semibold leading-tight text-eyoliz-black sm:text-3xl lg:text-[2.15rem]">
+              <h1 className="min-w-0 flex-1 font-serif text-2xl leading-[1.2] tracking-tight text-eyoliz-black lg:text-[1.75rem] xl:text-[1.9rem]">
                 {product.name}
               </h1>
               <ShareProductButton
                 title={product.name}
                 description={product.shortDescription}
-                className="mt-1"
+                className="mt-0.5 shrink-0"
               />
             </div>
             {product.reviews > 0 ? (
-              <div className="mt-2 flex flex-wrap items-center gap-3">
-                <StarRating rating={product.rating} />
-                <span className="text-xs text-eyoliz-black/50 sm:text-sm">
+              <div className="mt-2 flex flex-wrap items-center gap-2.5">
+                <StarRating rating={product.rating} size="sm" />
+                <span className="text-xs text-eyoliz-black/55">
                   {product.rating.toFixed(1)} · {product.reviews}{" "}
                   {product.reviews === 1 ? "review" : "reviews"}
                 </span>
               </div>
             ) : null}
 
-            <div className="mt-3 flex flex-wrap items-end gap-2 sm:mt-4 lg:mt-5">
-              <p className="font-sans text-2xl font-semibold text-eyoliz-black sm:text-3xl lg:text-[2rem]">
+            <div className="mt-3 flex flex-wrap items-baseline gap-2.5 sm:mt-4">
+              <p className="font-sans text-xl font-medium tracking-wide text-eyoliz-black sm:text-2xl">
                 {formatPrice(displayPrice)}
               </p>
               {hasDiscount ? (
                 <>
-                  <p className="pb-1 text-lg text-eyoliz-black/35 line-through">
+                  <p className="text-sm text-eyoliz-black/40 line-through sm:text-base">
                     {formatPrice(product.originalPrice)}
                   </p>
-                  <span className="mb-1 rounded-full bg-eyoliz-champagne px-3 py-1 text-xs font-semibold text-eyoliz-gold-dark">
+                  <span className="rounded-sm bg-eyoliz-champagne px-2 py-0.5 text-[11px] font-semibold tracking-wider text-eyoliz-gold-dark uppercase">
                     Save {discount}%
                   </span>
                 </>
               ) : null}
             </div>
-            <p className="mt-1 text-xs text-eyoliz-black/55">
-              Inclusive of all taxes • Prepaid checkout only (UPI, Cards &amp; Net Banking)
+            <p className="mt-1 text-[11px] text-eyoliz-black/50">
+              Inclusive of all taxes · Prepaid checkout (UPI, Cards &amp; Net Banking)
             </p>
 
-            <div className="eyoliz-gold-line mt-4 h-px w-full opacity-50" />
+            <div className="mt-4 h-px w-full bg-eyoliz-beige/70" />
 
-            <p className="mt-4 text-sm leading-relaxed text-eyoliz-black/70 sm:text-[15px] sm:leading-7">
+            <p className="mt-4 text-[13.5px] leading-relaxed text-eyoliz-black/75 sm:text-sm sm:leading-6">
               {product.shortDescription}
             </p>
 
             {/* Highlights */}
-            <ul className="mt-4 space-y-1.5">
-              {product.highlights.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-sm text-eyoliz-black/65">
-                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-eyoliz-gold" />
-                  {point}
-                </li>
-              ))}
-            </ul>
+            {product.highlights.length > 0 ? (
+              <ul className="mt-3.5 space-y-1.5">
+                {product.highlights.map((point) => (
+                  <li key={point} className="flex items-start gap-2.5 text-[13px] text-eyoliz-black/65">
+                    <span className="mt-2 size-1 shrink-0 rounded-full bg-eyoliz-gold-dark" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
 
             {/* Wholesale box picker commented out for retail-first storefront
             <ProductBoxOptionPicker
@@ -750,7 +753,7 @@ prefetch={false}
             </div>
 
             {/* Compact 1-row Trust Strip (mobile & desktop) */}
-            <div className="mt-4 grid grid-cols-3 gap-1.5 sm:mt-5 sm:gap-2.5">
+            <div className="mt-5 grid grid-cols-3 gap-2 border-y border-eyoliz-beige/70 py-3">
               {[
                 { icon: Truck, label: "Free shipping ₹1,000+" },
                 { icon: ShieldCheck, label: "Anti-tarnish & skin safe" },
@@ -758,10 +761,10 @@ prefetch={false}
               ].map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  className="flex flex-col items-center justify-center gap-1.5 rounded-lg border border-eyoliz-beige/70 bg-[#FAF7F2]/60 px-2 py-2.5 text-center sm:flex-row sm:justify-start sm:gap-2 sm:px-3 sm:text-left"
+                  className="flex flex-col items-center justify-center gap-1.5 text-center sm:flex-row sm:justify-start sm:gap-2 sm:text-left"
                 >
-                  <Icon className="size-4 shrink-0 text-eyoliz-gold-dark" strokeWidth={1.5} />
-                  <span className="text-[10.5px] font-medium leading-tight text-eyoliz-black/80 sm:text-xs">
+                  <Icon className="size-3.5 shrink-0 text-eyoliz-gold-dark" strokeWidth={1.5} />
+                  <span className="text-[10.5px] font-medium leading-tight text-eyoliz-black/75 sm:text-[11px]">
                     {label}
                   </span>
                 </div>
@@ -769,7 +772,7 @@ prefetch={false}
             </div>
 
             {/* Inline Expand / Collapse: Specifications, Material Care & Shipping/Return Policy */}
-            <Accordion type="multiple" className="mt-4 w-full border-t border-eyoliz-beige/80" defaultValue={["shipping-returns"]}>
+            <Accordion type="multiple" className="mt-1 w-full" defaultValue={["shipping-returns"]}>
               {product.specifications.length > 0 ? (
                 <AccordionItem value="specifications" className="border-eyoliz-beige/80">
                   <AccordionTrigger className="py-3.5 text-xs font-semibold tracking-[0.12em] text-eyoliz-black uppercase hover:no-underline">

@@ -254,8 +254,6 @@ export function Header() {
           <span className="hidden sm:inline">Complimentary Insured Shipping Above ₹1,000</span> */}
           <span>Anti-Tarnish Stainless Steel</span>
           <span className="mx-2 hidden text-[#D4AF67] sm:inline">•</span>
-          <span className="hidden sm:inline">Free Shipping Above ₹1,000</span>
-          <span className="mx-2 hidden text-[#D4AF67] md:inline">•</span>
           <span className="hidden md:inline">Prepaid Orders Only</span>
         </div>
 
@@ -417,7 +415,7 @@ export function Header() {
                 Min Order Amount ₹1,000 | All India Shipping
               </p> */}
               <p className="text-[11px] text-neutral-500">
-                Free Shipping Above ₹1,000 | Prepaid Orders Across India
+               Prepaid Orders Across India
               </p>
             </div>
           </div>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   NilmukhArrowRightIcon as ArrowRight,
 } from "@/components/shared/NilmukhIcons";
-import hero4 from "@/assets/Hero/Hero_4.webp";
+import hero5 from "@/assets/Hero/Hero_5.webp";
 
 export function PromotionalBannerSection() {
   return (
@@ -15,7 +15,7 @@ export function PromotionalBannerSection() {
           {/* Background image */}
           <div className="absolute inset-0">
             <Image
-              src={hero4}
+              src={hero5}
               alt="Seasonal Jewellery Promotion"
               fill
               sizes="100vw"

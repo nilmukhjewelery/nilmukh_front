@@ -139,12 +139,6 @@ export function Footer() {
                   <span>{STORE_PHONE_2_DISPLAY}</span>
                 </a>
               </li>
-              <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 size-3.5 shrink-0 text-[#8C6830]" />
-                <span className="leading-relaxed">
-                  Imitation Market, Sant Kabir Road, Rajkot - 360003, Gujarat, India
-                </span>
-              </li>
             </ul>
 
             <div className="flex gap-2.5 pt-2">

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Find answers to common questions about nilmukh orders, shipping, authentic jewellery, payments, returns, and wholesale queries.", */
   title: "FAQs — Shipping, Prepaid Orders & Returns",
   description:
-    "Answers on Nilmukh anti-tarnish stainless steel care, prepaid UPI/card checkout, free shipping above ₹1,000, and same-day unboxing video replacements.",
+    "Answers on Nilmukh anti-tarnish stainless steel care, prepaid UPI/card checkout and same-day unboxing video replacements.",
   alternates: {
     canonical: `${SITE_URL}/faq`,
   },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
       "Find answers to common questions about nilmukh orders, shipping, authentic jewellery, payments, and support.", */
     title: `FAQs — Shipping, Prepaid Orders & Returns | ${SITE_NAME}`,
     description:
-      "Answers on Nilmukh anti-tarnish stainless steel care, prepaid checkout, free shipping above ₹1,000, and same-day unboxing video replacements.",
+      "Answers on Nilmukh anti-tarnish stainless steel care, prepaid checkout and same-day unboxing video replacements.",
     url: `${SITE_URL}/faq`,
     siteName: SITE_NAME,
     type: "website",

@@ -8,7 +8,7 @@ import {
 } from "@/components/shared/NilmukhIcons";
 import Link from "next/link";
 import hero1 from "@/assets/Hero/Hero_1.webp";
-import womenNecklace from "@/assets/products/women/women_necklace_1.webp";
+import hero2 from "@/assets/Hero/Hero_2.webp";
 
 export function FeaturedEditorialSection() {
   return (
@@ -32,7 +32,7 @@ export function FeaturedEditorialSection() {
             <div className="absolute -bottom-6 -right-3 sm:-bottom-8 sm:-right-6 z-20 flex max-w-[220px] sm:max-w-[260px] items-center gap-3 rounded-md border border-[#EFE9DF] bg-white/95 p-3 sm:p-4 shadow-xl backdrop-blur-md">
               <div className="relative size-14 sm:size-16 shrink-0 overflow-hidden rounded-xs bg-[#F7F2EA]">
                 <Image
-                  src={womenNecklace}
+                  src={hero2}
                   alt="Featured Statement Pendant"
                   fill
                   sizes="64px"
